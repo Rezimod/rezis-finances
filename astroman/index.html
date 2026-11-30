@@ -427,6 +427,7 @@ select.input option{color:#111;background:#fff}
 .lbcols span{font-size:12.5px;color:var(--ink-2)}.lbcols b{font-size:20px}.lbcols small{color:var(--muted);font-size:11.5px}
 .lbin{margin-top:12px}.lbin .input{flex:1;min-width:180px}
 @media (max-width:700px){.lbcols{grid-template-columns:1fr}}.lsplit .legend{margin:12px 0 0}
+.kpis.nwk{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:900px){.kpis.nwk{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.nwk .kpi{border-bottom:1px solid var(--line)}.kpis.nwk .kpi:last-child{grid-column:1/-1;border-bottom:0}}
 .lbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line,rgba(127,127,127,.2));gap:2px}.lbar i{display:block;height:100%;min-width:0}
 .tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:70;min-width:180px;max-width:280px}
 .tip .t{font-weight:700;margin-bottom:4px}
@@ -3825,8 +3826,10 @@ function vWorth(){
   const N=nwInfo();const w=S.canWrite?'':'disabled';const r=fx();
   const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
   const head=`<div class="pagehead"><div><div class="eyebrow">Personal · not in Astroman's books</div><h1>Net worth</h1><p>Everything you own and are owed, in lari. Dollars count at 1 USD = ${r.toFixed(2)} ₾ (the rate in Settings).${N.at?' Last change '+day(N.at)+'.':''}</p></div></div>`;
-  const kpis=`<div class="kpis">
+  const B=liveBalances(),C={parts:[['BOG',B.bog],['TBC',B.tbc],['Cash register',B.cash]].filter(x=>x[1]).map(([t,o])=>[t,o.now])};C.total=C.parts.reduce((t,x)=>t+x[1],0);
+  const kpis=`<div class="kpis nwk">
    <div class="kpi"><div class="lbl"><i class="ldot" style="background:var(--c2)"></i>Total cash assets</div><div class="val num">${cu(N.cash)}<small>₾</small></div><div class="delta">TBC + BOG + cash in hand · $${fmt(N.cash/r)}</div></div>
+   <div class="kpi" data-go="overview" style="cursor:pointer" title="Astroman's accounts, live from the Overview"><div class="lbl"><i class="ldot" style="background:#F05A28"></i>Company Cash</div><div class="val num">${cu(C.total)}<small>₾</small></div><div class="delta">${C.parts.map(([t,v])=>t+' '+fmt(v)).join(' · ')||'no company balance yet'} · $${fmt(C.total/r)}</div></div>
    <div class="kpi"><div class="lbl"><i class="ldot" style="background:var(--c1)"></i>Total liquid assets</div><div class="val num">${cu(N.liquid)}<small>₾</small></div><div class="delta">cash + shares + crypto · $${fmt(N.liquid/r)}</div></div>
    <div class="kpi"><div class="lbl"><i class="ldot" style="background:var(--c3)"></i>Accounts receivable</div><div class="val num">${cu(N.recv)}<small>₾</small></div><div class="delta">money people owe you · $${fmt(N.recv/r)}</div></div>
    <div class="kpi"><div class="lbl">Net worth</div><div class="val num">${cu(N.total)}<small>₾</small></div><div class="delta">everything together · $${fmt(N.total/r)}</div></div></div>`;
@@ -3838,7 +3841,7 @@ function vWorth(){
    <div class="formgrid">${NW_BANKS.map(([id,b,c])=>{const x=S.nw.get(id);return `<label class="field"><span>${b==='Cash'?'Cash in hand':b} · ${c==='USD'?'USD, $':'GEL, ₾'}</span><input class="input num" id="nw_${id}" inputmode="decimal" value="${esc(bv(id))}" placeholder="0"><small class="muted">${x&&x.updatedAt?'updated '+day(x.updatedAt):'not entered yet'}${c==='USD'&&x?' · '+gel(nwGel(x)):''}</small></label>`}).join('')}</div>
    <div class="row"><button class="btn primary" data-act="nw_bank" ${w}>Save balances</button></div></div>`;
   const L=(k,v,cls)=>`<div class="ln${cls?' '+cls:''}"><span class="k">${k}</span><span class="v num">${gel(v)}</span></div>`;
-  const sum=`<div class="panel stack"><div><h2>How it adds up</h2><p class="sub">Liquid = what you can turn into money within days.</p></div>
+  const sum=`<div class="panel stack"><div><h2>How it adds up</h2><p class="sub">Liquid = what you can turn into money within days. Company Cash (Astroman's BOG and TBC) is shown on its own and not added here; the business counts through its valuation.</p></div>
    <div class="flow">${L('Bank: TBC + BOG',N.by.bank)}${L('+ Cash in hand',N.by.cash)}${L('<b>Total cash assets</b>',N.cash,'total')}${L('+ Shares',N.by.shares)}${L('+ Crypto',N.by.crypto)}${L('<b>Total liquid assets</b>',N.liquid,'total')}${L('+ Accounts receivable',N.recv)}${L('+ Business valuation',N.by.biz)}${L('+ Cars',N.by.car)}${L('+ Houses',N.by.house)}${L('+ Lands',N.by.land)}${L('<b>Net worth</b>',N.total,'total')}</div></div>`;
   const sec=k=>{const list=N.items.filter(x=>x.kind===k.id).sort((a,b)=>nwGel(b)-nwGel(a));
     return `<section class="panel stack"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>${esc(k.en)} · ${esc(k.ka)}</h2><div class="val num lbig">${gel(N.by[k.id])}</div></div><button class="btn sm" data-act="nw_add" data-kind="${k.id}" ${w}>+ Add</button></div>
