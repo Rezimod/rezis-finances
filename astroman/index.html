@@ -3799,23 +3799,25 @@ function loanLeft(){const v=loanNum('#lnLeft','what is left of the loan');if(v!=
 
 /* ============================== personal net worth ============================== */
 // Rezi's own money, apart from Astroman's books. Collection `nw`: one doc per thing owned or owed to him
-// {kind: bank|shares|crypto|car|house|land|recv, name, amount, cur GEL|USD, due, note, updatedAt}.
-// Bank docs have fixed ids tbc_gel, tbc_usd, bog_gel, bog_usd. Dollars count at the rate in Settings.
-const NW_BANKS=[['tbc_gel','TBC','GEL'],['tbc_usd','TBC','USD'],['bog_gel','BOG','GEL'],['bog_usd','BOG','USD']];
+// {kind: bank|cash|shares|crypto|biz|car|house|land|recv, name, amount, cur GEL|USD, share (biz, % owned), due, note, updatedAt}.
+// Bank and cash docs have fixed ids tbc_gel, tbc_usd, bog_gel, bog_usd, cash_gel, cash_usd. Dollars count at the rate in Settings.
+const NW_BANKS=[['tbc_gel','TBC','GEL','bank'],['tbc_usd','TBC','USD','bank'],['bog_gel','BOG','GEL','bank'],['bog_usd','BOG','USD','bank'],['cash_gel','Cash','GEL','cash'],['cash_usd','Cash','USD','cash']];
 const NW_KINDS=[
  {id:'shares',en:'Shares',ka:'აქციები',c:'var(--c1)',ph:'e.g. Apple, S&P 500 fund'},
  {id:'crypto',en:'Crypto',ka:'კრიპტო',c:'var(--c5)',ph:'e.g. Bitcoin, Solana'},
  {id:'recv',en:'Accounts receivable',ka:'დებიტორული დავალიანება',c:'var(--c3)',ph:'Who owes you'},
+ {id:'biz',en:'Business valuation',ka:'ბიზნესის ღირებულება',c:'var(--c8)',ph:'e.g. Astroman'},
  {id:'car',en:'Cars',ka:'მანქანები',c:'var(--c4)',ph:'e.g. Toyota Prius 2018'},
  {id:'house',en:'Houses',ka:'სახლები',c:'var(--c6)',ph:'e.g. Apartment in Vake'},
  {id:'land',en:'Lands',ka:'მიწები',c:'var(--c7)',ph:'e.g. Plot in Mtskheta'}];
 const NWK=Object.fromEntries(NW_KINDS.map(k=>[k.id,k]));
-const nwGel=x=>(+x.amount||0)*(x.cur==='USD'?fx():1);
+const nwShare=x=>x.kind==='biz'&&x.share!=null&&x.share!==''?(+x.share||0)/100:1;
+const nwGel=x=>(+x.amount||0)*(x.cur==='USD'?fx():1)*nwShare(x);
 const nwAmt=x=>x.cur==='USD'?'$'+fmt(+x.amount||0,(+x.amount||0)%1?2:0):gel(+x.amount||0,(+x.amount||0)%1?2:0);
 function nwInfo(){
-  const items=[...S.nw.values()];const by={bank:0};NW_KINDS.forEach(k=>by[k.id]=0);
+  const items=[...S.nw.values()];const by={bank:0,cash:0};NW_KINDS.forEach(k=>by[k.id]=0);
   for(const x of items)if(by[x.kind]!=null)by[x.kind]+=nwGel(x);
-  const cash=by.bank,liquid=cash+by.shares+by.crypto,property=by.car+by.house+by.land,total=liquid+by.recv+property;
+  const cash=by.bank+by.cash,liquid=cash+by.shares+by.crypto,property=by.car+by.house+by.land,total=liquid+by.recv+by.biz+property;
   const at=items.reduce((m,x)=>x.updatedAt>m?x.updatedAt:m,'');
   return {items,by,cash,liquid,recv:by.recv,property,total,at};
 }
@@ -3824,40 +3826,41 @@ function vWorth(){
   const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
   const head=`<div class="pagehead"><div><div class="eyebrow">Personal · not in Astroman's books</div><h1>Net worth</h1><p>Everything you own and are owed, in lari. Dollars count at 1 USD = ${r.toFixed(2)} ₾ (the rate in Settings).${N.at?' Last change '+day(N.at)+'.':''}</p></div></div>`;
   const kpis=`<div class="kpis">
-   <div class="kpi"><div class="lbl"><i class="ldot" style="background:var(--c2)"></i>Total cash assets</div><div class="val num">${cu(N.cash)}<small>₾</small></div><div class="delta">TBC + BOG, lari and dollars · $${fmt(N.cash/r)}</div></div>
+   <div class="kpi"><div class="lbl"><i class="ldot" style="background:var(--c2)"></i>Total cash assets</div><div class="val num">${cu(N.cash)}<small>₾</small></div><div class="delta">TBC + BOG + cash in hand · $${fmt(N.cash/r)}</div></div>
    <div class="kpi"><div class="lbl"><i class="ldot" style="background:var(--c1)"></i>Total liquid assets</div><div class="val num">${cu(N.liquid)}<small>₾</small></div><div class="delta">cash + shares + crypto · $${fmt(N.liquid/r)}</div></div>
    <div class="kpi"><div class="lbl"><i class="ldot" style="background:var(--c3)"></i>Accounts receivable</div><div class="val num">${cu(N.recv)}<small>₾</small></div><div class="delta">money people owe you · $${fmt(N.recv/r)}</div></div>
    <div class="kpi"><div class="lbl">Net worth</div><div class="val num">${cu(N.total)}<small>₾</small></div><div class="delta">everything together · $${fmt(N.total/r)}</div></div></div>`;
-  const parts=[['Cash','var(--c2)',N.cash],...NW_KINDS.map(k=>[k.en,k.c,N.by[k.id]])].filter(p=>p[2]>0);
+  const parts=[['Bank','var(--c2)',N.by.bank],['Cash','#3FA37A',N.by.cash],...NW_KINDS.map(k=>[k.en,k.c,N.by[k.id]])].filter(p=>p[2]>0);
   const bar=N.total>0?`<div class="panel lsplit"><div class="lbar" role="img" aria-label="What your net worth is made of">${parts.map(p=>`<i style="width:${p[2]/N.total*100}%;background:${p[1]}"></i>`).join('')}</div>
    <div class="legend">${parts.map(p=>`<span><i style="background:${p[1]}"></i>${esc(p[0])} ${gel(p[2])} · ${pct(p[2],N.total)}%</span>`).join('')}</div></div>`:'';
   const bv=id=>{const x=S.nw.get(id);return x?+x.amount||0:''};
-  const bank=`<div class="panel stack"><div><h2>Bank accounts · ბანკი</h2><p class="sub">Type what is on each account now, then save.</p></div>
-   <div class="formgrid">${NW_BANKS.map(([id,b,c])=>{const x=S.nw.get(id);return `<label class="field"><span>${b} · ${c==='USD'?'USD, $':'GEL, ₾'}</span><input class="input num" id="nw_${id}" inputmode="decimal" value="${esc(bv(id))}" placeholder="0"><small class="muted">${x&&x.updatedAt?'updated '+day(x.updatedAt):'not entered yet'}${c==='USD'&&x?' · '+gel(nwGel(x)):''}</small></label>`}).join('')}</div>
-   <div class="row"><button class="btn primary" data-act="nw_bank" ${w}>Save bank balances</button></div></div>`;
+  const bank=`<div class="panel stack"><div><h2>Bank accounts & cash · ბანკი და ნაღდი</h2><p class="sub">Type what is on each account and in hand now, then save.</p></div>
+   <div class="formgrid">${NW_BANKS.map(([id,b,c])=>{const x=S.nw.get(id);return `<label class="field"><span>${b==='Cash'?'Cash in hand':b} · ${c==='USD'?'USD, $':'GEL, ₾'}</span><input class="input num" id="nw_${id}" inputmode="decimal" value="${esc(bv(id))}" placeholder="0"><small class="muted">${x&&x.updatedAt?'updated '+day(x.updatedAt):'not entered yet'}${c==='USD'&&x?' · '+gel(nwGel(x)):''}</small></label>`}).join('')}</div>
+   <div class="row"><button class="btn primary" data-act="nw_bank" ${w}>Save balances</button></div></div>`;
   const L=(k,v,cls)=>`<div class="ln${cls?' '+cls:''}"><span class="k">${k}</span><span class="v num">${gel(v)}</span></div>`;
   const sum=`<div class="panel stack"><div><h2>How it adds up</h2><p class="sub">Liquid = what you can turn into money within days.</p></div>
-   <div class="flow">${L('Bank: TBC + BOG',N.cash)}${L('<b>Total cash assets</b>',N.cash,'total')}${L('+ Shares',N.by.shares)}${L('+ Crypto',N.by.crypto)}${L('<b>Total liquid assets</b>',N.liquid,'total')}${L('+ Accounts receivable',N.recv)}${L('+ Cars',N.by.car)}${L('+ Houses',N.by.house)}${L('+ Lands',N.by.land)}${L('<b>Net worth</b>',N.total,'total')}</div></div>`;
+   <div class="flow">${L('Bank: TBC + BOG',N.by.bank)}${L('+ Cash in hand',N.by.cash)}${L('<b>Total cash assets</b>',N.cash,'total')}${L('+ Shares',N.by.shares)}${L('+ Crypto',N.by.crypto)}${L('<b>Total liquid assets</b>',N.liquid,'total')}${L('+ Accounts receivable',N.recv)}${L('+ Business valuation',N.by.biz)}${L('+ Cars',N.by.car)}${L('+ Houses',N.by.house)}${L('+ Lands',N.by.land)}${L('<b>Net worth</b>',N.total,'total')}</div></div>`;
   const sec=k=>{const list=N.items.filter(x=>x.kind===k.id).sort((a,b)=>nwGel(b)-nwGel(a));
     return `<section class="panel stack"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>${esc(k.en)} · ${esc(k.ka)}</h2><div class="val num lbig">${gel(N.by[k.id])}</div></div><button class="btn sm" data-act="nw_add" data-kind="${k.id}" ${w}>+ Add</button></div>
-     <div class="recent">${list.map(x=>`<div class="rrow"><button class="erow" data-nw="${x.id}"><span><span class="et">${esc(x.name||k.en)}</span><small>${[x.cur==='USD'?gel(nwGel(x)):'',k.id==='recv'&&x.due?'due '+esc(x.due):'',x.note?esc(x.note.slice(0,60)):'',x.updatedAt?'updated '+day(x.updatedAt):''].filter(Boolean).join(' · ')}</small></span><b class="num">${nwAmt(x)}</b></button></div>`).join('')||'<div class="empty">Nothing yet.</div>'}</div></section>`};
+     <div class="recent">${list.map(x=>`<div class="rrow"><button class="erow" data-nw="${x.id}"><span><span class="et">${esc(x.name||k.en)}</span><small>${[x.kind==='biz'&&nwShare(x)!==1?fmt(+x.share,(+x.share)%1?1:0)+'% yours = '+gel(nwGel(x)):x.cur==='USD'?gel(nwGel(x)):'',k.id==='recv'&&x.due?'due '+esc(x.due):'',x.note?esc(x.note.slice(0,60)):'',x.updatedAt?'updated '+day(x.updatedAt):''].filter(Boolean).join(' · ')}</small></span><b class="num">${nwAmt(x)}</b></button></div>`).join('')||'<div class="empty">Nothing yet.</div>'}</div></section>`};
   return loadingOr(head+kpis+bar+`<div class="grid g2">${bank}${sum}</div><div class="grid g2 mt">${NW_KINDS.map(sec).join('')}</div>`);
 }
 async function nwSaveBank(){
   const now=new Date().toISOString();let n=0;
-  for(const [id,name,cur] of NW_BANKS){const el=$('#nw_'+id);if(!el)continue;const v=el.value.trim()===''?0:parseNum(el.value);if(!(v>=0)){toast(name+' '+cur+': that is not an amount');el.focus();return}
+  for(const [id,name,cur,kind] of NW_BANKS){const el=$('#nw_'+id);if(!el)continue;const v=el.value.trim()===''?0:parseNum(el.value);if(!(v>=0)){toast(name+' '+cur+': that is not an amount');el.focus();return}
     const x=S.nw.get(id);if(x&&+x.amount===v)continue;if(!x&&!v)continue;
-    await S.db.doc('nw/'+id).set({kind:'bank',name,cur,amount:Math.round(v*100)/100,createdAt:(x&&x.createdAt)||now,updatedAt:now});n++}
-  toast(n?'Saved '+n+' bank balance'+(n>1?'s':''):'Nothing changed');
+    await S.db.doc('nw/'+id).set({kind,name,cur,amount:Math.round(v*100)/100,createdAt:(x&&x.createdAt)||now,updatedAt:now});n++}
+  toast(n?'Saved '+n+' balance'+(n>1?'s':''):'Nothing changed');
 }
 function nwModal(id,kind){
-  const x=id?{...S.nw.get(id)}:{kind,name:'',amount:'',cur:'GEL',due:'',note:''};const k=NWK[x.kind];if(!k)return;
+  const x=id?{...S.nw.get(id)}:{kind,name:'',amount:'',cur:'GEL',due:'',share:'',note:''};const k=NWK[x.kind];if(!k)return;
   modal(`<h2>${id?'Edit':'Add'} · ${esc(k.en)}</h2><p class="sub">Personal. Never touches Astroman's books.</p>
   <div class="stack">
    <label class="field"><span>${k.id==='recv'?'Who owes you':'What'}</span><input class="input" id="nwName" value="${esc(x.name||'')}" placeholder="${esc(k.ph)}"></label>
    <div class="formgrid">
-    <label class="field"><span>${k.id==='recv'?'Amount owed':'Value now'}</span><input class="input num" id="nwAmt" inputmode="decimal" value="${esc(x.amount)}"></label>
+    <label class="field"><span>${k.id==='recv'?'Amount owed':k.id==='biz'?'Whole business is worth':'Value now'}</span><input class="input num" id="nwAmt" inputmode="decimal" value="${esc(x.amount)}"></label>
     <label class="field"><span>Currency</span><select class="input" id="nwCur"><option value="GEL" ${x.cur!=='USD'?'selected':''}>GEL ₾</option><option value="USD" ${x.cur==='USD'?'selected':''}>USD $</option></select></label>
+    ${k.id==='biz'?`<label class="field"><span>Your share, %</span><input class="input num" id="nwShare" inputmode="decimal" value="${esc(x.share==null||x.share===''?100:x.share)}"></label>`:''}
     ${k.id==='recv'?`<label class="field"><span>Due date</span><input class="input" type="date" id="nwDue" value="${esc(x.due||'')}"></label>`:''}
    </div>
    <label class="field"><span>Note</span><input class="input" id="nwNote" value="${esc(x.note||'')}" placeholder="Optional"></label>
@@ -3866,6 +3869,7 @@ function nwModal(id,kind){
   $('#nwSave').onclick=async()=>{const name=$('#nwName').value.trim(),v=parseNum($('#nwAmt').value);if(!name){toast('Type a name');return}if(!(v>=0)||$('#nwAmt').value.trim()===''){toast('Enter an amount');return}
     const now=new Date().toISOString();const d={kind:x.kind,name,amount:Math.round(v*100)/100,cur:$('#nwCur').value,note:$('#nwNote').value.trim(),createdAt:x.createdAt||now,updatedAt:now};
     if(k.id==='recv')d.due=$('#nwDue').value||'';
+    if(k.id==='biz'){const sh=parseNum($('#nwShare').value);if(!(sh>0&&sh<=100)){toast('Your share is a % from 1 to 100');return}d.share=sh}
     try{await S.db.doc('nw/'+(id||uid('w'))).set(d);closeModal();toast('Saved '+name)}catch(e){toast(errMsg(e))}};
   if($('#nwDel'))$('#nwDel').onclick=async ev=>{const b=ev.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}try{await delDoc('nw/'+id);closeModal();toast('Deleted')}catch(e){toast(errMsg(e))}};
 }
