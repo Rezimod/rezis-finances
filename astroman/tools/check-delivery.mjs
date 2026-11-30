@@ -144,7 +144,7 @@ const att = await page.evaluate(() => document.body.innerText.includes('still to
 check('Mars overview lists the open delivery order', att);
 await page.screenshot({ path: '/tmp/mars-overview.png' });
 await page.evaluate(() => go('sales')); await page.waitForTimeout(600);
-check('Mars sales page says it comes from the register', await page.evaluate(() => document.body.innerText.includes('From the store register')));
+check('Mars sales page says it comes from the register', await page.evaluate(() => document.querySelector('#main').textContent.includes('From the store register')));
 await page.screenshot({ path: '/tmp/mars-sales.png' });
 
 // --- Mars: Orders page — type an order the Excel way

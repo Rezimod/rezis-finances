@@ -1141,6 +1141,52 @@ body:has(.wcs) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));
   .obar{grid-template-columns:96px minmax(0,1fr) 86px}
   #ordSvg text{font-size:14px}
 }
+/* ---------- compact v2: numbers first, explanations behind (i), long lists kept to one screen ---------- */
+main{padding-block:12px 48px}
+.pagehead{margin-bottom:10px;align-items:center;gap:10px}
+.pagehead .eyebrow:not(.linkbtn){display:none}
+.pagehead h1{font-size:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.2}
+.xinfo{display:none!important}
+.xinfo.open{display:block!important;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin:6px 0 10px!important;font-size:12.5px;max-width:72ch;-webkit-line-clamp:unset!important}
+.ib{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line-2);color:var(--muted);font:700 10.5px/1 Georgia,serif;font-style:italic;cursor:pointer;flex:none;vertical-align:middle;margin-left:6px;transition:color .15s,border-color .15s,background .15s}
+.ib:hover,.ib[aria-expanded="true"]{color:var(--ink);border-color:var(--brand);background:var(--brand-bg)}
+.ib.solo{margin:0 0 6px;display:grid}
+.hchip{font:600 12px/1 var(--f-ui);letter-spacing:0;padding:5px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.panel h2,.panel h3{display:flex;align-items:center;gap:6px}
+.panel h2 .ib,.panel h3 .ib{margin-left:2px}
+.panel{padding:12px 14px}
+.grid{gap:10px}.stack{gap:10px}.mt{margin-top:10px}
+.kpis{margin-bottom:10px}
+.kpi{padding:10px 14px}
+.kpi .lbl{font-size:10.5px;letter-spacing:.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .val{font-size:26px;font-weight:650;letter-spacing:-.02em}
+.kpi .delta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th,td{padding:6px 10px}
+th{font-size:10.5px}
+.vbox{position:relative}
+@media (min-width:861px){.vbox{max-height:calc(100vh - 96px);overflow:auto!important;scrollbar-width:thin}
+  .panel.vbox>h2:first-child{position:sticky;top:-12px;z-index:3;background:var(--glass);margin-top:-12px;padding-top:12px}}
+@media (max-width:860px){.vbox:not(.vall){max-height:64vh;overflow:hidden!important}
+  .vbox:not(.vall)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+  .panel.vbox:not(.vall)::after{background:linear-gradient(transparent,var(--surface))}}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.pcard .pi{padding-top:74%}
+.pcard .pi>.ph{font-size:20px}
+.dcard small{display:none}.dcard{padding:10px 12px}.dcard .dic{width:30px;height:30px}
+#paceSvg{max-height:250px;width:100%}
+.rcnone{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px}.rcnone .hint.xinfo.open{flex-basis:100%;margin:0!important}
+.bars{gap:6px}.bar .amt{min-width:116px}.bar .amt small{display:inline;margin-left:6px}
+@media (min-width:1100px){.sclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+.scrow{padding:7px 2px}
+.recent .erow{padding-block:6px}.recent .erow small{font-size:11.5px}
+.ecat{margin-bottom:4px}.ecat summary{padding:7px 12px}
+.empty{padding:18px 14px}.empty b{font-size:14.5px;margin-bottom:3px}
+@media (max-width:860px){.ib{width:34px;height:34px;margin:-8px -6px -8px -4px;border:0;font-size:12px;background:radial-gradient(circle,transparent 10px,var(--line-2) 10.5px 11.5px,transparent 12px)}
+  .ib:hover,.ib[aria-expanded="true"]{border:0;background:radial-gradient(circle,var(--brand-bg) 10px,var(--brand) 10.5px 11.5px,transparent 12px)}
+  .kpi .lbl{font-size:11.5px;letter-spacing:.04em}}
+.vmore{display:none;width:100%;margin:8px 0 12px;padding:10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+@media (max-width:860px){.vmore{display:block}.vbox.vall+.vmore{display:none}}
+@media (min-width:861px){.toptitle{display:none}}
 </style>
 
 <div class="app">
@@ -1779,7 +1825,7 @@ function monthPanel(m,M,P){
 }
 function deeper(){
   const C=[['pay','Payment methods','Match sales to each bank account',IC.bank],['items','Best sellers','Items and profit from Optimo',IC.products],['cats','Spending by category','Where the money went this month',IC.expenses],['cal','Sales calendar','Every selling day, weekday averages',IC.sales],['year',thisMonth().slice(0,4)+' so far','Revenue, costs and margin by month',IC.pl]];
-  return `<div class="sech"><h2>Go deeper</h2></div><div class="deep">${C.map(([k,t,s,ic])=>`<button class="dcard" data-act="deeper" data-k="${k}"><span class="dic">${svg(ic,18)}</span><span class="dt"><b>${t}</b><small>${s}</small></span><span class="dgo">→</span></button>`).join('')}</div>`;
+  return `<div class="sech"><h2>Go deeper</h2></div><div class="deep">${C.map(([k,t,s,ic])=>`<button class="dcard" data-act="deeper" data-k="${k}" title="${s}"><span class="dic">${svg(ic,18)}</span><span class="dt"><b>${t}</b><small>${s}</small></span><span class="dgo">→</span></button>`).join('')}</div>`;
 }
 function vOverview(){
   const m=S.month,M=metrics(m),P=metrics(addMonth(m,-1));
@@ -2148,7 +2194,7 @@ function reconPanel(m,M,D){
    <div class="flow mt"><div class="ln"><span class="k">Order sheet (${M.orders} orders)</span><span class="v num">${gel(sheet)}</span></div><div class="ln"><span class="k">Optimo (${fmt(D.qty)} items)</span><span class="v num">${gel(opt)}</span></div><div class="ln total"><span class="k">Difference</span><span class="v num ${Math.abs(diff)>=50?'neg':''}">${diff>0?'+':''}${gel(diff)}</span></div></div>
    <div class="alert ${verdict[0]} mt"><span class="ic">${verdict[0]==='good'?'✓':'≠'}</span><div>${verdict[1]}</div><div></div></div>
    ${no.length?`<p class="small" style="margin:12px 0 4px"><b>Marked “not in Optimo” in the sheet:</b></p><div class="flow">${no.slice(0,8).map(r=>`<div class="ln minor"><span class="k">${esc(r.d||'')} · ${esc(r.p)}</span><span class="v num">${gel(r.a)}</span></div>`).join('')}</div>`:''}
-   ${M.accurate?`<p class="hint mt">Profit for ${mShort(m)} uses the ${COGS_SRC[M.src]} (${Math.round(M.ratio*100)}% of sales) applied to all ${gel(sheet)} of sheet sales.</p>`:''}</div>`;
+   ${M.accurate?`<p class="hint keep mt">Profit for ${mShort(m)} uses the ${COGS_SRC[M.src]} (${Math.round(M.ratio*100)}% of sales) applied to all ${gel(sheet)} of sheet sales.</p>`:''}</div>`;
 }
 /* ---- Optimo import ---- */
 const OKW={name:/დასახელ|პროდუქ|საქონ|ნივთ|item|name|product|наимен|товар/i,code:/კოდ|ბარკოდ|ბარ-კოდ|code|sku|артикул|barcode|შტრიხ/i,qty:/რაოდ|qty|quant|кол|count|ცალ/i,
@@ -2168,7 +2214,7 @@ function vOptImport(){
    <div class="formgrid">${sel('name','Item name')}${sel('code','Code',1)}${sel('qty','Quantity')}${sel('revenue','Sales amount (total)')}${sel('price','Unit price',1)}${sel('cost','Cost (total)',1)}${sel('unitcost','Cost per unit',1)}${sel('profit','Profit',1)}</div>
    <div class="kpis" style="margin:0"><div class="kpi"><div class="lbl">Items</div><div class="val num">${R.length}</div></div><div class="kpi"><div class="lbl">Pieces</div><div class="val num">${fmt(tot.q)}</div></div><div class="kpi"><div class="lbl">Sales</div><div class="val num">${fmt(tot.r)}<small>₾</small></div><div class="delta">order sheet: ${gel(sheet)}</div></div><div class="kpi"><div class="lbl">Profit</div><div class="val num">${hasCost?fmt(tot.r-tot.k)+'<small>₾</small>':'—'}</div><div class="delta">${hasCost?pct(tot.r-tot.k,tot.r)+'% margin':'no cost column chosen'}</div></div></div>
    <div class="tablewrap" style="max-height:340px"><table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Sales</th><th class="r">Cost</th><th class="r">Profit</th></tr></thead><tbody>${R.slice(0,60).map(r=>`<tr><td>${esc(r.n)}</td><td class="r num">${fmt(r.q)}</td><td class="r num">${gel(r.r,2)}</td><td class="r num">${hasCost?gel(r.k,2):'—'}</td><td class="r num ${r.p<0?'neg':''}">${hasCost?gel(r.p,2):'—'}</td></tr>`).join('')}</tbody></table></div>
-   ${R.length>60?`<p class="hint">Showing 60 of ${R.length} items.</p>`:''}
+   ${R.length>60?`<p class="hint keep">Showing 60 of ${R.length} items.</p>`:''}
    <div class="row"><button class="btn ghost" data-act="optReset">Choose another file</button><span class="spacer"></span><button class="btn amber" data-act="optSave" ${S.canWrite&&R.length?'':'disabled'}>Save ${R.length} items for ${mLabel(O.month)}</button></div></div>`;
 }
 function optLoad(wb,fileName){
@@ -2423,7 +2469,7 @@ function openSalesPreview(){
   const P=S.salesPreview;if(!P.months.length){toast('No orders found in that file');return}
   modal(`<h3>Update sales from ${esc(P.source)}</h3><p class="muted small">Found ${P.months.reduce((a,m)=>a+m.count,0)} orders in ${P.months.length} months. Ticked months replace what's stored now.</p>
   <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th></th><th>Month</th><th>From tab</th><th class="r">Orders</th><th class="r">Total</th><th class="r">Stored now</th><th class="r">Change</th></tr></thead><tbody>
-  ${P.months.map((m,i)=>{const ch=m.oldTotal==null?null:m.total-m.oldTotal;return `<tr><td><input type="checkbox" data-pi="${i}" ${m.pick?'checked':''} ${m.locked&&!P.file?'disabled':''} aria-label="Update ${mLabel(m.m)}"></td><td>${mLabel(m.m)}${m.locked?' <span class="chip">uploaded from file, kept</span>':''}</td><td class="small muted">${esc(m.tabs.join(', '))}</td><td class="r num">${m.count}</td><td class="r num">${gel(m.total)}</td><td class="r num muted">${m.oldTotal==null?'—':gel(m.oldTotal)}</td><td class="r num ${ch>0?'up':ch<0?'down':''}">${ch==null?'new':Math.abs(ch)<1?'same':(ch>0?'+':'')+fmt(ch)}${ch<-1?'<div class="hint">Sheet has less than stored. Check before updating.</div>':''}</td></tr>`}).join('')}
+  ${P.months.map((m,i)=>{const ch=m.oldTotal==null?null:m.total-m.oldTotal;return `<tr><td><input type="checkbox" data-pi="${i}" ${m.pick?'checked':''} ${m.locked&&!P.file?'disabled':''} aria-label="Update ${mLabel(m.m)}"></td><td>${mLabel(m.m)}${m.locked?' <span class="chip">uploaded from file, kept</span>':''}</td><td class="small muted">${esc(m.tabs.join(', '))}</td><td class="r num">${m.count}</td><td class="r num">${gel(m.total)}</td><td class="r num muted">${m.oldTotal==null?'—':gel(m.oldTotal)}</td><td class="r num ${ch>0?'up':ch<0?'down':''}">${ch==null?'new':Math.abs(ch)<1?'same':(ch>0?'+':'')+fmt(ch)}${ch<-1?'<div class="hint keep">Sheet has less than stored. Check before updating.</div>':''}</td></tr>`}).join('')}
   </tbody></table></div>
   <div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="spSave" ${S.canWrite?'':'disabled'}>Update selected months</button></div>`,true);
   document.querySelectorAll('[data-pi]').forEach(c=>c.onchange=()=>{P.months[+c.dataset.pi].pick=c.checked});
@@ -2448,7 +2494,7 @@ function vBank(){
   const R=B.items;const inc=R.filter(r=>r.include);const tot=inc.reduce((a,r)=>a+r.gel,0);
   return head+steps+`<div class="panel" style="margin-bottom:16px"><div class="row"><div><h2>${R.length} rows from ${esc(ACC[B.acct].en)}</h2><p class="sub" style="margin:0">${R.filter(r=>r.dup).length} already imported · ${R.filter(r=>r.dir==='in').length} incoming · ${R.filter(r=>r.dir==='out'&&!r.cat).length} need a category</p></div><span class="spacer"></span><div class="stack" style="gap:6px"><label class="row small"><input type="checkbox" id="bRemember" ${B.remember?'checked':''}> Remember my category changes</label>${B.closing&&B.closing.total!=null?`<label class="row small"><input type="checkbox" id="bBal" ${B.saveBal?'checked':''}> Update ${esc(ACC[B.acct].en)} balance to <b class="num">${gel(B.closing.total,2)}</b> (closing balance on the statement)</label>`:''}</div></div></div>
   <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="bAll" aria-label="Select all"></th><th>Date</th><th>Description</th><th class="r">Amount</th><th>Category</th></tr></thead><tbody>
-  ${R.map((r,i)=>`<tr style="${r.dup?'opacity:.5':''}"><td><input type="checkbox" data-bi="${i}" ${r.include?'checked':''} aria-label="Include row"></td><td class="num small">${esc(r.date)}</td><td style="min-width:190px"><div class="small">${esc(r.party||'')}</div><div class="muted small">${esc(r.desc.slice(0,120))}</div>${r.loanDup?'<span class="chip">on the Loan page</span>':r.recDup?'<span class="chip">added from a receipt on Imports</span>':r.dup?'<span class="chip">already imported</span>':''}${r.dir==='in'?' <span class="chip good">money in</span>':''}${r.synthetic?' <span class="chip">calculated</span>':''}</td><td class="r num ${r.dir==='in'?'up':''}">${r.dir==='in'?'+':'−'}${fmt(r.gel,2)}</td><td><select class="input" data-bc="${i}" style="min-width:190px">${catOptions(r.cat,true)}<optgroup label="Kept apart from the books"><option value="toloan" ${r.cat==='toloan'?'selected':''}>Loan page · სესხი</option></optgroup></select>${r.rule?`<div class="hint">matched “${esc(r.rule)}”</div>`:''}</td></tr>`).join('')}
+  ${R.map((r,i)=>`<tr style="${r.dup?'opacity:.5':''}"><td><input type="checkbox" data-bi="${i}" ${r.include?'checked':''} aria-label="Include row"></td><td class="num small">${esc(r.date)}</td><td style="min-width:190px"><div class="small">${esc(r.party||'')}</div><div class="muted small">${esc(r.desc.slice(0,120))}</div>${r.loanDup?'<span class="chip">on the Loan page</span>':r.recDup?'<span class="chip">added from a receipt on Imports</span>':r.dup?'<span class="chip">already imported</span>':''}${r.dir==='in'?' <span class="chip good">money in</span>':''}${r.synthetic?' <span class="chip">calculated</span>':''}</td><td class="r num ${r.dir==='in'?'up':''}">${r.dir==='in'?'+':'−'}${fmt(r.gel,2)}</td><td><select class="input" data-bc="${i}" style="min-width:190px">${catOptions(r.cat,true)}<optgroup label="Kept apart from the books"><option value="toloan" ${r.cat==='toloan'?'selected':''}>Loan page · სესხი</option></optgroup></select>${r.rule?`<div class="hint keep">matched “${esc(r.rule)}”</div>`:''}</td></tr>`).join('')}
   </tbody></table></div>
   <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="bankReset">Start over</button><span class="spacer"></span><span class="num" id="bTot">${inc.length} rows · ${gel(tot,2)}</span><button class="btn amber" id="bSaveBtn" data-act="bankSave" ${S.canWrite?'':'disabled'}>Save ${inc.length} rows</button></div>`;
 }
@@ -3530,7 +3576,7 @@ function payModal(T){
     <label class="field" id="pGelW"><span>Lari taken from the account</span><input class="input num" id="pGel" inputmode="decimal" placeholder="with the bank's rate"></label>
     <label class="field"><span>Paid from</span><select class="input" id="pAcct">${ACCOUNTS.map(a=>`<option value="${a.id}" ${(lsGet('af.acct')||'bog')===a.id?'selected':''}>${esc(a.en)}</option>`).join('')}</select></label>
    </div>
-   <p class="hint" id="pRate"></p>
+   <p class="hint keep" id="pRate"></p>
    ${s?`<label class="field"><span>The shipment's cost</span><select class="input" id="pSet"></select></label>`:''}
    <div class="foot"><button class="btn ghost" id="pBack">Back</button><button class="btn primary" id="pSave" ${S.canWrite?'':'disabled'}>Save payment</button></div>`);
   let file='';
@@ -3754,7 +3800,7 @@ function vLoan(){
    <div class="flow"><div class="ln"><span class="k">On TBC<div class="small muted">${L.tbcNow==null?'no TBC balance in Settings yet, so all of it is counted here':'TBC balance now'+(L.tbcAsOf?', statement of '+day(L.tbcAsOf)+' plus payments since':'')}</div></span><span class="v num">${gel(L.onTbc)}</span></div>
     <div class="ln"><span class="k">Off TBC<div class="small muted">taken out in cash, or spent without an entry</div></span><span class="v num">${gel(L.offTbc)}</span></div>
     <div class="ln total"><span class="k">Left</span><span class="v num">${gel(L.left)}</span></div></div>
-   <p class="hint" style="margin:0">Still owed to TBC: ${gel(L.owed)} · paid back ${gel(L.principal)} · interest ${gel(L.interest)}.</p></div>`;
+   <p class="hint keep" style="margin:0">Still owed to TBC: ${gel(L.owed)} · paid back ${gel(L.principal)} · interest ${gel(L.interest)}.</p></div>`;
   const cash=`<div class="panel stack"><div><h2>Cash in hand</h2><p class="sub">Kept on its own. It does not change the loan numbers.</p></div>
     <div class="val num lbig">${C?gel(C.gel):'—'}</div><div class="small muted">${C?'counted '+day(C.date):'not entered yet'}</div>
     <label class="field"><span>Cash in hand now, ₾</span><input class="input num" id="lnCash" inputmode="decimal" placeholder="${C?fmt(C.gel):'0'}"></label>
@@ -4150,7 +4196,7 @@ function storeOrderModal(id){
   const o=S.pos.get(id);if(!o)return;
   modal(`<h3>Receipt №${o.no||''} · ${gel(o.total,2)}</h3><p class="sub">${dtShort(o.at)} · ${esc(o.user?o.user.name:'?')} · ${esc(payLabel(o))}${o.pay==='cash'?' · given '+gel(o.cash,2)+', change '+gel(o.change,2):''}${o.note?' · '+esc(o.note):''}</p>
    <div class="flow">${o.lines.map(l=>`<div class="ln"><span class="k row" style="gap:8px">${thumb(l,34)}<span><b>${esc(l.n)}</b><div class="small muted">${l.q} × ${gel(l.p,2)}${l.d?' − '+gel(l.d,2):''} · ${esc(l.b)}</div></span></span><span class="v num">${gel(Math.max(0,l.q*l.p-(+l.d||0)),2)}</span></div>`).join('')}${o.disc?`<div class="ln"><span class="k">Discount</span><span class="v num">−${gel(o.disc,2)}</span></div>`:''}</div>
-   ${o.status==='void'?`<p class="hint">Voided ${dtShort(o.voidAt)} by ${esc(o.voidBy?o.voidBy.name:'?')}: ${esc(o.voidWhy||'')}</p>`:''}
+   ${o.status==='void'?`<p class="hint keep">Voided ${dtShort(o.voidAt)} by ${esc(o.voidBy?o.voidBy.name:'?')}: ${esc(o.voidWhy||'')}</p>`:''}
    <div class="row mt">${o.status!=='void'?`<button class="btn danger" data-act="st_void" data-id="${esc(o.id)}">Void this sale</button>`:''}<span class="spacer"></span><button class="btn" data-close>Close</button></div>`);
 }
 function storeHistory(){
@@ -4181,7 +4227,7 @@ function storeSetup(){
   <div class="panel stack"><h2>Register key &amp; device link</h2><p class="sub" style="margin:0">The register uses its own key (POS_KEY in the backend script). It can only read the catalog and save sales; it never sees costs, expenses or the books.</p>
    <label class="field"><span>Register key (POS_KEY from Code.gs)</span><input class="input" id="stKey" type="password" autocomplete="off" value="${esc(pos.key||'')}" placeholder="astro-pos-…"></label>
    <div class="row"><button class="btn primary" data-act="st_saveKey">Save key</button><button class="btn" data-act="st_check">Check the backend</button><span class="muted small" id="stCheckMsg" aria-live="polite"></span></div>
-   ${link?`<label class="field"><span>Device link — open it once on the shop computer (it holds the register key, keep it private)</span><input class="input small" id="stLink" readonly value="${esc(link)}"></label><div class="qrbox"><div id="stQr" class="qr" aria-label="QR code of the device link"></div><div class="small"><b>Connect a tablet or phone</b><div class="muted">Point its camera at the code. For the Windows computer, copy the link and open it in Chrome or Edge, then install it as an app.</div></div></div><div class="row"><button class="btn" data-act="st_copyLink">Copy device link</button></div>`:'<p class="hint" style="margin:0">Save the key to get the device link.</p>'}</div>
+   ${link?`<label class="field"><span>Device link — open it once on the shop computer (it holds the register key, keep it private)</span><input class="input small" id="stLink" readonly value="${esc(link)}"></label><div class="qrbox"><div id="stQr" class="qr" aria-label="QR code of the device link"></div><div class="small"><b>Connect a tablet or phone</b><div class="muted">Point its camera at the code. For the Windows computer, copy the link and open it in Chrome or Edge, then install it as an app.</div></div></div><div class="row"><button class="btn" data-act="st_copyLink">Copy device link</button></div>`:'<p class="hint keep" style="margin:0">Save the key to get the device link.</p>'}</div>
   <div class="panel stack"><h2>Receipt</h2><p class="sub" style="margin:0">Printed from the register when “ქვითრის ამობეჭდვა” is on. Non-fiscal.</p>
    <label class="field"><span>Shop name</span><input class="input" id="stRTitle" value="${esc(R.title||'ასტრომანი')}"></label>
    <label class="field"><span>Address</span><input class="input" id="stRAddr" value="${esc(R.addr||'ალ. ყაზბეგის 17, თბილისი')}"></label>
@@ -4977,7 +5023,7 @@ function rcBody(c,lim){const T=rcStats(c);const live=!c.finishedAt;const K=8;
 }
 function rcPanel(){
   const c=regCounts()[0];
-  if(!c)return `<div class="panel rcp rcnone"><div class="eyebrow">Store check · აღწერა</div><span class="muted small">No check yet. On the register: ☰ → აღწერა, choose products and count them; right and wrong show up here.</span></div>`;
+  if(!c)return `<div class="panel rcp rcnone"><div class="eyebrow">Store check · აღწერა</div><span class="muted small">none yet</span><span class="hint">No check yet. On the register: ☰ → აღწერა, choose products and count them; right and wrong show up here.</span></div>`;
   const live=!c.finishedAt;
   return `<section class="panel rcp"><div class="rchd"><div><div class="eyebrow ${live?'live':''}">${live?'<span class="dot"></span>Store check in progress':'Store check · აღწერა'}</div><h2>${esc(dLong(c.day||String(c.startedAt).slice(0,10)))} · ${esc(c.user?c.user.name:'')}</h2><p class="sub">${live?'Being counted on the register now — this updates every 30 seconds. ':'Finished '+esc(dtShort(c.finishedAt))+'. '}Correct = the count matched what the register expected at that moment.</p></div><span class="spacer"></span><div class="actions"><button class="btn sm" data-act="rc_open" data-id="${esc(c.id)}">Full list</button><button class="btn sm" data-act="rc_all">All checks${regCounts().length>1?' · '+regCounts().length:''} →</button></div></div>${rcBody(c,true)}</section>`;
 }
@@ -5030,7 +5076,7 @@ function rvModal(id){
   const r=S.shift.get(id);if(!isRecv(r))return;const v=r.status==='void';const wh=r.from==='wh';
   modal(`<h3>Receipt · ${esc(dtShort(r.at))} · ${fmt(recvPcs(r))} pcs</h3><p class="sub">${esc(r.user?r.user.name:'?')} · ${esc(recvFrom(r))}. ${wh?'Added to the store and taken off the warehouse.':'Added to the store; the warehouse is not touched.'}</p>
    <div class="flow">${r.lines.map(l=>{const x=S.catalog.get(String(l.b));return `<div class="ln"><span class="k row" style="gap:8px">${thumb(x||{n:l.n},34)}<span><b>${esc(l.n)}</b><div class="small muted">${esc(l.b)}${l.s!=null?' · store before '+fmt(l.s):''}${wh&&l.w!=null?' · warehouse before '+fmt(l.w):''}${x?'':' · product no longer in the catalog'}</div></span></span><span class="v num">+${fmt(l.q)}</span></div>`}).join('')}</div>
-   ${v?`<p class="hint">Voided ${esc(dtShort(r.voidAt))} by ${esc(r.voidBy?r.voidBy.name:'?')}: ${esc(r.voidWhy||'')}</p>`:''}
+   ${v?`<p class="hint keep">Voided ${esc(dtShort(r.voidAt))} by ${esc(r.voidBy?r.voidBy.name:'?')}: ${esc(r.voidWhy||'')}</p>`:''}
    <div class="row mt">${v?'':`<button class="btn danger" data-act="rv_void" data-id="${esc(r.id)}" title="Takes these pieces back off the store${wh?' and returns them to the warehouse':''}">Void this receipt</button>`}<span class="spacer"></span><button class="btn" data-close>Close</button></div>`);
 }
 async function rvAct(a,b){
@@ -5599,6 +5645,40 @@ const IDB={p:null,db(){return this.p||(this.p=new Promise((ok,no)=>{const r=inde
 addEventListener('offline',()=>setConn(false,'Offline · changes wait on this device'));
 addEventListener('online',()=>{if(S.backend)S.backend.load().catch(()=>{})});
 if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* ============================== compact v2 ============================== */
+// Runs after every render: page and panel explanations fold behind an (i), long panels and tables stay one screen tall.
+let tidyN=0;const tidyOpen=new Set();
+// One (i) per heading: a second explanation under the same heading joins the first button.
+function tidyHide(el,btnHost){if(el.dataset.xi)return;const id='xi'+(++tidyN);el.dataset.xi=id;el.id=el.id||id;el.classList.add('xinfo');
+  const t=el.textContent.trim().replace(/\s+/g,' ');const old=btnHost&&btnHost.querySelector(':scope>.ib');
+  if(old){old.dataset.ib+=' '+el.id;old.title=(old.title+' · '+t).slice(0,400);return}
+  const b=`<button type="button" class="ib${btnHost?'':' solo'}" data-ib="${el.id}" aria-expanded="false" aria-label="Explain" title="${esc(t.slice(0,300))}">i</button>`;
+  if(btnHost)btnHost.insertAdjacentHTML('beforeend',b);else el.insertAdjacentHTML('beforebegin',b)}
+function tidy(){const m=$('#main');if(!m)return;
+  m.querySelectorAll('.pagehead').forEach(h=>{const h1=h.querySelector('h1'),p=h.querySelector(':scope>div>p');if(!h1||!p||p.dataset.xi||!p.textContent.trim())return;
+    const chips=[...p.querySelectorAll('b,strong')].map(x=>x.textContent.trim()).filter(t=>t&&t.length<40);tidyHide(p,h1);
+    chips.forEach(t=>h1.insertAdjacentHTML('beforeend',`<span class="hchip">${esc(t.replace(/\.$/,''))}</span>`))});
+  m.querySelectorAll('p.sub,.hint:not(.keep),.rhint').forEach(el=>{if(el.dataset.xi||el.textContent.trim().length<40||el.closest('.modal,.xinfo'))return;
+    if(el.querySelector('input,select,textarea,button:not(.linkbtn)'))return;
+    const prev=el.previousElementSibling,pan=el.closest('.panel,section');
+    const host=prev&&/^H[1-4]$/.test(prev.tagName)?prev:(pan&&pan.querySelector('h2,h3'))||m.querySelector('.pagehead h1');tidyHide(el,host)});
+  m.querySelectorAll('.kpi .delta,.kpi .lbl').forEach(d=>{if(!d.title)d.title=d.textContent.trim()});
+  requestAnimationFrame(tidyTall)}
+function tidyTall(){const m=$('#main');if(!m)return;const H=innerHeight,ph=PHONE();
+  // Desktop: the outermost tall block scrolls (a whole side column, not each panel in it). Phone: each tall panel folds on its own.
+  const els=[...m.querySelectorAll(ph?'.pgrid,.sclist,.sccheck,.flow,.elist,.bars,.tablewrap,.recent,.panel':'.tablewrap,.panel,.recent,.grid>.stack,.grid>div:not(.panel):not(.kpi)')].filter(e=>!e.closest('.modal')&&!e.classList.contains('vbox'));
+  const depth=e=>{let d=0;for(let x=e;x&&x!==m;x=x.parentElement)d++;return d};
+  const all=[...m.querySelectorAll('.pgrid,.sclist,.sccheck,.flow,.elist,.bars,.tablewrap,.panel,.recent,.grid>*')];
+  els.sort((a,b)=>ph?depth(b)-depth(a):depth(a)-depth(b)).forEach(e=>{if(e.closest('.vbox')||e.querySelector('.vbox'))return;if(e.scrollHeight<H*(ph?1.1:1.25))return;
+    const key=S.view+':'+all.indexOf(e);
+    e.classList.add('vbox');if(tidyOpen.has(key))e.classList.add('vall');
+    const n=e.querySelectorAll('tbody tr,.scrow,.pcard,.orow,.erow,.row,li').length;
+    e.insertAdjacentHTML('afterend',`<button type="button" class="vmore" data-vmore="${esc(key)}">Show all${n>5?' '+fmt(n):''}</button>`)})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-vmore]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.vmore){tidyOpen.add(b.dataset.vmore);b.previousElementSibling.classList.add('vall');return}
+  const T=b.dataset.ib.split(' ').map(i=>document.getElementById(i)).filter(Boolean);if(!T.length)return;const o=b.getAttribute('aria-expanded')!=='true';T.forEach(t=>t.classList.toggle('open',o));b.setAttribute('aria-expanded',o)},true);
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
+
 boot();
 </script>
 
