@@ -1141,6 +1141,31 @@ body:has(.wcs) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));
   .obar{grid-template-columns:96px minmax(0,1fr) 86px}
   #ordSvg text{font-size:14px}
 }
+/* ---------- open online orders (Orders page, first block) ---------- */
+.oopen{margin-bottom:14px;padding:12px 14px}
+.oopen.none{display:flex;align-items:baseline;gap:12px}
+.oopen h2{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.oohd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.oogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.oo{display:grid;grid-template-columns:62px 44px minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;min-width:0}
+.oo:hover{border-color:var(--brand,var(--accent))}
+.oo small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oo .who,.oo .wh{min-width:0}
+.oo .who b,.oo .wh>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.oo .st{font-size:12px;font-weight:600;border-radius:6px;padding:3px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oo .st-new{background:rgba(227,72,44,.16);color:#f0785a}
+.oo .st-ready{background:rgba(226,184,90,.16);color:#e2b85a}
+.oo .st-out{background:rgba(124,140,248,.16);color:#9aa6fb}
+.oo .ag{font-size:12px;color:var(--muted)}
+.oo .ag.late{color:var(--bad);font-weight:600}
+.oo .mn{text-align:right}
+.oo .mn small .chip{font-size:12px;padding:0 5px}
+.oo .mn small.due{color:var(--accent);font-weight:600}
+:root[data-theme="light"] .oo .st-new{background:#fde4de;color:#b3321b}
+:root[data-theme="light"] .oo .st-ready{background:#fbedc9;color:#8a5a00}
+:root[data-theme="light"] .oo .st-out{background:#e3e7fe;color:#3646b8}
+@media (max-width:1100px){.oogrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.oo{grid-template-columns:58px minmax(0,1fr) auto;row-gap:2px}.oo .ag{grid-column:1;grid-row:2}.oo .who{grid-column:2;grid-row:1}.oo .wh{grid-column:2/4;grid-row:2}.oo .mn{grid-column:3;grid-row:1}}
 /* ---------- compact v2: numbers first, explanations behind (i), long lists kept to one screen ---------- */
 main{padding-block:12px 48px}
 .pagehead{margin-bottom:10px;align-items:center;gap:10px}
@@ -1995,7 +2020,7 @@ function attention(m,M){
     items.push([late.length?'bad':'info','🛵',`<b>${od.length} order${od.length>1?'s':''} open${un.length?' · '+gel(un.reduce((a,o)=>a+(+o.total||0),0))+' still to be paid':''}${late.length?' · '+late.length+' late':''}</b><div class="muted">${od.slice(0,5).map(o=>esc((custOf(o)||{}).name||'?')+' '+gel(o.total)+(o.dl?' · '+(STN[o.dl.st]||''):'')+(o.paid===false?' · unpaid':'')).join(' · ')}</div>`,`<button class="btn sm" data-go="orders">Orders</button>`])}}
   if(!M.hasSales)items.push(['bad','!',`<b>No sales loaded for ${mLabel(m)}</b><div class="muted">Sync from your order sheet.</div>`,`<button class="btn sm" data-go="sales">Sync</button>`]);
   const fx=list.filter(t=>t.virtual&&t.source!=='platform');
-  if(fx.length)items.push(['info','↻',`<b>${gel(fx.reduce((a,t)=>a+t.gel,0))} fixed costs added automatically</b><div class="muted">${fx.map(t=>esc(t.vendor)).join(' · ')}. A real payment from the bank replaces its line.</div>`,`<button class="btn sm" data-act="filterFixed">See</button>`]);
+  if(fx.length)items.push(['info','↻',`<b>${gel(fx.reduce((a,t)=>a+t.gel,0))} fixed costs added automatically</b><div class="muted hint">${fx.map(t=>esc(t.vendor)).join(' · ')}. A real payment from the bank replaces its line.</div>`,`<button class="btn sm" data-act="filterFixed">See</button>`]);
   if(!S.items.get(m)&&m<=thisMonth()&&m>='2026-01'&&!M.allAccurate)items.push(['warn','▦',`<b>No Optimo item report for ${mLabel(m)}</b><div class="muted">${M.est?`Profit uses an estimated cost of goods (${Math.round(M.ratio*100)}% of sales, from the ${esc(M.estFrom)}). `:''}Upload it for exact profit and best sellers.</div>`,`<button class="btn sm" data-go="products">Upload</button>`]);
   const OD=S.items.get(m);if(OD&&M.hasSales){const diff=M.sales-OD.revenue;if(Math.abs(diff)>=Math.max(50,M.sales*.01))items.push(['warn','≠',diff>0?`<b>${gel(diff)} of sheet orders aren't in Optimo</b><div class="muted">Optimo ${gel(OD.revenue)} vs order sheet ${gel(M.sales)}. Optimo stock counts will be off.</div>`:`<b>Optimo shows ${gel(-diff)} more than the order sheet</b><div class="muted">Some sales were rung up in Optimo but not written in the sheet.</div>`,`<button class="btn sm" data-go="products">Compare</button>`])}
   const unk=M.rows.filter(r=>r.pay==='unknown');
@@ -2003,7 +2028,7 @@ function attention(m,M){
   const no=M.rows.filter(r=>r.no);
   if(no.length)items.push(['warn','≠',`<b>${no.length} order${no.length>1?'s':''} marked “not in Optimo”</b><div class="muted">${gel(no.reduce((a,r)=>a+r.a,0))}. Optimo stock counts will be off.</div>`,`<button class="btn sm" data-go="products">Compare</button>`]);
   const pers=M.rows.filter(r=>['personal','cash','cod'].includes(r.pay));
-  if(pers.length)items.push(['info','₾',`<b>${gel(pers.reduce((a,r)=>a+r.a,0))} of sales went to your personal account</b><div class="muted">${pers.length} orders paid in cash, to პირადი or on delivery. Counted as sales, but not in Astroman's bank.</div>`,'']);
+  if(pers.length)items.push(['info','₾',`<b>${gel(pers.reduce((a,r)=>a+r.a,0))} of sales went to your personal account</b><div class="muted hint">${pers.length} orders paid in cash, to პირადი or on delivery. Counted as sales, but not in Astroman's bank.</div>`,'']);
   if(M.by.personal)items.push(['info','↗',`<b>${gel(M.by.personal)} spent on non-Astroman things</b><div class="muted">Kept out of profit.</div>`,`<button class="btn sm" data-act="filterCat" data-cat="personal">See</button>`]);
   if(!items.length)items.push(['good','✓',`<b>${mLabel(m)} looks complete</b><div class="muted">Sales loaded, Optimo report in, nothing uncategorized.</div>`,'']);
   return `<div class="panel lift"><h2>Needs attention</h2><p class="sub">Checks that keep the month accurate.</p><div class="alerts">${items.map(([c,i,t,a])=>`<div class="alert ${c}"><span class="ic">${i}</span><div>${t}</div><div>${a}</div></div>`).join('')}</div></div>`;
@@ -2931,7 +2956,7 @@ function vImports(){
    ${stg('way','Trucks coming','var(--accent)',trucks.length,sS(trucks),trucks.length?loading+' loading · '+(trucks.length-loading)+' on the road':'none on the way')}
    ${stg('done','Arrived '+yNow,'var(--good)',done.length,sS(done),'trucks in the store')}</div>`;
   const inc=incoming().map(r=>{const L=lineSell({sku:r.sku,unit:r.qty?r.land/r.qty:0});return {...L,q:+r.qty||0,land:+r.land||0}});const IT=sellTotals(inc);
-  const coming=inc.length?`<div class="panel row" style="gap:10px;flex-wrap:wrap;margin-bottom:16px"><div><div class="eyebrow">Coming in · not in stock yet</div><div style="font-size:24px;font-weight:600;margin-top:2px" class="num"><span style="color:var(--accent)">${gel(IT.v)}</span> <small class="muted" style="font-size:13px;font-weight:400">selling value</small></div><div class="small muted">${fmt(IT.q)} pcs · ${gel(IT.land)} landed cost · ${gel(IT.v-IT.land)} profit · 300% of cost would be ${gel(IT.v3)}${IT.np?' · '+IT.np+(IT.np===1?' line':' lines')+' without a price':''}</div></div><span class="spacer"></span><span class="small muted" style="max-width:340px">Costs follow the freight, customs and transport you enter. Selling prices are the store prices you set; tap a product in a shipment to change one.</span></div>`:'';
+  const coming=inc.length?`<div class="panel row" style="gap:10px;flex-wrap:wrap;margin-bottom:16px"><div><div class="eyebrow">Coming in · not in stock yet</div><div style="font-size:24px;font-weight:600;margin-top:2px" class="num"><span style="color:var(--accent)">${gel(IT.v)}</span> <small class="muted" style="font-size:13px;font-weight:400">selling value</small></div><div class="small muted">${fmt(IT.q)} pcs · ${gel(IT.land)} landed cost · ${gel(IT.v-IT.land)} profit · 300% of cost would be ${gel(IT.v3)}${IT.np?' · '+IT.np+(IT.np===1?' line':' lines')+' without a price':''}</div></div><span class="spacer"></span><span class="small muted hint" style="max-width:340px">Costs follow the freight, customs and transport you enter. Selling prices are the store prices you set; tap a product in a shipment to change one.</span></div>`:'';
   const nAct=trucks.length;
   const tabs=`<div class="tabs" role="tablist">${[['ships','Shipments',nAct?nAct+' coming':''],['orders','Orders',orders.length||''],['products','Product costs','']].map(([k,t,n])=>`<button role="tab" aria-selected="${I.tab===k}" data-act="impTab" data-v="${k}">${t}${n?` <span class="muted">${n}</span>`:''}</button>`).join('')}</div>`;
   const fws=[...new Set(ships.map(s=>s.forwarder).filter(Boolean))].sort();
@@ -4002,12 +4027,12 @@ function opOverview(M){
   const cats=M.cats.filter(c=>c.rev>0).slice(0,9);const cmax=Math.max(1,...cats.map(c=>c.profit));
   const catP=`<div class="panel"><h2>Profit by category</h2><p class="sub">${esc(M.sel?dLabel(M.sel.from)+' – '+dLabel(M.sel.to):'')}</p><div class="bars">${cats.map(c=>`<div class="bar"><div class="name" title="${esc(c.n)}">${esc(c.n)}<span>${pct(c.profit,c.rev)}%</span></div><div class="track"><div class="fill" style="width:${Math.max(2,c.profit/cmax*100)}%;background:var(--s1)"></div></div><div class="amt num">${gel(c.profit)}<small>${gel(c.rev)} sales</small></div></div>`).join('')}</div></div>`;
   const att=[];
-  if(M.negative.length)att.push(['bad','!',`<b>${M.negative.length} items show less than zero in stock</b><div class="muted">Sold more than Optimo had. Recount them so stock and reorder advice are right.</div>`]);
+  if(M.negative.length)att.push(['bad','!',`<b>${M.negative.length} items show less than zero in stock</b><div class="muted hint">Sold more than Optimo had. Recount them so stock and reorder advice are right.</div>`]);
   if(M.dead.length)att.push(['warn','·',`<b>${M.dead.length} items never sold</b><div class="muted">${gel(M.dead.reduce((a,x)=>a+x.value,0))} of stock. Consider a discount or bundle.</div>`]);
   if(M.slow.length)att.push(['warn','·',`<b>${M.slow.length} items have more than a year of stock</b><div class="muted">Stop reordering these for now.</div>`]);
   const thin=M.items.filter(x=>x.sq>=3&&x.margin!=null&&x.margin<0.15);if(thin.length)att.push(['warn','%',`<b>${thin.length} selling items keep less than 15%</b><div class="muted">${thin.slice(0,3).map(x=>esc(x.n)).join(', ')}${thin.length>3?'…':''}. Check their price.</div>`]);
   const gone=M.items.filter(x=>x.status==='gone'&&x.sq>0);if(gone.length&&M.D.stock)att.push(['','?',`<b>${gone.length} sold items are not in the stock list</b><div class="muted">Probably discontinued, or renamed with a new barcode.</div>`]);
-  if(M.rateDoc===M.sel&&M.sel&&spanDays(M.sel)>200)att.push(['','i',`<b>Reorder advice uses the ${Math.round(M.rateMonths)}-month average</b><div class="muted">Upload a sale history for the last 90 days to base it on recent sales.</div>`]);
+  if(M.rateDoc===M.sel&&M.sel&&spanDays(M.sel)>200)att.push(['','i',`<b>Reorder advice uses the ${Math.round(M.rateMonths)}-month average</b><div class="muted hint">Upload a sale history for the last 90 days to base it on recent sales.</div>`]);
   const attP=`<div class="panel"><h2>Needs attention</h2><p class="sub">Things that cost money or make the numbers wrong.</p>${att.length?`<div class="alerts">${att.map(([c,i,h])=>`<div class="alert ${c||'info'}"><span class="ic">${i}</span><div>${h}</div><div></div></div>`).join('')}</div>`:'<div class="empty">All clear.</div>'}</div>`;
   return k1+k2+`<div class="grid g2">${reorder}${rank}</div><div class="grid g2 mt">${catP}${attP}</div>`;
 }
@@ -4493,6 +4518,21 @@ function vOrders(){
   const body=T==='new'?ordNew():T==='customers'?ordCustomers():T==='pay'?ordPayCheck():T==='import'?ordImport():ordList(L);
   return loadingOr(head+body);
 }
+// open online orders (delivery and Extra, any month): the first thing on the Orders page, packed first-to-go
+function openOnline(){
+  const rank={new:0,ready:1,out:2};
+  const L=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)).sort((a,b)=>(rank[a.dl.st]??3)-(rank[b.dl.st]??3)||String(a.at).localeCompare(String(b.at)));
+  if(!L.length)return `<div class="panel oopen none"><h2>Open online orders</h2><span class="muted small">None — every delivery is done.</span></div>`;
+  const days=o=>(Date.now()-Date.parse(o.at))/864e5,age=o=>Math.max(0,Math.floor(days(o)));
+  const late=L.filter(o=>days(o)>2).length;
+  const row=o=>{const cu=custOf(o)||{},a=age(o),due=unpaid(o);
+    return `<button class="oo" data-act="or_open" data-id="${esc(o.id)}"><span class="st st-${esc(o.dl.st)}">${esc(stLbl(o,o.dl.st))}</span>
+      <span class="ag num ${days(o)>2?'late':''}" title="${esc(dShort(o.day))}">${a?a+' d':'today'}</span>
+      <span class="who"><b>${esc(cu.name||'—')}</b><small class="num">${esc(fmtPh(cu.phone))}</small></span>
+      <span class="wh"><span>${o.dl.pick?'Picks up in store':esc(cu.addr||'')}</span><small>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span>
+      <span class="mn num"><b>${gel(+o.total||0)}</b><small class="${due?'due':''}">${chChip(chOf(o))}${due?' to collect':''}</small></span></button>`};
+  return `<div class="panel oopen"><div class="oohd"><h2>Open online orders <span class="chip">${L.length}</span>${late?` <span class="chip bad">${late} older than 2 days</span>`:''}</h2></div><div class="oogrid">${L.map(row).join('')}</div></div>`;
+}
 function monthOrders(m){return [...S.pos.values()].filter(o=>o&&o.lines&&String(o.day||'').startsWith(m)).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
 
 function ordDash(L,m){
@@ -4522,7 +4562,7 @@ function ordDash(L,m){
   return `${unl.length?`<div class="panel row stockbar" style="gap:10px;flex-wrap:wrap;margin-bottom:14px;border-color:var(--accent)"><span class="chip warn">Stock</span><span>${unl.length} product line${unl.length===1?'':'s'} in ${new Set(unl.map(x=>x.o.id)).size} order${new Set(unl.map(x=>x.o.id)).size===1?'':'s'} ${unl.length===1?"isn't":"aren't"} linked to a product, so ${unl.length===1?"it didn't":"they didn't"} come off the store count.</span><span class="spacer"></span><button class="btn amber" data-act="or_linkold">Link them</button></div>`:''}<div class="kpis"><div class="kpi"><div class="lbl">Orders · ${esc(mLabel(m))}</div><div class="val num">${fmt(live.length)}</div><div class="delta">${gel(tot)}${(()=>{const M=metrics(m);const pf=live.reduce((a,o)=>a+platFee(o),0);return M.accurate?' · profit <b>'+gel(M.gross-pf)+'</b>'+(pf?' <span class="muted">after '+gel(pf)+' to Wolt/Glovo/Extra</span>':''):''})()}</div></div>
    <div class="kpi"><div class="lbl">Average order</div><div class="val num">${live.length?gel(tot/live.length):'—'}</div><div class="delta">${dl.length} delivery & Extra orders</div></div>
    <div class="kpi"><div class="lbl">Still to be paid</div><div class="val num ${un.length?'neg':''}">${gel(un.reduce((a,o)=>a+(+o.total||0),0))}</div><div class="delta">${un.length} order${un.length===1?'':'s'}${un.length?' · <button class="linkbtn" data-act="or_fst" data-v="unpaid">see them →</button>':''}</div></div>
-   <div class="kpi"><div class="lbl">Deliveries not finished</div><div class="val num ${late.length?'neg':''}">${dl.filter(o=>o.dl.st!=='done').length}</div><div class="delta">${late.length?late.length+' older than 2 days':'none late'}</div></div></div>
+   ${(()=>{const op=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)),lt=op.filter(o=>(Date.now()-Date.parse(o.at))/864e5>2).length;return `<div class="kpi"><div class="lbl">Deliveries not finished</div><div class="val num ${lt?'neg':''}">${op.length}</div><div class="delta">${lt?lt+' older than 2 days':'none late'}</div></div>`})()}</div>
   <div class="odash"><div class="panel"><h2>Orders per day</h2><p class="sub">Money from each day's orders, by type. Hover a day for the split.</p>
     <div class="olegend">${by.map(c=>`<span><i style="background:var(--ch-${c.k})"></i>${esc(c.t)} <b class="num">${gel(c.a)}</b></span>`).join('')}</div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orders per day by type" id="ordSvg">${g}${bars}</svg></div>
@@ -4543,7 +4583,7 @@ function ordList(L){
    <td${cu?'':' class="nocust"'}>${cu?`<b>${esc(cu.name||'—')}</b><div class="small muted num">${esc(fmtPh(cu.phone))}</div>`:'<span class="muted">—</span>'}</td><td class="small hm">${o.dl&&o.dl.pick?'🛍 Picks up in store':cu&&cu.addr?esc(cu.addr):''}</td>
    <td class="small">${o.lines.map(l=>esc((l.q>1?l.q+'× ':'')+l.n)+priceNote(l)).join(', ')}</td><td class="small">${esc(payLabel(o))}${unpaid(o)?' <span class="chip bad">unpaid</span>':''}</td>
    <td class="r num"><b>${gel(o.total)}</b>${o.ship?`<div class="small muted">incl. ${gel(o.ship)} delivery</div>`:''}</td><td>${o.status==='void'?'<span class="chip bad">cancelled</span>':o.dl&&o.dl.st?`<span class="chip ${o.dl.st==='done'?'good':'warn'}">${stLbl(o,o.dl.st)}</span>${o.dl.seen?`<div class="small muted">✓ ${esc(o.dl.seen.by)}</div>`:o.src==='mars'?'<div class="small muted">not seen yet</div>':''}`:''}</td><td class="small muted hm">${srcOf(o)}${o.no?' №'+o.no:''}</td></tr>`};
-  return kp+fl+(rows.length?`<div class="panel"><div class="tablewrap"><table class="ordt"><thead><tr><th>Day</th><th>Type</th><th>Customer</th><th class="hm">Address</th><th>Products</th><th>Payment</th><th class="r">Amount</th><th>Status</th><th class="hm">From</th></tr></thead><tbody>${rows.slice(0,S.ord.all?2000:200).map(tr).join('')}</tbody></table></div>${rows.length>200&&!S.ord.all?`<div class="row mt"><button class="btn" data-act="or_all">Show all ${rows.length}</button></div>`:''}</div>`
+  return openOnline()+kp+fl+(rows.length?`<div class="panel"><div class="tablewrap"><table class="ordt"><thead><tr><th>Day</th><th>Type</th><th>Customer</th><th class="hm">Address</th><th>Products</th><th>Payment</th><th class="r">Amount</th><th>Status</th><th class="hm">From</th></tr></thead><tbody>${rows.slice(0,S.ord.all?2000:200).map(tr).join('')}</tbody></table></div>${rows.length>200&&!S.ord.all?`<div class="row mt"><button class="btn" data-act="or_all">Show all ${rows.length}</button></div>`:''}</div>`
    :`<div class="panel empty"><b>No orders here</b>${L.length?'Nothing matches the filters.':'Orders rung on the register or typed here appear in this list.'}</div>`);
 }
 /* ---------- new order ---------- */
@@ -5374,7 +5414,7 @@ function toolSale(){
      <label class="field" style="margin:0"><span>Discount %</span><input class="input num" id="tlPct" inputmode="numeric" value="${esc(T.pct)}" style="width:90px"></label>
      <div style="flex:1;min-width:220px"><div class="small muted">Selected</div><b>${fmt(S1.length)} product${S1.length===1?'':'s'}</b>${S1.length-ok.length?` <span class="chip warn">${S1.length-ok.length} would go below cost, skipped</span>`:''}</div>
      <button class="btn primary" data-act="tl_apply" ${ok.length?'':'disabled'}>Put ${fmt(ok.length)} on sale −${esc(T.pct)}%</button><button class="btn" data-act="tl_end" ${S1.some(o=>o.on)?'':'disabled'}>End sale for selected</button></div>
-    <p class="small muted" style="margin:10px 0 0">The register charges the sale price at once. Prices round to whole lari and never go below cost. Sales rate: ${esc(rateInfo())}.</p></div>
+    <p class="small muted hint" style="margin:10px 0 0">The register charges the sale price at once. Prices round to whole lari and never go below cost. Sales rate: ${esc(rateInfo())}.</p></div>
    <div class="row mt" style="gap:8px;flex-wrap:wrap"><div class="pills">${[['slow','Slow movers'],['stock','All in stock'],['on','On sale now'],['all','All with a price']].map(([k,t])=>`<button data-act="tl_sf" data-v="${k}" aria-pressed="${f===k}">${t}<b>${cnt(k)}</b></button>`).join('')}</div><span class="spacer"></span>
     <input class="input" id="tlSQ" placeholder="Search" value="${esc(T.sq||'')}" style="max-width:200px"><button class="btn sm" data-act="tl_selAll">Select shown</button><button class="btn sm" data-act="tl_selNone">Clear selection</button></div>
    <p class="small muted">${fmt(L.length)} products · ${gel(tied)} tied up at cost. Slow movers: in stock and more than a year's sales on hand, slowest first.</p>
@@ -5678,6 +5718,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
   if(b.dataset.vmore){tidyOpen.add(b.dataset.vmore);b.previousElementSibling.classList.add('vall');return}
   const T=b.dataset.ib.split(' ').map(i=>document.getElementById(i)).filter(Boolean);if(!T.length)return;const o=b.getAttribute('aria-expanded')!=='true';T.forEach(t=>t.classList.toggle('open',o));b.setAttribute('aria-expanded',o)},true);
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
+
+// a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
+const BUILD='2026-12-01-open';
+async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
+  const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+  const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
+  if(idle())return go();toast('A new version of Mars is ready — it loads when you close this window',6000);const w=setInterval(()=>{if(idle()){clearInterval(w);go()}},5000)}catch(e){}}
+setInterval(checkUpdate,300000);addEventListener('load',()=>setTimeout(checkUpdate,20000));document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 boot();
 </script>
