@@ -84,7 +84,8 @@ await page.evaluate(() => S.db.doc('tx/t1').set({ date: '2026-12-01', cat: 'othe
 await page.evaluate(() => go('overview')); await page.waitForTimeout(700);
 check('Overview shows the delivery', (await page.textContent('.rvp')).includes('Silkpost'));
 await page.click('[data-act="rv_all"]'); await page.waitForTimeout(500);
-check('Received tab lists the delivery', (await page.textContent('#main')).includes('Silkpost'));
+await page.click('[data-act="rv_f"][data-v="dlv"]'); await page.waitForTimeout(400);
+check('Received tab lists the delivery', (await page.textContent('.rvcard')).includes('Silkpost'));
 check('no page errors', !errors.length, errors);
 await b.close();
 console.log(fails ? fails + ' failed' : 'all passed');

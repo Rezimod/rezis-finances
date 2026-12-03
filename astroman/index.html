@@ -903,6 +903,14 @@ body:has(.wcs) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));
 @media (max-width:860px){.wcs .wcpic{height:160px}.wcs .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wcs .foot .spacer{display:none}.wcs .foot #wcNext{grid-column:1/-1;height:48px;font-size:15px}}
 /* store checks (აღწერა on the register) */
 .rcp{margin-bottom:12px}
+.rvday{margin-top:18px}
+.panel.rvcard{padding:0!important;margin-bottom:10px;overflow:hidden}.rvcard.void{opacity:.55}
+.rvh{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:var(--surface-2);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rvh .rvt{font-size:16px;font-weight:700}.rvh .rvw{flex:1;min-width:0}.rvh small{color:var(--muted);font-size:12px}
+.rvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:22px;padding:4px 14px 8px}
+.rvl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.rvl b{font-size:15px}
+@media (max-width:640px){.rvls{grid-template-columns:1fr}.rvh{flex-wrap:wrap}.rvh .chip{order:5}}
 @media (max-width:640px){.rvrow{grid-template-columns:minmax(0,1fr) auto}.rvrow .ob{grid-column:1/-1}.rvrow .chip{justify-self:start}}
 .rcnone{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:10px 16px}
 .rchd{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
@@ -5114,20 +5122,32 @@ function recvPanel(){
 }
 const recvPcs=r=>r.lines.reduce((a,l)=>a+(+l.q||0),0);
 const recvFrom=r=>r.from==='wh'?'From the warehouse':'Other'+(r.fromNote?' · '+r.fromNote:'');
-function recvRow(r){const v=r.status==='void';
-  if(r.ship)return `<div class="orow rvrow click" data-act="rv_ship" data-id="${esc(r.id)}" style="cursor:pointer"><span class="ob"><span class="op">${esc(r.fw)}: ${esc(r.lines.map(l=>{const x=S.catalog.get(String(l.b));return (l.q>1?l.q+'× ':'')+(x?x.n:l.n)}).join(', '))}</span><small>${esc(dtShort(r.at))} · put in stock</small></span><span class="chip good">${dlvTo(r)}</span><b class="num">+${fmt(recvPcs(r))} pcs</b></div>`;
-  return `<div class="orow rvrow click ${v?'void':''}" data-act="rv_open" data-id="${esc(r.id)}" style="cursor:pointer"><span class="ob"><span class="op">${esc(r.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${esc(dtShort(r.at))} · ${esc(r.user?r.user.name:'?')} · ${esc(recvFrom(r))}${v?' · <b style="color:var(--bad)">voided</b>':''}</small></span><span class="chip ${r.from==='wh'?'':'good'}">${r.from==='wh'?'Warehouse → store':'Other → store'}</span><b class="num">+${fmt(recvPcs(r))} pcs</b></div>`}
+const recvDay=r=>{const d=dayOfIso(r.at);return d===today()?'Today':d===addDay(today(),-1)?'Yesterday':new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
+const recvWho=r=>r.ship?r.fw:(r.user?r.user.name:'?');
+const recvName=l=>{const x=S.catalog.get(String(l.b));return x?x.n:l.n};
+const recvChip=r=>r.ship?`<span class="chip good">${dlvTo(r)}</span>`:`<span class="chip">${r.from==='wh'?'Warehouse → store':'Other → store'}</span>`;
+const recvTap=r=>`data-act="${r.ship?'rv_ship':'rv_open'}" data-id="${esc(r.id)}"`;
+function recvRow(r){
+  return `<div class="orow rvrow click" ${recvTap(r)} style="cursor:pointer"><span class="ob"><span class="op"><b>${esc(recvDay(r))} · ${esc(dtShort(r.at).slice(6))} · ${esc(recvWho(r))}</b></span><small>${esc(r.lines.map(l=>(l.q>1?l.q+'× ':'')+recvName(l)).join(', '))}</small></span>${recvChip(r)}<b class="num">+${fmt(recvPcs(r))} pcs</b></div>`}
+// one receipt: who and when, then every product on its own line
+function recvCard(r){const v=r.status==='void';
+  return `<div class="panel rvcard ${v?'void':''}"><button class="rvh" ${recvTap(r)}><span class="rvt num">${esc(dtShort(r.at).slice(6))}</span><span class="rvw"><b>${esc(recvWho(r))}</b>${!r.ship&&r.fromNote?` <small>${esc(r.fromNote)}</small>`:''}${v?' <small style="color:var(--bad)">voided</small>':''}</span>${recvChip(r)}<b class="num">+${fmt(recvPcs(r))} pcs</b></button>
+   <div class="rvls">${r.lines.map(l=>{const x=S.catalog.get(String(l.b));return `<div class="rvl">${thumb(x||{n:l.n},34)}<span>${esc(recvName(l))}</span><b class="num">${fmt(l.q)}</b></div>`}).join('')}</div></div>`}
 function countRecv(){
   const L=recvList(),A=moveList();
   if(!A.length)return `<div class="panel empty"><b>Nothing received yet</b><span>On the register: ☰ → მიღება. The consultant picks “from the warehouse” or “other” and the products that arrived. From the warehouse: added to the store and taken off the warehouse. Other: added to the store only.</span></div>`;
   const ok=L.filter(r=>r.status!=='void');const since=addDay(today(),-29);const m=ok.filter(r=>dayOfIso(r.at)>=since);
   const wh=m.filter(r=>r.from==='wh').reduce((a,r)=>a+recvPcs(r),0),ot=m.filter(r=>r.from!=='wh').reduce((a,r)=>a+recvPcs(r),0);
   const dl=dlvList().filter(r=>dayOfIso(r.at)>=since);
+  const f=S.cnt.rv||'store';const X=f==='store'?L:f==='dlv'?dlvList().sort((a,b)=>b.at.localeCompare(a.at)):A;
+  const pills=`<div class="pills mt" style="margin-bottom:4px">${[['store','Store receipts',L.length],['dlv','Deliveries',A.length-L.length],['all','All',A.length]].map(([k,n,c])=>`<button data-act="rv_f" data-v="${k}" aria-pressed="${f===k}">${n}<b>${c}</b></button>`).join('')}</div>`;
+  const days=new Map();X.slice(0,200).forEach(r=>{const d=dayOfIso(r.at);days.set(d,[...(days.get(d)||[]),r])});
+  const list=days.size?[...days].map(([d,R])=>{const live=R.filter(r=>r.status!=='void');return `<div class="sech rvday"><h2>${esc(dLong(d))}${d===today()?' · today':d===addDay(today(),-1)?' · yesterday':''}</h2><span>${live.length} receipt${live.length===1?'':'s'} · <b class="num">${fmt(live.reduce((a,r)=>a+recvPcs(r),0))}</b> pcs</span></div>${R.map(recvCard).join('')}`}).join(''):'<div class="panel empty"><b>Nothing here yet</b></div>';
   return `<div class="kpis"><div class="kpi"><div class="lbl">Deliveries · last 30 days</div><div class="val num">${fmt(dl.reduce((a,r)=>a+recvPcs(r),0))}<small> pcs</small></div><div class="delta">${dl.length} shipment${dl.length===1?'':'s'} put in stock</div></div>
    <div class="kpi"><div class="lbl">Received in the store · 30 days</div><div class="val num">${fmt(wh+ot)}<small> pcs</small></div><div class="delta">${m.length} receipt${m.length===1?'':'s'}</div></div>
    <div class="kpi"><div class="lbl">From the warehouse</div><div class="val num">${fmt(wh)}<small> pcs</small></div><div class="delta">taken off the warehouse</div></div>
    <div class="kpi"><div class="lbl">From elsewhere</div><div class="val num">${fmt(ot)}<small> pcs</small></div><div class="delta">warehouse not touched</div></div></div>
-  <div class="panel mt"><h2>Received · მიღება</h2><p class="sub">Deliveries you put in stock and what the consultants received on the register, newest first. Tap one for the list. A voided receipt changes nothing.</p><div class="olist">${A.slice(0,300).map(recvRow).join('')}</div></div>`;
+  ${pills}${list}`;
 }
 function rvModal(id){
   const r=S.shift.get(id);if(!isRecv(r))return;const v=r.status==='void';const wh=r.from==='wh';
@@ -5139,7 +5159,8 @@ function rvModal(id){
 async function rvAct(a,b){
   if(a==='rv_open')return rvModal(b.dataset.id);
   if(a==='rv_ship')return openShip(b.dataset.id);
-  if(a==='rv_all'){S.cnt.tab='recv';lsSet('af.cntTab','recv');return go('count')}
+  if(a==='rv_f'){S.cnt.rv=b.dataset.v;return render()}
+  if(a==='rv_all'){S.cnt.tab='recv';S.cnt.rv='store';lsSet('af.cntTab','recv');return go('count')}
   if(a==='rv_void'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to void';return}const r=S.shift.get(b.dataset.id);if(!isRecv(r)||r.status==='void')return;b.disabled=true;
     const {id,...rest}=r;await S.db.doc('shift/'+r.id).set({...rest,status:'void',voidAt:new Date().toISOString(),voidBy:{id:'owner',name:'Owner'},voidWhy:'Voided from Mars'});closeModal();toast('Receipt voided');return}
 }
@@ -5739,7 +5760,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-03-received';
+const BUILD='2026-12-03-receipts2';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
