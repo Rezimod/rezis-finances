@@ -71,6 +71,20 @@ await page.click('[data-act="shipUnstock"]'); await page.click('[data-act="shipU
 check('Undo takes the pieces back out', d('catalog', 'N079244').qs === 2 && d('catalog', 'W15756').qw === 0 && !d('ships', 's1').stocked, { lex: d('catalog', 'N079244').qs, bmw: d('catalog', 'W15756').qw });
 await page.waitForSelector('[data-act="shipStock"]');
 check('after Undo the “Put in stock” button is back', await page.isVisible('[data-act="shipStock"]'));
+// a save cut off halfway: the products arrived, the shipment mark did not → the second try must not add them again
+const stockAll = async () => { await page.click('[data-act="shipStock"]'); await page.waitForSelector('[data-skall]'); await page.click('[data-skall="qw"]'); await page.click('[data-act="st_stockGo"]'); await page.waitForTimeout(700); };
+await stockAll();
+const n1 = store.size, w1 = [d('catalog', 'N079244').qw, d('catalog', 'W15756').qw];
+await page.evaluate(() => { const { id, stocked, ...r } = S.ships.get('s1'); return S.db.doc('ships/s1').set(r); }); await page.waitForTimeout(600);
+await page.waitForSelector('[data-act="shipStock"]'); await stockAll();
+check('a second try after a cut-off save adds nothing twice', w1[0] === 16 && d('catalog', 'N079244').qw === 16 && d('catalog', 'W15756').qw === w1[1] && d('ships', 's1').stocked.lines.length === 3, { w1, lex: d('catalog', 'N079244').qw, bmw: d('catalog', 'W15756').qw });
+check('and makes no duplicate product', store.size === n1, { n1, now: store.size });
+// the delivery shows on the Overview and in the Received tab
+await page.evaluate(() => S.db.doc('tx/t1').set({ date: '2026-12-01', cat: 'other', gel: 1, account: 'bog', month: '2026-12' })); await page.waitForTimeout(400);
+await page.evaluate(() => go('overview')); await page.waitForTimeout(700);
+check('Overview shows the delivery', (await page.textContent('.rvp')).includes('Silkpost'));
+await page.click('[data-act="rv_all"]'); await page.waitForTimeout(500);
+check('Received tab lists the delivery', (await page.textContent('#main')).includes('Silkpost'));
 check('no page errors', !errors.length, errors);
 await b.close();
 console.log(fails ? fails + ' failed' : 'all passed');
