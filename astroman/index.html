@@ -1631,8 +1631,6 @@ nav.menu .grp{font-size:11px;letter-spacing:0;color:var(--mgSoft);padding-top:8p
 :root[data-theme="light"] .mgDash .marsOrderTag.ready{background:#e1f2ed;color:#08664e}
 :root[data-theme="light"] .mgDash .marsOrderTag.out{background:#e3edfc;color:#205ba6}
 :root[data-theme="light"] .mgDash .marsOrderTag.new{background:#eee7fb;color:#53309b}
-:root[data-theme="light"] .mgDash .marsOrderTag.paid{background:#e3f4e6;color:#16692f}
-:root:not([data-theme="light"]) .mgDash .marsOrderTag.paid{background:#1d4029;color:#a6eebb}
 .mgRef{font-weight:700}
 :root:not([data-theme="light"]) .mgDash .marsOrderTag.late{background:#512b3a;color:#ffc0ce}
 :root:not([data-theme="light"]) .mgDash .marsOrderTag.due{background:#493c27;color:#ffdb9e}
@@ -2089,7 +2087,7 @@ svg[aria-label="გაყიდვების დინამიკა"] path[s
 /* overview: same colours on tags and status tiles */
 .marsOrderTag{border:0!important;font-weight:700!important}
 .marsOrderTag.new{color:var(--c-new)!important;background:var(--c-new-bg)!important}.marsOrderTag.ready{color:var(--c-ready)!important;background:var(--c-ready-bg)!important}.marsOrderTag.out{color:var(--c-out)!important;background:var(--c-out-bg)!important}
-.marsOrderTag.due{color:var(--c-no)!important;background:var(--c-no-bg)!important}.marsOrderTag.cod{color:var(--c-cod)!important;background:var(--c-cod-bg)!important}.marsOrderTag.late{color:#fff!important;background:#ef4444!important}
+.marsOrderTag.due{color:var(--c-no)!important;background:var(--c-no-bg)!important}.marsOrderTag.cod{color:var(--c-cod)!important;background:var(--c-cod-bg)!important}.marsOrderTag.late{color:#fff!important;background:#ef4444!important}.marsOrderTag.paid{color:var(--c-done)!important;background:var(--c-done-bg)!important}
 .mgDash .mgStat{box-shadow:inset 0 3px 0 var(--sc,var(--line))!important}
 .mgDash .mgStat.all{--sc:var(--acc)}.mgDash .mgStat.late{--sc:#ef4444}.mgDash .mgStat.pack{--sc:#f59e0b}.mgDash .mgStat.pay{--sc:#ef4444}
 .mgDash .mgStat.pack b{color:var(--c-new)!important}.mgDash .mgStat.pay b{color:var(--c-no)!important}
@@ -3607,7 +3605,7 @@ function marsModel(){
 }
 // the numbers an order is known by: Mars №, the website order and the Extra.ge order
 const ordRef=o=>[o.no?'№'+o.no:'',o.web&&o.web.no?'საიტი #'+o.web.no:'',(/Extra (\d[\w-]*)/.exec(o.note||'')||[])[1]?'Extra '+/Extra (\d[\w-]*)/.exec(o.note)[1]:''].filter(Boolean).join(' · ');
-const paidTag=o=>unpaid(o)?['due',isCod(o)?'COD · ასაღები':'გადაუხდელი']:['paid',isCod(o)?'COD · აღებული':'გადახდილი'+(PAY_SHORT[o.pay]?' · '+PAY_SHORT[o.pay]:'')];
+const paidTag=o=>unpaid(o)?[isCod(o)?'cod':'due',isCod(o)?'COD · ასაღები':'გადაუხდელი']:['paid',isCod(o)?'COD · აღებული':'გადახდილი'+(PAY_SHORT[o.pay]?' · '+PAY_SHORT[o.pay]:'')];
 function marsOrderList(rows,X){
  if(!rows.length)return '<div class="marsEmpty">შეკვეთები არ არის</div>';
  const st=ST_KA;let day='',h='';
