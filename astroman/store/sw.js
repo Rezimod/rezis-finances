@@ -1,5 +1,5 @@
 // Astroman register: the app shell works offline, product pictures are kept after the first view.
-const V = 'astroman-pos-v11';
+const V = 'astroman-pos-v13';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png', '../brand/astro-mark-160.png', '../brand/astro-full-onlight-240.png'];
 const IMG = 'astroman-pos-img-v1';
 const IMG_MAX = 900;
