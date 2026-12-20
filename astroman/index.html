@@ -1631,6 +1631,9 @@ nav.menu .grp{font-size:11px;letter-spacing:0;color:var(--mgSoft);padding-top:8p
 :root[data-theme="light"] .mgDash .marsOrderTag.ready{background:#e1f2ed;color:#08664e}
 :root[data-theme="light"] .mgDash .marsOrderTag.out{background:#e3edfc;color:#205ba6}
 :root[data-theme="light"] .mgDash .marsOrderTag.new{background:#eee7fb;color:#53309b}
+:root[data-theme="light"] .mgDash .marsOrderTag.paid{background:#e3f4e6;color:#16692f}
+:root:not([data-theme="light"]) .mgDash .marsOrderTag.paid{background:#1d4029;color:#a6eebb}
+.mgRef{font-weight:700}
 :root:not([data-theme="light"]) .mgDash .marsOrderTag.late{background:#512b3a;color:#ffc0ce}
 :root:not([data-theme="light"]) .mgDash .marsOrderTag.due{background:#493c27;color:#ffdb9e}
 :root:not([data-theme="light"]) .mgDash .marsOrderTag.ready{background:#1c443e;color:#9af0d6}
@@ -3602,14 +3605,17 @@ function marsModel(){
  const cmpLab=live?kaM(pm)+' 1–'+upto:kaM(pm);
  return {m,pm,M,P,d,prev,same,day:dayOf(d),yesterday:dayOf(prev),last:dayOf(same),trend,orders,packed,late,orderDay,cmp,cmpLab};
 }
+// the numbers an order is known by: Mars №, the website order and the Extra.ge order
+const ordRef=o=>[o.no?'№'+o.no:'',o.web&&o.web.no?'საიტი #'+o.web.no:'',(/Extra (\d[\w-]*)/.exec(o.note||'')||[])[1]?'Extra '+/Extra (\d[\w-]*)/.exec(o.note)[1]:''].filter(Boolean).join(' · ');
+const paidTag=o=>unpaid(o)?['due',isCod(o)?'COD · ასაღები':'გადაუხდელი']:['paid',isCod(o)?'COD · აღებული':'გადახდილი'+(PAY_SHORT[o.pay]?' · '+PAY_SHORT[o.pay]:'')];
 function marsOrderList(rows,X){
  if(!rows.length)return '<div class="marsEmpty">შეკვეთები არ არის</div>';
  const st=ST_KA;let day='',h='';
  for(const o of rows){const d=X.orderDay(o);
   if(d!==day){day=d;const k=rows.filter(x=>X.orderDay(x)===d);h+=`<div class="mgDayH"><span>${d===today()?'დღეს':(+d.slice(8))+' '+kaM(d.slice(0,7))}</span><b class="num">${k.length} · ${marsMoney(k.reduce((s,x)=>s+(+x.total||0),0))}</b></div>`}
-  const c=custOf(o)||{},late=X.late(o),due=unpaid(o),lab=st[o.dl?.st];
-  const tags=[...(late?[['late','2+ დღე']]:[]),...(lab?[[o.dl?.st||'',lab]]:[]),...(due?[[isCod(o)?'cod':'due',isCod(o)?'COD · ასაღები':'გადაუხდელი']]:[])];
-  h+=`<button class="mgLi ${late?'late':''}" style="--sc:${{new:'#f59e0b',ready:'#3b82f6',out:'#8b5cf6'}[o.dl?.st]||'transparent'}" data-act="or_open" data-id="${esc(o.id)}"><span class="mgLiN"><b>${esc(c.name||'მაღაზია')}</b><small>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([cls,t])=>`<span class="marsOrderTag ${cls}">${t}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}</b></button>`}
+  const c=custOf(o)||{},late=X.late(o),lab=st[o.dl?.st],ref=ordRef(o);
+  const tags=[...(late?[['late','2+ დღე']]:[]),...(lab?[[o.dl?.st||'',lab]]:[]),paidTag(o)];
+  h+=`<button class="mgLi ${late?'late':''}" style="--sc:${{new:'#f59e0b',ready:'#3b82f6',out:'#8b5cf6'}[o.dl?.st]||'transparent'}" data-act="or_open" data-id="${esc(o.id)}"><span class="mgLiN"><b>${esc(c.name||'მაღაზია')}</b><small>${ref?`<span class="mgRef">${esc(ref)}</span> · `:''}${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([cls,t])=>`<span class="marsOrderTag ${cls}">${t}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}</b></button>`}
  return h;
 }
 
@@ -3693,9 +3699,9 @@ function marsDayOrders(X){
  const on=rows.filter(o=>chOf(o)!=='shop'),shop=rows.filter(o=>chOf(o)==='shop'),sum=L=>L.reduce((a,o)=>a+(+o.total||0),0);
  const li=o=>{const c=chOf(o),cu=custOf(o)||{},t=new Date(o.at),tm=isNaN(t)?'':String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
   const who=c==='shop'?'მაღაზია'+(o.user?.name?' · '+o.user.name:''):(cu.name||CHN[c]||c);
-  const chT=c==='shop'?'მაღაზია':o.device==='web'?'საიტი':CHN[c]||c,payT=(unpaid(o)?'გადაუხდელი · ':'')+(PAY_KA[o.pay]||o.pay||'');
-  const tags=[...(c==='shop'?[]:[['new',chT]]),...(payT&&payT!==chT?[[unpaid(o)?'due':'',payT]]:[])];
-  return `<button class="mgLi" style="--sc:${CH_DOT[c]||'transparent'}" data-act="or_open" data-id="${esc(o.id)}"><span class="mgLiN"><b>${esc(who)}</b><small>${tm?tm+' · ':''}${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([cls,x])=>`<span class="marsOrderTag ${cls}">${esc(x)}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}</b></button>`};
+  const chT=c==='shop'?'მაღაზია':o.device==='web'?'საიტი':CHN[c]||c,payT=(unpaid(o)?'გადაუხდელი · ':'')+(PAY_KA[o.pay]||o.pay||''),ref=ordRef(o);
+  const tags=[...(c==='shop'?[]:[['new',chT]]),...(payT&&payT!==chT?[[unpaid(o)?'due':'paid',payT]]:[])];
+  return `<button class="mgLi" style="--sc:${CH_DOT[c]||'transparent'}" data-act="or_open" data-id="${esc(o.id)}"><span class="mgLiN"><b>${esc(who)}</b><small>${tm?tm+' · ':''}${ref?`<span class="mgRef">${esc(ref)}</span> · `:''}${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([cls,x])=>`<span class="marsOrderTag ${cls}">${esc(x)}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}</b></button>`};
  const part=(col,label,L)=>`<span><i style="background:${col}"></i>${label} <b class="num">${L.length} · ${marsMoney(sum(L))}</b></span>`;
  return `<article class="marsCard mgDayOrders">
    <div class="mgSectionHead"><h2>${marsGlassLabel(IC.orders,'დღის შეკვეთები · ონლაინ + მაღაზია','violet')}</h2><span class="mgContext">${X.d===today()?'დღეს':(+X.d.slice(8))+' '+kaM(X.d.slice(0,7))}</span></div>
@@ -6559,7 +6565,7 @@ function openOnline(){
     const where=o.dl.pick?'მაღაზიიდან გაიტანს':(cu.addr||''),ph=String(cu.phone||'').replace(/\D/g,'');
     return `<div class="oo2 s-${esc(o.dl.st||'new')} ${old?'late':''}" role="button" tabindex="0" data-act="or_open" data-id="${esc(o.id)}">
       <span class="oT num"><b>${E.t||'—'}</b>${old?`<small>${ago} დღე</small>`:''}</span>
-      <span class="oW"><b>${esc(cu.name||'—')}</b><small class="num">${esc(fmtPh(cu.phone))}</small></span>
+      <span class="oW"><b>${esc(cu.name||'—')}</b><small class="num">${ordRef(o)?`<span class="mgRef">${esc(ordRef(o))}</span> · `:''}${esc(fmtPh(cu.phone))}</small></span>
       <span class="oI"><span>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${esc(where)}${chOf(o)==='extra'?' · Extra.ge':''}</small></span>
       <span class="oP">${stPill(o)}${payPill(o)}<span class="oTm num">${old?`<em>${ago} დღე</em>`:E.t}${where?' · '+esc(shortAddr(where)):''}</span></span>
       <b class="oM num">${gel(+o.total||0)}</b>${ph?`<a class="oCall" href="tel:${ph}" aria-label="დარეკვა ${esc(cu.name||'')}" onclick="event.stopPropagation()">${ico('phone',18)}</a>`:'<i class="oCall none"></i>'}</div>`};
