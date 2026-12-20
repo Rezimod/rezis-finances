@@ -900,6 +900,9 @@ body:has(.wcs) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));
 .rvh .rvt{font-size:16px;font-weight:700}.rvh .rvw{flex:1;min-width:0}.rvh small{color:var(--muted);font-size:12px}
 .rvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:22px;padding:4px 14px 8px}
 .rvl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.rvft{display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:0 14px 10px}
+.rve{display:grid;grid-template-columns:34px minmax(0,1fr) 84px auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.rve input{text-align:right}.rve.gone{opacity:.45}.rve.gone b{text-decoration:line-through}
 .rvl b{font-size:15px}
 @media (max-width:640px){.rvls{grid-template-columns:1fr}.rvh{flex-wrap:wrap}.rvh .chip{order:5}}
 @media (max-width:640px){.rvrow{grid-template-columns:minmax(0,1fr) auto}.rvrow .ob{grid-column:1/-1}.rvrow .chip{justify-self:start}}
@@ -7110,7 +7113,8 @@ function recvRow(r){
 // one receipt: who and when, then every product on its own line
 function recvCard(r){const v=r.status==='void';
   return `<div class="panel rvcard ${v?'void':''}"><button class="rvh" ${recvTap(r)}><span class="rvt num">${esc(dtShort(r.at).slice(6))}</span><span class="rvw"><b>${esc(recvWho(r))}</b>${!r.ship&&r.fromNote?` <small>${esc(r.fromNote)}</small>`:''}${v?' <small style="color:var(--bad)">voided</small>':''}</span>${recvChip(r)}<b class="num">+${fmt(recvPcs(r))} pcs</b></button>
-   <div class="rvls">${r.lines.map(l=>{const x=S.catalog.get(String(l.b));return `<div class="rvl">${thumb(x||{n:l.n},34)}<span>${esc(recvName(l))}</span><b class="num">${fmt(l.q)}</b></div>`}).join('')}</div></div>`}
+   <div class="rvls">${r.lines.map(l=>{const x=S.catalog.get(String(l.b));return `<div class="rvl">${thumb(x||{n:l.n},34)}<span>${esc(recvName(l))}</span><b class="num">${fmt(l.q)}</b></div>`}).join('')}</div>
+   ${!v&&!r.ship&&S.canWrite||r.editedAt?`<div class="rvft">${r.editedAt?`<small class="muted">edited ${esc(dtShort(r.editedAt))}</small>`:''}${!v&&!r.ship&&S.canWrite?`<button class="btn sm" data-act="rv_edit" data-id="${esc(r.id)}">Edit</button>`:''}</div>`:''}</div>`}
 function countRecv(){
   const L=recvList(),A=moveList();
   if(!A.length)return `<div class="panel empty"><b>Nothing received yet</b><span>On the register: ☰ → მიღება. The consultant picks “from the warehouse” or “other” and the products that arrived. From the warehouse: added to the store and taken off the warehouse. Other: added to the store only.</span></div>`;
@@ -7132,10 +7136,38 @@ function rvModal(id){
   modal(`<h3>Receipt · ${esc(dtShort(r.at))} · ${fmt(recvPcs(r))} pcs</h3><p class="sub">${esc(r.user?r.user.name:'?')} · ${esc(recvFrom(r))}. ${wh?'Added to the store and taken off the warehouse.':'Added to the store; the warehouse is not touched.'}</p>
    <div class="flow">${r.lines.map(l=>{const x=S.catalog.get(String(l.b));return `<div class="ln"><span class="k row" style="gap:8px">${thumb(x||{n:l.n},34)}<span><b>${esc(l.n)}</b><div class="small muted">${esc(l.b)}${l.s!=null?' · store before '+fmt(l.s):''}${wh&&l.w!=null?' · warehouse before '+fmt(l.w):''}${x?'':' · product no longer in the catalog'}</div></span></span><span class="v num">+${fmt(l.q)}</span></div>`}).join('')}</div>
    ${v?`<p class="hint keep">Voided ${esc(dtShort(r.voidAt))} by ${esc(r.voidBy?r.voidBy.name:'?')}: ${esc(r.voidWhy||'')}</p>`:''}
-   <div class="row mt">${v?'':`<button class="btn danger" data-act="rv_void" data-id="${esc(r.id)}" title="Takes these pieces back off the store${wh?' and returns them to the warehouse':''}">Void this receipt</button>`}<span class="spacer"></span><button class="btn" data-close>Close</button></div>`);
+   ${r.editedAt?`<p class="hint keep">Edited ${esc(dtShort(r.editedAt))} by ${esc(r.editedBy?r.editedBy.name:'?')}. As first saved: ${esc((r.origLines||[]).map(l=>(+l.q||0)+'× '+l.n).join(', '))}${r.origFrom&&r.origFrom!==r.from?' · '+(r.origFrom==='wh'?'from the warehouse':'other'):''}</p>`:''}
+   <div class="row mt">${v||!S.canWrite?'':`<button class="btn" data-act="rv_edit" data-id="${esc(r.id)}">Edit</button>`}${v?'':`<button class="btn danger" data-act="rv_void" data-id="${esc(r.id)}" title="Takes these pieces back off the store${wh?' and returns them to the warehouse':''}">Void this receipt</button>`}<span class="spacer"></span><button class="btn" data-close>Close</button></div>`);
+}
+// editing a receipt changes its lines in place; the stock follows on its own (recvQ reads the lines), except for a product
+// counted after the receipt: that count already includes it, so its line no longer moves the stock
+let RE=null;
+function rvEdit(id){const r=S.shift.get(id);if(!isRecv(r)||r.status==='void')return;
+  if(!RE||RE.id!==id)RE={id,from:r.from==='wh'?'wh':'other',lines:r.lines.map(l=>({...l,q:+l.q||0}))};
+  const cats=[...S.catalog.values()].filter(x=>x&&x.b&&!x.hidden&&!catGone(x.b));
+  modal(`<h3>Edit receipt · ${esc(dtShort(r.at))} · ${esc(r.user?r.user.name:'?')}</h3><p class="sub">Change a number, set it to 0 to take the product off, or add one that was missed. The store${RE.from==='wh'?' and the warehouse':''} stock change with it.</p>
+   <div class="pills" style="margin-bottom:8px">${[['wh','From the warehouse'],['other','Other']].map(([k,n])=>`<button data-act="rv_efrom" data-v="${k}" aria-pressed="${RE.from===k}">${n}</button>`).join('')}</div>
+   <div>${RE.lines.map((l,i)=>{const x=S.catalog.get(String(l.b));const late=x&&x.countedAt&&String(x.countedAt)>String(r.at);
+     return `<div class="rve ${l.q?'':'gone'}">${thumb(x||{n:l.n},34)}<span><b>${esc(recvName(l))}</b><div class="small muted">${esc(l.b)}${late?' · counted after this receipt, so the store stock no longer changes with this line':''}</div></span><input class="input num" inputmode="numeric" data-rq="${i}" value="${l.q}"><button class="btn sm" data-act="rv_erm" data-i="${i}" title="Take off this receipt">✕</button></div>`}).join('')}</div>
+   <div class="row mt" style="gap:8px"><input class="input" id="rvAdd" list="rvCats" placeholder="Add a product: type a name or barcode" style="flex:1"><datalist id="rvCats">${cats.map(x=>`<option value="${esc(x.n)} · ${esc(x.b)}">`).join('')}</datalist><button class="btn" data-act="rv_eadd">Add</button></div>
+   <div class="row mt"><button class="btn primary" data-act="rv_esave" data-id="${esc(id)}">Save</button><span class="spacer"></span><button class="btn" data-act="rv_ecancel" data-id="${esc(id)}">Cancel</button></div>`,true);
+  document.querySelectorAll('#modalRoot [data-rq]').forEach(el=>el.oninput=()=>{RE.lines[+el.dataset.rq].q=Math.max(0,Math.floor(parseNum(el.value)||0));el.closest('.rve').classList.toggle('gone',!RE.lines[+el.dataset.rq].q)});
+  const ad=$('#rvAdd');if(ad)ad.onkeydown=e=>{if(e.key==='Enter')act('rv_eadd',ad,e)};
 }
 async function rvAct(a,b){
   if(a==='rv_open')return rvModal(b.dataset.id);
+  if(a==='rv_edit'){RE=null;return rvEdit(b.dataset.id)}
+  if(a==='rv_ecancel'){RE=null;return rvModal(b.dataset.id)}
+  if(a==='rv_efrom'){RE.from=b.dataset.v;return rvEdit(RE.id)}
+  if(a==='rv_erm'){RE.lines[+b.dataset.i].q=0;return rvEdit(RE.id)}
+  if(a==='rv_eadd'){const v=($('#rvAdd').value||'').trim();if(!v)return;const m=v.match(/ · ([^·]+)$/);const bc=m&&S.catalog.has(m[1].trim())?m[1].trim():S.catalog.has(v)?v:catMatch(v);
+    if(!bc){toast('No product found for “'+v+'”');return}const x=S.catalog.get(bc);const l=RE.lines.find(l=>String(l.b)===String(bc));
+    if(l)l.q+=1;else RE.lines.push({b:x.b,n:x.n,q:1});return rvEdit(RE.id)}
+  if(a==='rv_esave'){const r=S.shift.get(b.dataset.id);if(!isRecv(r)||!RE||RE.id!==r.id)return;const lines=RE.lines.filter(l=>l.q>0).map(l=>({...l,q:l.q}));
+    if(!lines.length){toast('A receipt needs at least one product. To cancel it, use Void this receipt');return}
+    b.disabled=true;const {id,...rest}=r;
+    await S.db.doc('shift/'+r.id).set({...rest,lines,from:RE.from,editedAt:new Date().toISOString(),editedBy:{id:'owner',name:'Owner'},origLines:r.origLines||r.lines,origFrom:r.origFrom||r.from});
+    RE=null;closeModal();toast('Receipt saved · '+lines.reduce((a,l)=>a+l.q,0)+' pcs');return}
   if(a==='rv_ship')return openShip(b.dataset.id);
   if(a==='rv_f'){S.cnt.rv=b.dataset.v;return render()}
   if(a==='rv_all'){S.cnt.tab='recv';S.cnt.rv='store';lsSet('af.cntTab','recv');return go('count')}
