@@ -607,7 +607,7 @@ function push(c,id,d){const op={op:'set',c,id,d:JSON.parse(JSON.stringify(d))};o
 async function flush(){
   if(busy||!outbox.length||!P.u)return;busy=true;status();
   const batch=outbox.slice(0,25);inflight=batch;
-  try{await gasCall({action:'pos_write',ops:batch});const ids=new Set(batch.map(o=>o.c+'/'+o.id+JSON.stringify(o.d)));outbox=outbox.filter(o=>!ids.has(o.c+'/'+o.id+JSON.stringify(o.d)));inflight=[];saveOutbox();fails=0;busy=false;status();if(outbox.length)flush()}
+  try{await gasCall({action:'pos_write',ops:batch,tok:P.tok||lsGet('pos.tok')||''});const ids=new Set(batch.map(o=>o.c+'/'+o.id+JSON.stringify(o.d)));outbox=outbox.filter(o=>!ids.has(o.c+'/'+o.id+JSON.stringify(o.d)));inflight=[];saveOutbox();fails=0;busy=false;status();if(outbox.length)flush()}
   catch(e){inflight=[];busy=false;fails++;status();if(e.code==='bad_key'||e.code==='old_backend'||e.code==='not_allowed'){toast(e.message,6000);return}clearTimeout(flushT);flushT=setTimeout(flush,Math.min(60000,4000*fails))}
 }
 // A delta read only adds and updates; records that vanished are dropped on the full read (on open and every 30 min).
@@ -729,13 +729,13 @@ function vSetup(){
 function bindSetup(){$('#suGo').onclick=()=>{const v=$('#suLink').value.trim();const m=v.match(/connect=([A-Za-z0-9+/=_-]+)/);if(!m){$('#suMsg').textContent='ბმული არ არის სწორი';return}location.hash='connect='+m[1];if(!connect()){$('#suMsg').textContent='ბმული არ არის სწორი';return}render()}}
 
 // the login picks whoever's shift is open today, otherwise who is on the rota today
-function loginUsers(){return P.cfg.users&&P.cfg.users.length?P.cfg.users:[{id:'default',name:'კონსულტანტი',pin:''}]}
+function loginUsers(){return P.cfg.users&&P.cfg.users.length?P.cfg.users:[{id:'default',name:'კონსულტანტი'}]}
 function loginUser(){const users=loginUsers(),os=openShift(),osToday=os&&String(os.day||String(os.openedAt).slice(0,10))===today(),duty=onDuty();
   const pre=(osToday&&os.user&&os.user.id)||(duty&&duty.id);return users.find(x=>x.id===P.loginSel)||users.find(x=>x.id===pre)||users[0]}
 function vLogin(){
   const users=loginUsers(),u=loginUser();
   const os=openShift(),osToday=os&&String(os.day||String(os.openedAt).slice(0,10))===today(),duty=onDuty();
-  const needPin=!!u.pin;
+  const needPin=!!u.hasPin;
   return header()+`<div class="login"><div class="box"><img src="../brand/astro-full-onlight-240.png" alt="Astroman" style="height:72px;display:block;margin:0 auto 10px"><h1 style="text-align:center">ვინ არის ცვლაში?</h1><div class="muted" style="text-align:center">აირჩიეთ სახელი${needPin?' და აკრიფეთ PIN':''}.</div>
    ${osToday&&os.user?`<div class="duty open"><b>${esc(os.user.name)}</b>-ის ცვლა ღიაა ${esc(tShort(os.openedAt))}-დან</div>`:duty?`<div class="duty">დღეს ცვლაში: <b>${esc(duty.name)}</b> · ${hhmm(SHIFT_START)}–${hhmm(SHIFT_END)}</div>`:''}
    <div class="users">${users.map(x=>`<button data-login="${esc(x.id)}" aria-pressed="${x.id===u.id}"><span class="avatar">${esc(initials(x.name))}</span>${esc(x.name)}${x.admin?'<small style="display:block;font-size:11px;opacity:.7">მენეჯერი</small>':duty&&duty.id===x.id?'<small class="today" style="display:block;font-size:11px">დღეს</small>':''}</button>`).join('')}</div>
@@ -745,6 +745,9 @@ function vLogin(){
    :`<button class="btn primary big" style="width:100%" data-login-go="1">შესვლა</button>`}
    ${!P.loaded?`<p class="muted small" style="text-align:center;margin:12px 0 0">კატალოგი იტვირთება…</p>`:''}</div></div>`;
 }
+async function pinLogin(u){if(P.pinBusy)return;P.pinBusy=true;P.pinErr='მოწმდება…';render();
+  try{const r=await gasCall({action:'pos_login',uid:u.id,pin:P.pin||''});P.tok=r.tok||'';lsSet('pos.tok',P.tok);P.pinBusy=false;doLogin(r.user)}
+  catch(e){P.pinBusy=false;P.pin='';P.pinErr=e.message==='wrong_pin'?'არასწორი PIN':e.message==='locked'?'5-ჯერ არასწორი PIN — სცადე 5 წუთში':e.message==='no_user'?'ეს სახელი წაშლილია':e.message;render()}}
 function doLogin(u){P.user={id:u.id,name:u.name,admin:!!u.admin};ssSet('pos.user',JSON.stringify(P.user));P.loginSel=null;P.pin='';P.pinErr='';P.view='sale';render();const os=openShift();if(shiftProblem())return;if(os&&!u.admin)toast('ცვლა გრძელდება · '+tShort(os.openedAt)+'-დან');else if(!os&&!u.admin)shiftOpenModal();else if(u.admin)toast(os?'მენეჯერი · გაყიდვები ჩაიწერება '+(os.user?os.user.name:'')+'-ის ცვლაში':'მენეჯერი · გაყიდვისთვის ჯერ გახსენი ცვლა')}
 
 function vSale(){
@@ -820,10 +823,10 @@ function bind(){
   document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>padKey(b.dataset.key));
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{P.tab=b.dataset.tab;P.q='';render()});
   document.querySelectorAll('[data-login]').forEach(b=>b.onclick=()=>{P.loginSel=b.dataset.login;P.pin='';P.pinErr='';render()});
-  document.querySelectorAll('[data-login-go]').forEach(b=>b.onclick=()=>doLogin(loginUser()));
+  document.querySelectorAll('[data-login-go]').forEach(b=>b.onclick=()=>{if(!(P.cfg.users&&P.cfg.users.length))return doLogin({id:'default',name:'კონსულტანტი'});pinLogin(loginUser())});
   document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{const k=b.dataset.pin;const u=loginUser();
     if(k==='⌫')P.pin=(P.pin||'').slice(0,-1);else if(k==='OK'){}else if((P.pin||'').length<4)P.pin=(P.pin||'')+k;
-    if(k==='OK'||(P.pin||'').length===4){if(P.pin===String(u.pin)){doLogin(u);return}P.pinErr='არასწორი PIN';P.pin='';}else P.pinErr='';render()});
+    if(k==='OK'||(P.pin||'').length===4){pinLogin(u);return}P.pinErr='';render()});
   document.querySelectorAll('[data-split-card]').forEach(b=>b.onclick=()=>{P.pay.splitCard=b.dataset.splitCard;render()});
   document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>{P.pay.method=b.dataset.method;if(!PAY_CASH.has(P.pay.method))P.pay.cash='';render();const c=$('#cash');if(c&&!c.disabled)c.focus()});
   document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;let v=P.pay.cash||'';if(k==='C')v='';else if(k==='⌫')v=v.slice(0,-1);else if(k.startsWith('+'))v=String(r2((parseFloat(v)||0)+ +k.slice(1)));else if(k==='.'){if(!v.includes('.'))v=(v||'0')+'.'}else if(v.replace('.','').length<7)v+=k;P.pay.cash=v;render()});
@@ -1188,7 +1191,7 @@ function farewell(){
   const n=P.user.name;logout();
   modal('',`<div class="bye"><div class="big">🌙</div><h2>სასიამოვნო საღამოს გისურვებ, ${esc(n)}!</h2><div class="muted">ცვლა დასრულებულია და შენახულია${outbox.length?'. დაელოდე, სანამ ყველაფერი შეინახება (ღილაკი ზევით), მერე გამორთე კომპიუტერი.':'. ახლა შეგიძლია კომპიუტერის გამორთვა.'}</div></div><div class="row"><button class="btn primary big" data-close style="flex:1">კარგი</button></div>`);
 }
-function logout(){P.user=null;ssSet('pos.user','');P.pin='';clearCart();render()}
+function logout(){P.user=null;ssSet('pos.user','');P.tok='';lsSet('pos.tok','');P.pin='';clearCart();render()}
 function kvList(sh,S){const rows=[['ცვლა გაიხსნა',dtShort(sh.openedAt)],['გაყიდვები',S.n+' · '+gel(S.total,2)]];PAY.forEach(([k,t])=>{if(S.by[k])rows.push(['  '+t,gel(S.by[k],2)])});rows.push(['საწყისი ნაღდი',gel(sh.openCash,2)],['თანხის მიღება',gel(S.cashIn,2)],['თანხის გაცემა',gel(S.cashOut,2)],['მოსალოდნელი ნაღდი',gel(S.cashExpected,2),'tot']);if(S.voids)rows.push(['გაუქმებული',String(S.voids)]);return rows}
 function kvRows(sh,S){return kvList(sh,S).map(([k,v,c])=>`<div class="${c==='tot'?'sum':''}"><span>${esc(k)}</span><span class="num">${esc(v)}</span></div>`).join('')}
 function shiftReport(){const sh=openShift();if(!sh)return toast('ღია ცვლა არ არის');const S=shiftStats(sh);modal('ცვლის ნავაჭრი',`<div class="kv">${kvRows(sh,S)}</div>`)}
@@ -1555,7 +1558,7 @@ document.addEventListener('keydown',e=>{
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();P.install=e});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
-const BUILD='2026-12-21-shift-rota';
+const BUILD='2026-12-21-server-pin';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
