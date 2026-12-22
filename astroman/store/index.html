@@ -28,6 +28,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 input,textarea{user-select:text}
+.ord,.bcard,.modal{user-select:text;-webkit-user-select:text}
+.ord button,.bcard button,.modal button{user-select:none;-webkit-user-select:none}
+.nw{display:inline-block;white-space:nowrap}
+.cp{display:inline-grid;place-items:center;width:26px;height:26px;margin-left:4px;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-2);vertical-align:middle;flex:none}
+.cp:hover{border-color:var(--brand);color:var(--brand)}.cp.ok{background:var(--good);border-color:var(--good);color:#fff}
+.oprod .cp{margin:0}.bcard .cpall{width:100%;margin-bottom:10px}.btn.ok{background:var(--good);border-color:var(--good);color:#fff}
+@media (max-width:600px){.cp{width:36px;height:36px}}
 .num{font-family:var(--f-num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 [hidden]{display:none!important}
 .muted{color:var(--muted)}.small{font-size:12.5px}.b{font-weight:700}
@@ -232,7 +239,7 @@ header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
 .orow .t{font-family:var(--f-num);font-weight:600}
 .orow .d{font-size:12px;color:var(--muted)}
 .orow.void{opacity:.55;text-decoration:line-through}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;z-index:60;box-shadow:0 12px 32px rgba(0,0,0,.35);max-width:calc(100vw - 32px);animation:toastin .25s var(--ease) both}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;z-index:9500;box-shadow:0 12px 32px rgba(0,0,0,.35);max-width:calc(100vw - 32px);animation:toastin .25s var(--ease) both}
 @keyframes toastin{from{transform:translate(-50%,12px);opacity:0}}
 .setup{flex:1;display:grid;place-items:center;padding:20px}
 .setup .box{width:min(560px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
@@ -374,7 +381,7 @@ header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
 .olate{display:inline-block;background:var(--bad-bg);color:var(--bad);font-weight:700;font-size:12.5px;border-radius:8px;padding:3px 8px;margin-bottom:6px}
 .oprods{background:#FFF7E6;border:2px solid var(--accent);border-radius:14px;padding:8px;display:grid;gap:6px}
 .oplbl{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.04em;padding:0 4px}
-.oprod{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid #F3D9A6;border-radius:12px;padding:6px 12px 6px 6px;text-align:left;cursor:pointer;min-height:76px;font:inherit;color:inherit;transition:transform .1s,box-shadow .15s}
+.oprod{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:12px;align-items:center;background:#fff;border:1px solid #F3D9A6;border-radius:12px;padding:6px 12px 6px 6px;text-align:left;cursor:pointer;min-height:76px;font:inherit;color:inherit;transition:transform .1s,box-shadow .15s}
 .oprod:hover{box-shadow:0 4px 14px -6px rgba(168,106,18,.45)}.oprod:active{transform:scale(.98)}
 .opi{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center}
 .opi img{width:100%;height:100%;object-fit:cover}.opi .ph{font-size:22px}
@@ -620,7 +627,7 @@ async function load(full){
     if(full){const keep=new Set(r.keys||[]);if(keep.size||!r.docs.length){[['catalog',P.cat],['pos',P.pos],['shift',P.shift]].forEach(([c,m])=>{if(keep.size)[...m.keys()].forEach(id=>{if(!keep.has(c+'/'+id))m.delete(id)})})}lastFull=Date.now()}
     r.docs.forEach(x=>col(x.c).set(x.id,x.d));
     if(r.pos)P.cfg={users:[],receipt:{},...r.pos};
-    outbox.forEach(apply);since=r.at||Date.now();P.loaded=true;saveCache();status();render();checkNewOrders();
+    outbox.forEach(apply);since=r.at||Date.now();P.loaded=true;saveCache();status();renderBg();checkNewOrders();
   }catch(e){if(e.code)toast(e.message,6000);setConn(false,P.loaded?'ოფლაინი — ვაჩვენებ შენახულს':'ვერ დავუკავშირდი',true)}
   finally{loading=false}
 }
@@ -694,7 +701,32 @@ function applyBuf(){
 function selectLine(i){P.sel=i;P.buf='';render()}
 
 /* ============================== render ============================== */
-function render(){
+// every redraw keeps the scroll position, as long as the same list is on the screen; the orders board holds on to the
+// order at the top of the screen, so a new order arriving above it does not push the page
+const SCROLLS=['.ords','#grid','.lines','.pay','#clist','#cgrid','#rgrid','.csum','.rdone'];
+function scrollKey(s){return P.view+'|'+(s==='.ords'?P.ord.tab+'|'+(P.ord.q||''):s==='#grid'?P.tab+'|'+P.q:s==='#clist'||s==='#cgrid'?P.cnt.tab+'|'+P.cnt.f+'|'+P.cnt.q:s==='#rgrid'?P.rcv.tab+'|'+P.rcv.q:'')}
+function keepScroll(){
+  const was=SCROLLS.map(s=>{const el=$(s);if(!el||!el.scrollTop)return null;let a=null;
+    if(s==='.ords'){const top=el.getBoundingClientRect().top;const c=[...el.querySelectorAll('.ord')].find(x=>x.getBoundingClientRect().bottom>top+60);if(c)a={id:c.dataset.oid,y:c.getBoundingClientRect().top}}
+    return {s,k:el.dataset.sk,y:el.scrollTop,a}}).filter(Boolean);
+  return same=>{SCROLLS.forEach(s=>{const el=$(s);if(el)el.dataset.sk=scrollKey(s)});
+    was.forEach(w=>{const el=$(w.s);if(!el||(!same&&el.dataset.sk!==w.k))return;el.scrollTop=w.y;
+      const c=w.a&&[...el.querySelectorAll('.ord')].find(x=>x.dataset.oid===w.a.id);if(c)el.scrollTop+=c.getBoundingClientRect().top-w.a.y})};
+}
+const selecting=()=>{const s=getSelection();return !!s&&!s.isCollapsed&&!!s.toString().trim()};
+// redraw after a background sync: waits (up to a minute) while text is being selected, and keeps the cursor in its field
+function renderBg(){
+  clearTimeout(renderBg.t);
+  if(selecting()&&$('#app').contains(getSelection().anchorNode)){renderBg.from=renderBg.from||Date.now();if(Date.now()-renderBg.from<60000){showAck();renderBg.t=setTimeout(renderBg,2000);return}}
+  renderBg.from=0;
+  const f=document.activeElement;const t=f&&f.id&&/^(INPUT|TEXTAREA)$/.test(f.tagName)&&$('#app').contains(f)?{id:f.id,v:f.value,a:f.selectionStart,b:f.selectionEnd}:null;
+  render(true);
+  const n=t&&document.getElementById(t.id);if(n){n.value=t.v;n.focus({preventScroll:true});try{n.setSelectionRange(t.a,t.b)}catch(e){}}
+}
+function render(same){
+  const back=keepScroll();draw();back(same===true);
+}
+function draw(){
   setTimeout(showAck,0);
   const app=$('#app');
   if(!P.u){app.innerHTML=vSetup();bindSetup();return}
@@ -977,11 +1009,12 @@ function showAck(){
   const o=q[0];if(root.dataset.id===o.id&&root.innerHTML)return;root.dataset.id=o.id;
   root.innerHTML=`<div class="block" role="alertdialog" aria-modal="true" aria-label="ახალი ონლაინ შეკვეთა"><div class="bcard">
    <div class="bt">🛵 ახალი ონლაინ შეკვეთა${o.src==='mars'?' · Mars-იდან':''}<span class="spacer"></span><span class="muted" style="text-transform:none;font-weight:600">${esc(dtShort(o.at))}</span></div>
-   <h2>${esc(o.dl.name||'მყიდველი')}</h2><div class="bph num">${esc(fmtPhone(o.dl.phone))}</div>
-   <div class="badr">${placeOf(o)}</div>
+   <h2>${esc(o.dl.name||'მყიდველი')}${cpBtn(o.dl.name,'სახელი')}</h2><div class="bph num">${esc(fmtPhone(o.dl.phone))}${cpBtn(o.dl.phone&&fmtPhone(o.dl.phone),'ტელეფონი')}</div>
+   <div class="badr">${placeOf(o)}${o.dl.pick?'':cpBtn(o.dl.addr,'მისამართი')}</div>
    <div class="bitems">${o.lines.map(l=>{const im=lineImg(l);return `<div><span class="bpi">${im?`<img src="${esc(im)}" alt="" onerror="this.remove()">`:''}<span>${esc(l.n)}${l.q>1?' <b>× '+l.q+'</b>':''}</span></span><b class="num">${gel(l.q*l.p-(+l.d||0))}</b></div>`}).join('')}${o.ship?`<div><span class="muted">მიწოდება</span><span class="num">${gel(o.ship)}</span></div>`:''}</div>
    <div class="bsum"><span>${esc(payName(o))} · ${o.paid===false?'<b style="font-size:15px;color:var(--bad)">გადასახდელია</b>':'<span style="color:var(--good);font-weight:700">გადახდილია</span>'}</span><b class="num">${gel(o.total)}</b></div>
    ${o.note?`<div class="muted" style="margin:-6px 0 12px">📝 ${esc(o.note)}</div>`:''}
+   <button class="btn cpall" data-copy="${esc(orderText(o))}">${svg(CP_I,16)} ყველაფრის კოპირება</button>
    <div class="backs"><button data-ack="seen"><span>👀</span>ვნახე</button><button data-ack="ready"><span>📦</span>გამზადებულია</button>${o.dl.pick?'<button data-ack="done" class="go"><span>🛍</span>გაიტანა</button>':'<button data-ack="out" class="go"><span>🛵</span>კურიერმა წაიღო</button>'}</div>
    ${q.length>1?`<div class="bq">კიდევ ${q.length-1} ახალი შეკვეთა ელოდება</div>`:''}</div></div>`;
   root.querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>ackOrder(o.id,b.dataset.ack));
@@ -992,7 +1025,7 @@ function ackOrder(id,k){
   $('#blockRoot').dataset.id='';toast(k==='seen'?'მონიშნულია · ნანახი':stName(o,k));render();
 }
 // keys typed while the card is up (a barcode scanner, Enter) must not reach the sale screen behind it
-document.addEventListener('keydown',e=>{const r=$('#blockRoot');if(r&&r.innerHTML&&!e.target.closest('#blockRoot')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{const r=$('#blockRoot');if(r&&r.innerHTML&&!e.target.closest('#blockRoot')&&!((e.ctrlKey||e.metaKey)&&e.code==='KeyC')){e.preventDefault();e.stopPropagation()}},true);
 function seenOrd(){try{return new Set(JSON.parse(lsGet('pos.seenOrd')||'[]'))}catch(e){return new Set()}}
 function markSeen(){const s=seenOrd();openOrders().forEach(o=>s.add(o.id));lsSet('pos.seenOrd',JSON.stringify([...s].slice(-500)));P.unseen=[]}
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,0.22].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=t?1046:784;g.gain.setValueAtTime(0.0001,a.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,a.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t+0.2);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+0.22)})}catch(e){}}
@@ -1000,7 +1033,7 @@ function checkNewOrders(){
   if(lsGet('pos.seenOrd')==null){markSeen();return}
   const seen=seenOrd();const fresh=openOrders().filter(o=>o.device!==DEVICE&&!seen.has(o.id)&&!(P.unseen||[]).includes(o.id));
   if(!fresh.length)return;P.unseen=[...(P.unseen||[]),...fresh.map(o=>o.id)];
-  const busy=document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(!busy&&!$('#scrim'))render();
+  const busy=document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(!busy&&!$('#scrim'))renderBg();
 }
 function openOrders(){return [...P.pos.values()].filter(isOpenOrder).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
 function dayHd(d){const t=today(),y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+pad2(y.getMonth()+1)+'-'+pad2(y.getDate());return d===t?'დღეს':d===ys?'გუშინ':(+d.slice(8))+' '+KA_M[+d.slice(5,7)-1]}
@@ -1008,10 +1041,25 @@ function byDay(L,card){let d=null,h='';L.forEach(o=>{const k=String(o.day||o.at|
 // late: not delivered two days after the order, or still unpaid five days after
 function isLate(o){const age=(Date.now()-Date.parse(o.at))/864e5;return (o.dl.st!=='done'&&age>2)||(o.paid===false&&age>5)}
 function courierText(o){return [o.dl.name,fmtPhone(o.dl.phone),o.dl.addr,o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '),o.paid?'გადახდილია':'ჩამოსართმევი: '+fmt(o.total,2)+' ₾'].filter(Boolean).join('\n')}
+// everything written on the order, for the "copy all" button
+function orderText(o){const d=o.dl;return [
+  'შეკვეთა'+(o.no?' №'+o.no:'')+' · '+dtShort(o.at),
+  d&&d.name?'სახელი: '+d.name:'',d&&d.phone?'ტელეფონი: '+fmtPhone(d.phone):'',d?(d.pick?'მაღაზიიდან გაიტანს':d.addr?'მისამართი: '+d.addr:''):'',
+  'პროდუქტი:',...o.lines.map(l=>'- '+l.n+' × '+(+l.q||1)+' — '+fmt(lineTot(l),2)+' ₾'+(l.b?' (კოდი '+l.b+')':'')),
+  o.disc?'ფასდაკლება: '+fmt(o.disc,2)+' ₾':'',o.ship?'მიწოდება: '+fmt(o.ship,2)+' ₾':'','სულ: '+fmt(o.total,2)+' ₾',
+  'გადახდა: '+payName(o)+' · '+(o.paid===false?'გადასახდელია':'გადახდილია'),o.note?'შენიშვნა: '+o.note:'',o.status==='void'?'გაუქმებულია':''].filter(Boolean).join('\n')}
+const CP_I='M9 9h11v11H9zM5 15H4V4h11v1';
+const cpBtn=(t,what)=>t?`<button class="cp" data-copy="${esc(t)}" title="კოპირება: ${esc(what)}" aria-label="კოპირება: ${esc(what)}">${svg(CP_I,16)}</button>`:'';
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';($('#blockRoot').firstElementChild||document.body).appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const ok=await copyText(b.dataset.copy);toast(ok?'დაკოპირდა':'ვერ დაკოპირდა — მონიშნე ტექსტი და დააჭირე Ctrl+C');if(ok){b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('oprod'))e.target.click()});
 // the products of an online order: big, highlighted, each one opens its picture
 function lineImg(l){const x=l.b&&P.cat.get(l.b);return (x&&(x.img||x.big))||l.img||''}
 function prodBox(o){const n=o.lines.reduce((a,l)=>a+(+l.q||0),0);
-  return `<div class="oprods"><div class="oplbl">📦 რა უნდა გაიგზავნოს · ${n} ც.</div>${o.lines.map((l,i)=>{const im=lineImg(l);return `<button class="oprod" data-act="dlPic" data-id="${esc(o.id)}" data-i="${i}" title="დააჭირე — სურათის ნახვა"><span class="opi">${im?`<img src="${esc(im)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'📦'}))">`:'<span class="ph">📦</span>'}</span><span class="opz" aria-hidden="true">🔍</span><span class="opt"><span class="opn">${esc(l.n)}</span><span class="opp num">${gel(+l.p||0)}${(+l.q||0)>1?' · სულ '+gel((+l.q||0)*(+l.p||0)):''}</span></span><span class="opq ${(+l.q||0)>1?'many':''}">${(+l.q||0)>1?'× '+(+l.q):'1 ც.'}</span></button>`}).join('')}</div>`}
+  return `<div class="oprods"><div class="oplbl">📦 რა უნდა გაიგზავნოს · ${n} ც.</div>${o.lines.map((l,i)=>{const im=lineImg(l);return `<div role="button" tabindex="0" class="oprod" data-act="dlPic" data-id="${esc(o.id)}" data-i="${i}" title="დააჭირე — სურათის ნახვა"><span class="opi">${im?`<img src="${esc(im)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'📦'}))">`:'<span class="ph">📦</span>'}</span><span class="opz" aria-hidden="true">🔍</span><span class="opt"><span class="opn">${esc(l.n)}</span><span class="opp num">${gel(+l.p||0)}${(+l.q||0)>1?' · სულ '+gel((+l.q||0)*(+l.p||0)):''}</span></span><span class="opq ${(+l.q||0)>1?'many':''}">${(+l.q||0)>1?'× '+(+l.q):'1 ც.'}</span>${cpBtn(l.n,'პროდუქტი')}</div>`}).join('')}</div>`}
 function prodPicModal(o,i){const l=o&&o.lines[i];if(!l)return;const x=l.b&&P.cat.get(l.b);const im=(x&&(x.big||x.img))||l.img||'';
   modal(l.n,`<div class="ppic" id="ppic">${im?`<img src="${esc(im)}" alt="${esc(l.n)}">`:'<div class="ph">📦<div class="small muted">სურათი არ არის</div></div>'}${(+l.q||0)>1?`<span class="ppq">× ${+l.q}</span>`:''}</div>
    <div class="ppinfo"><div><span class="muted">რაოდენობა</span><b class="num">× ${+l.q||1}</b></div><div><span class="muted">ფასი</span><b class="num">${gel(+l.p||0)}</b></div>${x?`<div><span class="muted">მაღაზიაში</span><b class="num ${liveQ(x)<0?'neg':''}">${liveQ(x)}</b></div><div><span class="muted">საწყობში</span><b class="num">${whLive(x)}</b></div>`:''}</div>
@@ -1029,11 +1077,11 @@ function vOrders(){
   if(q)L=L.filter(o=>(qd.length>=3&&String(o.dl.phone||'').includes(qd))||[o.dl.name,o.dl.addr,o.lines.map(l=>l.n).join(' '),o.no].join(' ').toLowerCase().includes(q));
   const adm=P.user&&P.user.admin;
   const card=o=>{const ST=stepsOf(o);const i=Math.max(0,ST.findIndex(s=>s[0]===(o.dl.st||'new')));const nx=ST[i+1];const v=o.status==='void';
-    return `<div class="ord ch-${esc(chOf(o))} ${!v&&isOpenOrder(o)&&isLate(o)?'late':''}" style="${v?'opacity:.5':''}"><div class="oinfo">${!v&&isOpenOrder(o)&&isLate(o)?'<div class="olate">⏰ 2 დღეზე მეტია ელოდება</div>':''}<div style="margin-bottom:4px">${chTag(chOf(o))}${o.src==='mars'?' <span class="tagch" style="background:#EEE;color:#444">Mars-იდან</span>':''}${o.dl.seen?` <span class="seenby">✓ ${esc(o.dl.seen.by)}</span>`:''}</div><div class="who">${esc(o.dl.name||'—')}<a href="tel:${esc(o.dl.phone)}">${esc(fmtPhone(o.dl.phone))}</a></div><div class="addr">${placeOf(o)}</div>${o.note?`<div class="onote">📝 ${esc(o.note)}</div>`:''}<div class="small muted" style="margin-top:4px">${o.no?'№'+o.no+' · ':''}${esc(dtShort(o.at))} · ${esc(o.user?o.user.name:'')} · ${esc(payName(o))}${o.ship?' · მიწოდება '+gel(o.ship):''}${v?' · <b>გაუქმებულია</b>':''}</div></div>
+    return `<div data-oid="${esc(o.id)}" class="ord ch-${esc(chOf(o))} ${!v&&isOpenOrder(o)&&isLate(o)?'late':''}" style="${v?'opacity:.5':''}"><div class="oinfo">${!v&&isOpenOrder(o)&&isLate(o)?'<div class="olate">⏰ 2 დღეზე მეტია ელოდება</div>':''}<div style="margin-bottom:4px">${chTag(chOf(o))}${o.src==='mars'?' <span class="tagch" style="background:#EEE;color:#444">Mars-იდან</span>':''}${o.dl.seen?` <span class="seenby">✓ ${esc(o.dl.seen.by)}</span>`:''}</div><div class="who">${esc(o.dl.name||'—')}${cpBtn(o.dl.name,'სახელი')}<span class="nw"><a href="tel:${esc(o.dl.phone)}" draggable="false">${esc(fmtPhone(o.dl.phone))}</a>${cpBtn(o.dl.phone&&fmtPhone(o.dl.phone),'ტელეფონი')}</span></div><div class="addr">${placeOf(o)}${o.dl.pick?'':cpBtn(o.dl.addr,'მისამართი')}</div>${o.note?`<div class="onote">📝 ${esc(o.note)}${cpBtn(o.note,'შენიშვნა')}</div>`:''}<div class="small muted" style="margin-top:4px">${o.no?'№'+o.no+' · ':''}${esc(dtShort(o.at))} · ${esc(o.user?o.user.name:'')} · ${esc(payName(o))}${o.ship?' · მიწოდება '+gel(o.ship):''}${v?' · <b>გაუქმებულია</b>':''}</div></div>
      ${prodBox(o)}
-     <div class="amt num">${gel(o.total)}<div style="margin-top:4px">${o.paid===false?'<span class="paychip no">გადასახდელია</span>':'<span class="paychip yes">გადახდილია</span>'}</div></div>
+     <div class="amt num">${gel(o.total)}${cpBtn(fmt(o.total,o.total%1?2:0),'თანხა')}<div style="margin-top:4px">${o.paid===false?'<span class="paychip no">გადასახდელია</span>':'<span class="paychip yes">გადახდილია</span>'}</div></div>
      <div class="acts"><div class="stp">${ST.map((x,j)=>`<button ${v?'disabled':''} data-act="dlSet" data-id="${esc(o.id)}" data-st="${x[0]}" class="${j===i?'on':j<i?'past':''}" title="სტატუსის შეცვლა">${x[1]}</button>`).join('')}</div><span class="spacer"></span>
-      ${v?'':`${nx?`<button class="btn primary sm" data-act="dlStep" data-id="${esc(o.id)}" data-st="${nx[0]}">→ ${nx[1]}</button>`:''}${o.paid===false?`<button class="btn sm" data-act="dlPaid" data-id="${esc(o.id)}">თანხა მივიღეთ</button>`:''}<button class="btn sm" data-act="dlCopy" data-id="${esc(o.id)}">კოპირება</button>${adm?`<button class="btn sm" data-act="dlEdit" data-id="${esc(o.id)}">✎ რედაქტირება</button>`:''}${o.dl.st!=='done'||adm?`<button class="btn sm" data-act="dlVoid" data-id="${esc(o.id)}" style="color:var(--bad)">გაუქმება</button>`:''}`}</div></div>`};
+      <button class="btn sm" data-copy="${esc(orderText(o))}">${svg(CP_I,16)} ყველაფრის კოპირება</button>${v?'':`${nx?`<button class="btn primary sm" data-act="dlStep" data-id="${esc(o.id)}" data-st="${nx[0]}">→ ${nx[1]}</button>`:''}${o.paid===false?`<button class="btn sm" data-act="dlPaid" data-id="${esc(o.id)}">თანხა მივიღეთ</button>`:''}<button class="btn sm" data-act="dlCopy" data-id="${esc(o.id)}">კურიერისთვის</button>${adm?`<button class="btn sm" data-act="dlEdit" data-id="${esc(o.id)}">✎ რედაქტირება</button>`:''}${o.dl.st!=='done'||adm?`<button class="btn sm" data-act="dlVoid" data-id="${esc(o.id)}" style="color:var(--bad)">გაუქმება</button>`:''}`}</div></div>`};
   return header()+`<div class="backbar"><button class="ibtn" data-act="back">${svg(I.back,20)}</button><h2>🛵 ონლაინ შეკვეთები</h2><span class="spacer"></span><span class="muted">${unpaid.length?`გადასახდელი: <b style="color:var(--bad)">${gel(unpaid.reduce((a,o)=>a+(+o.total||0),0))}</b>`:''}</span></div>
   <div class="ords"><div class="ordtabs">${[['open','ღია',openOrders().length],['unpaid','გადასახდელი',unpaid.length],['all','ყველა',null]].map(([k,n,c])=>`<button data-otab="${k}" aria-pressed="${t===k}">${n}${c!=null?' · '+c:''}</button>`).join('')}<input class="input ordsearch" id="oq" placeholder="ძებნა: სახელი, ტელეფონი, მისამართი…" value="${esc(P.ord.q||'')}"><span class="spacer"></span><button class="btn sm primary" data-act="dlNew">+ ახალი შეკვეთა</button></div>
   ${L.length?byDay(L,card):`<div class="empty" style="padding:40px;text-align:center"><div>${q?'ვერაფერი მოიძებნა':'აქ ცარიელია ✨'}</div><div class="small muted">ახალი ონლაინ შეკვეთა: აირჩიე პროდუქტი → გადახდა → „მიწოდება“.</div></div>`}</div>`;
@@ -1066,7 +1114,7 @@ async function dlAct(a,b){
   if(a==='dlUseKnown'){const d=P.pay.dl;const c=d&&knownCustomers().get(normPhone(d.phone));if(c){d.addr=c.addr;d.name=d.name||c.name;$('#dlAddr').value=d.addr;$('#dlName').value=d.name;dlRefreshKnown()}return true}
   if((a==='dlStep'||a==='dlSet')&&o){if(o.dl.st===b.dataset.st)return true;dlUpdate(id,{dl:{st:b.dataset.st,seen:o.dl.seen||{at:new Date().toISOString(),by:P.user.name}}},stName(o,b.dataset.st));return true}
   if(a==='dlEdit'&&o&&P.user.admin){dlEditModal(o);return true}
-  if(a==='dlPic'&&o){prodPicModal(o,+b.dataset.i);return true}
+  if(a==='dlPic'&&o){if(selecting())return true;prodPicModal(o,+b.dataset.i);return true}
   if(a==='dlPaid'&&o){dlUpdate(id,{paid:true},'გადახდა მონიშნულია');return true}
   if(a==='dlCopy'&&o){const t=courierText(o);try{await navigator.clipboard.writeText(t);toast('დაკოპირდა — ჩასვი კურიერთან')}catch(e){modal('კურიერისთვის',`<textarea class="input" style="min-height:140px">${esc(t)}</textarea>`)}return true}
   if(a==='dlVoid'&&o){modal('შეკვეთის გაუქმება',`<p>№${o.no||''} · ${esc(o.dl.name)} · ${gel(o.total,2)} გაუქმდება და მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="dvw" placeholder="მაგ. კლიენტმა გააუქმა, ვერ დავუკავშირდით…"></label><div class="row"><button class="btn danger" id="dvwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);$('#dvw').focus();
@@ -1090,7 +1138,7 @@ function reportHtml(title,sub,rows,extra){
 
 /* ============================== modals & functions menu ============================== */
 function modal(title,body,wide){$('#modalRoot').innerHTML=`<div class="scrim" id="scrim"><div class="modal ${wide?'wide':''}" role="dialog" aria-modal="true"><div class="mh"><span style="width:36px"></span><h3>${esc(title)}</h3><button class="x" data-close aria-label="დახურვა">✕</button></div><div class="mb">${body}</div></div></div>`;
-  $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim'||e.target.closest('[data-close]'))closeModal()});document.addEventListener('keydown',escClose)}
+  $('#scrim').addEventListener('click',e=>{if((e.target.id==='scrim'&&!selecting())||e.target.closest('[data-close]'))closeModal()});document.addEventListener('keydown',escClose)}
 function escClose(e){if(e.key==='Escape')closeModal()}
 function closeModal(){$('#modalRoot').innerHTML='';document.removeEventListener('keydown',escClose)}
 function funcMenu(){
@@ -1209,7 +1257,7 @@ function orderView(id){
   const o=P.pos.get(id);if(!o)return;
   modal('ქვითარი №'+(o.no||''),`<div class="kv">${o.lines.map(l=>`<div><span>${esc(l.n)} <span class="muted">× ${l.q}${l.d?' −'+gel(l.d):''}</span></span><span class="num">${gel(lineTot(l),2)}</span></div>`).join('')}${o.disc?`<div><span>ფასდაკლება</span><span class="num">−${gel(o.disc,2)}</span></div>`:''}<div class="sum"><span>სულ · ${esc(payName(o))}</span><span class="num">${gel(o.total,2)}</span></div></div>
    <div style="margin:6px 0">${chTag(chOf(o))}${o.dl?` <b>${esc(o.dl.name)}</b> · ${esc(fmtPhone(o.dl.phone))} · 📍 ${esc(o.dl.addr)}`:''}</div><div class="muted small">${dtShort(o.at)} · ${esc(o.user.name)}${o.note?' · '+esc(o.note):''}${o.status==='void'?' · <b style="color:var(--bad)">გაუქმებულია</b> '+esc(o.voidWhy||''):''}</div>
-   <div class="row"><button class="btn" id="ovPrint">${svg(I.print,18)} ქვითარი</button><span class="spacer"></span>${o.status!=='void'?`<button class="btn danger" id="ovVoid">გაუქმება</button>`:''}<button class="btn" data-close>დახურვა</button></div>`);
+   <div class="row"><button class="btn" id="ovPrint">${svg(I.print,18)} ქვითარი</button><button class="btn" data-copy="${esc(orderText(o))}">${svg(CP_I,16)} კოპირება</button><span class="spacer"></span>${o.status!=='void'?`<button class="btn danger" id="ovVoid">გაუქმება</button>`:''}<button class="btn" data-close>დახურვა</button></div>`);
   $('#ovPrint').onclick=()=>printHtml(receiptHtml(o));
   const v=$('#ovVoid');if(v)v.onclick=()=>{modal('გაყიდვის გაუქმება',`<p>ქვითარი №${o.no||''} · ${gel(o.total,2)} გაუქმდება და მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="vw" placeholder="მაგ. შეცდომით დაირტყა, დაბრუნება…"></label><div class="row"><button class="btn danger" id="vwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);
     $('#vwGo').onclick=()=>{const w=$('#vw').value.trim();if(!w){$('#vw').focus();return}push('pos',o.id,{...o,status:'void',voidAt:new Date().toISOString(),voidBy:P.user,voidWhy:w});closeModal();render();toast('გაუქმებულია')}};
@@ -1555,9 +1603,9 @@ document.addEventListener('keydown',e=>{
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();P.install=e});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
-const BUILD='2026-12-21-shift-rota';
+const BUILD='2026-12-22-copy-scroll';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
-  const idle=()=>!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+  const idle=()=>!($('.ords')&&$('.ords').scrollTop)&&!selecting()&&!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
   if(idle())return go();toast('ახალი ვერსია მზადაა — განახლდება გაყიდვის შემდეგ',6000);const w=setInterval(()=>{if(idle()){clearInterval(w);go()}},5000)}catch(e){}}
 setInterval(checkUpdate,180000);addEventListener('load',()=>setTimeout(checkUpdate,20000));document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
