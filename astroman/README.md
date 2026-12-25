@@ -123,3 +123,13 @@ Test: `node astroman/tools/check-ordcard.mjs`.
 ## Updates reach every device
 
 GitHub lets browsers keep a page for 10 minutes. Both offline workers now always check the page with the server, so a refresh shows the newest version. The register also checks for a new version every 3 minutes (and when its tab comes back to the front) and reloads by itself when nobody is in the middle of a sale. When releasing, bump `BUILD` in store/index.html.
+
+## Corporate orders (owner only)
+
+Company orders, such as an office buying New Year gifts, have their own card on the main screen: **კორპორატიული შეკვეთები**, with the month's total, what is still to be received and the profit.
+- **+ ახალი კორპორატიული შეკვეთა**: company, tax ID, invoice number, date, payment due date, supplier, and the products. Each product line has its own price, its own unit cost (empty = the catalog cost) and where the pieces came from: the **warehouse**, the **store**, or **bought for this order** (moves no stock; a name not in the catalog is set to this).
+- Saved as unpaid ("მოლოდინში"). Tap the order → **თანხა მოვიდა** with BOG, TBC, the personal account or other when the money arrives. It can be edited, cancelled (tap twice) and restored.
+- Stock: warehouse and store lines are written into the catalog numbers (with `qwT` / `countedAt`, like a shipment going into stock), so the register's counts are right too; an edit or a cancel moves only the difference back.
+- Sales: the order counts in the month's sales and profit (its own costs), on the day it was made, and shows as its own **კორპორატიული** tile on the Sales page.
+- Consultants never see it: the orders are kept in their own `corp` collection, and the register's key only reads sales, shifts and the catalog. The client isn't added to the customer base either.
+- Tests: `node astroman/tools/check-corp-node.mjs` (no browser) and `node astroman/tools/check-corp.mjs` (Playwright).
