@@ -66,6 +66,7 @@ check('sales page has a corporate tile and row opening the corporate order', /áƒ
 // month with no corp: 3 tiles
 T(`S.corp.get(${JSON.stringify(cardId)}).status='void';mergeRegisterSales();S.mc=new Map()`);
 check('month without corporate orders keeps 3 tiles', /--n:3/.test(T(`vSales()`)));
+check('a typed name that only contains a catalog name is not linked to it', T(`cpMatch('Star projector with speaker')`) === null && T(`cpMatch('Star projector')`) === '500');
 const reg = fs.readFileSync(file.replace(/index\.html$/, 'store/index.html'), 'utf8');
 check('register never reads the corp collection', !/['"]corp['"]|corp\//.test(reg));
 T(`S.corp.get(${JSON.stringify(cardId)}).status='ok';mergeRegisterSales();S.mc=new Map()`);

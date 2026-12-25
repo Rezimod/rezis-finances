@@ -6131,6 +6131,9 @@ async function cpApplyStock(had,want){const ks=new Set([...Object.keys(had||{}),
   for(const k of ks){const d=(want[k]||0)-((had||{})[k]||0);if(!d)continue;const [from,b]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)];const cur=S.catalog.get(b);if(!cur)continue;
     await saveCat(b,from==='wh'?{qw:whQ(cur)-d,qwT:now}:{qs:catLive(cur)-d,countedAt:now})}
   return want}
+// a corporate line links to a catalog product only when the name is that product's exact name (picked from the list):
+// a typed name such as "Cosmonaut Nebula Projector with speaker" must not be taken for "Cosmonaut Nebula Projector"
+function cpMatch(name){const k=nrm(name);if(!k)return null;const ex=[...S.catalog.values()].filter(x=>x&&x.b&&!catGone(x.b)&&nrm(x.n)===k);return ex.length?(ex.find(x=>!x.hidden)||ex[0]).b:null}
 const cpUnit=l=>l.c!=null&&l.c!==''&&isFinite(+l.c)?+l.c:costOf(l.b);
 function cpMoney(o){let rev=0,cost=0,unk=0;o.lines.forEach(l=>{const r=(+l.q||0)*(+l.p||0);rev+=r;const c=cpUnit(l);if(c==null)unk+=r;else cost+=c*(+l.q||0)});return {rev:r2(rev),cost:r2(cost),unk:r2(unk),profit:r2(rev-unk-cost)}}
 const cpDue=o=>!o.paid&&o.due&&o.due<today();
@@ -6180,14 +6183,14 @@ function cpPaint(){
   box.innerHTML=`<datalist id="cpCat">${cats.map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist>`+S.cp.lines.map((l,i)=>{const x=l.b&&S.catalog.get(l.b);const st=x?` · მაღაზია ${fmt(catLive(x))} · საწყობი ${fmt(whQ(x))}`:l.n?' · კატალოგში არ არის':'';
    return `<div class="cpLine" data-i="${i}"><input class="input" data-k="n" list="cpCat" placeholder="პროდუქტი" value="${esc(l.n)}" autocomplete="off"><input class="input num" data-k="q" inputmode="numeric" value="${esc(String(l.q))}" aria-label="რაოდენობა"><input class="input num" data-k="p" inputmode="decimal" placeholder="ფასი" value="${esc(String(l.p))}" aria-label="ფასი"><input class="input num" data-k="c" inputmode="decimal" placeholder="${x&&+x.cost>0?'კატ. '+x.cost:'თვითღ.'}" value="${esc(l.c==null?'':String(l.c))}" aria-label="თვითღირებულება ერთეულზე"><select class="input" data-k="from" aria-label="საიდან">${CP_FROM.map(([k,t])=>`<option value="${k}" ${l.from===k?'selected':''}>${t}</option>`).join('')}</select><button class="btn" data-act="cp_del" data-i="${i}" aria-label="წაშლა">✕</button><small class="muted cpSt">${x?'კატალოგი № '+esc(x.b):''}${esc(st)}</small></div>`}).join('');
   box.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>act(b.dataset.act,b,e));
-  box.querySelectorAll('.cpLine input,.cpLine select').forEach(el=>{const ev=el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,()=>{const l=S.cp.lines[+el.closest('.cpLine').dataset.i];const k=el.dataset.k;l[k]=el.value;if(k==='n'){const mb=catMatch(el.value);l.b=mb||null;if(!mb&&l.from!=='buy')l.from='buy'}cpTot()});if(el.dataset.k==='n')el.addEventListener('change',cpPaint)});
+  box.querySelectorAll('.cpLine input,.cpLine select').forEach(el=>{const ev=el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,()=>{const l=S.cp.lines[+el.closest('.cpLine').dataset.i];const k=el.dataset.k;l[k]=el.value;if(k==='n'){const mb=cpMatch(el.value);l.b=mb||null;if(!mb&&l.from!=='buy')l.from='buy'}cpTot()});if(el.dataset.k==='n')el.addEventListener('change',cpPaint)});
   cpTot();
 }
 function cpTot(){if(!S.cp)return;const L=S.cp.lines.map(l=>({...l,q:+l.q||0,p:parseNum(String(l.p))||0,c:String(l.c).trim()===''?null:parseNum(String(l.c))}));const M=cpMoney({lines:L});const t=$('#cpTot'),p=$('#cpProf');if(t)t.textContent=gel(M.rev);if(p)p.textContent=M.unk?'—':gel(M.profit)}
 async function cpSave(btn){
   const v=k=>(($('#'+k)||{}).value||'').trim();const err=m=>{const e=$('#cpErr');if(e)e.textContent=m;toast(m)};
   const name=v('cpName'),day=v('cpDay');if(!name)return err('ჩაწერე კომპანიის სახელი');if(!day||day>today()||day<regFrom()+'-01')return err('აირჩიე თარიღი ('+regFrom()+'-დან)');
-  const lines=S.cp.lines.filter(l=>String(l.n).trim()&&(+l.q||0)>0).map(l=>{const b=l.b||catMatch(l.n)||null;const c=String(l.c==null?'':l.c).trim();const from=b?l.from:'buy';return {b,n:b?S.catalog.get(b).n:String(l.n).trim(),q:Math.max(1,Math.round(+l.q)),p:r2(parseNum(String(l.p))),...(c!==''?{c:r2(parseNum(c))}:{}),from}});
+  const lines=S.cp.lines.filter(l=>String(l.n).trim()&&(+l.q||0)>0).map(l=>{const b=cpMatch(l.n);const c=String(l.c==null?'':l.c).trim();const from=b?l.from:'buy';return {b,n:b?S.catalog.get(b).n:String(l.n).trim(),q:Math.max(1,Math.round(+l.q)),p:r2(parseNum(String(l.p))),...(c!==''?{c:r2(parseNum(c))}:{}),from}});
   if(!lines.length)return err('დაამატე მინიმუმ ერთი პროდუქტი');if(lines.some(l=>!(l.p>0)))return err('ყველა პროდუქტს ფასი სჭირდება');
   const cur=S.cp.id&&S.corp.get(S.cp.id);const now=new Date().toISOString();
   const o={...(cur||{}),day,at:cur&&cur.at||(day===today()?now:new Date(day+'T12:00:00').toISOString()),client:{name,tin:v('cpTin')},invoice:v('cpInv'),due:v('cpDue'),sup:v('cpSup'),note:v('cpNote'),lines,total:r2(lines.reduce((a,l)=>a+l.q*l.p,0)),paid:cur?!!cur.paid:false,pay:cur&&cur.pay||'pending',status:cur&&cur.status||'ok',updatedAt:now,...(cur?{}:{createdAt:now})};
