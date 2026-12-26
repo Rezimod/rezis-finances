@@ -517,6 +517,8 @@ header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
 .duty{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#EEF3FF;text-align:center;font-size:14px}.duty.open{background:#E7F6EC}
 .users small.today{color:var(--brand);font-weight:700}
 .clockBad{background:#d1344b;color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;text-align:center}
+/* no double-tap zoom anywhere; pinch still works */
+html,body,body *{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -1603,7 +1605,9 @@ document.addEventListener('keydown',e=>{
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();P.install=e});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
-const BUILD='2026-12-22-copy-scroll';
+// A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
+addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
+const BUILD='2026-12-26-no-dbl-zoom';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!($('.ords')&&$('.ords').scrollTop)&&!selecting()&&!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

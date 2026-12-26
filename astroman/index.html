@@ -2718,6 +2718,59 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .cashAlertRow span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4}
 .cashAlertRow{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#d1344b;color:#fff;border-radius:12px;padding:11px 14px;font-size:14px;box-shadow:0 10px 30px -10px rgba(209,52,75,.7)}
 .cashAlertRow button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;flex:none}
+/* ===== order edit window ===== */
+.modal.oem{width:min(840px,100%);padding:22px 24px 0}
+.oe{display:flex;flex-direction:column;gap:16px}
+.oe [hidden]{display:none!important}
+.oeHd{display:flex;align-items:flex-start;gap:12px}.oeHd>div{flex:1;min-width:0}.oeHd h3{margin:0;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.oeX{width:36px;height:36px;margin:-4px -6px 0 0;border:0;border-radius:10px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}.oeX:hover{background:var(--surface-2);color:var(--ink)}
+.oe .ovSt button{flex-direction:row;height:40px;gap:8px;font-size:13.5px}
+.oeBox{border:1px solid var(--line);border-radius:14px}
+.oeL{display:grid;grid-template-columns:44px minmax(0,1fr) 108px 96px 84px 30px;gap:12px;align-items:center;padding:10px 10px 10px 12px;border-bottom:1px solid var(--line)}
+.oeImg{width:44px;height:44px;border-radius:10px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center;overflow:hidden}.oeImg img{width:100%;height:100%;object-fit:cover}
+.oe .oeN .input{border-color:transparent;background:none;padding:3px 6px;margin-left:-6px;font-weight:600;font-size:14.5px;text-overflow:ellipsis}.oe .oeN .input:hover{background:var(--surface-2)}.oe .oeN .input:focus{border-color:var(--brand);background:var(--surface)}
+.oeS{font-size:12.5px;line-height:1.35}.oeS:empty{display:none}
+.oeLink{border:0;background:none;padding:0;color:var(--warn);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.oeQt{display:grid;grid-template-columns:34px 1fr 34px;height:38px;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.oeQt button{border:0;background:none;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}.oeQt button:hover:not(:disabled){background:var(--surface-2)}.oeQt button:disabled{opacity:.3;cursor:default}
+.oeQt input{width:100%;min-width:0;border:0;background:none;color:var(--ink);text-align:center;font:inherit;font-weight:700;outline:none;padding:0}.oeQt:focus-within{border-color:var(--brand)}
+.oeP{position:relative;display:block}.oe .oeP .input{height:38px;text-align:right;padding-right:26px}.oeP i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);pointer-events:none}
+.oeL .sum{text-align:right;white-space:nowrap}
+.oeRm{width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}.oeRm:hover{background:var(--bad-bg);color:var(--bad)}
+.oeNone{padding:16px;text-align:center;color:var(--muted);border-bottom:1px solid var(--line)}
+.oeAddP>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.oe .oeAddP .input{border:0;background:none;box-shadow:none;height:46px;padding-left:42px;border-radius:0 0 14px 14px}.oe .oeAddP .input:focus{background:var(--surface-2)}
+.oeCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.oeCol{display:flex;flex-direction:column;gap:12px;min-width:0}.oeCol h4{margin:0;font-size:14px;font-weight:700}
+.oeCol .input{height:40px}.oeCol textarea.input{height:auto;min-height:40px;resize:none;line-height:1.4;overflow:hidden;font:inherit}
+.oeSeg{display:flex;flex-wrap:wrap;gap:5px}
+.oeSeg button{flex:1 1 auto;height:36px;padding:0 7px;border:1px solid var(--line-2);border-radius:10px;background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer}
+.oeSeg button:hover{background:var(--surface-2)}
+.oeSeg button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.oeSeg button.ok[aria-pressed="true"]{background:var(--c-ok-bg);color:var(--c-ok);border-color:currentColor;box-shadow:none}
+.oeSeg button.no[aria-pressed="true"]{background:var(--bad-bg);color:var(--bad);border-color:currentColor;box-shadow:none}
+.oe3{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;align-items:end}.oe3 .field>span{white-space:nowrap}
+.oeWarn{margin:0;font-size:13px;color:var(--warn)}
+.oeLog{font-size:13px;color:var(--muted)}.oeLog summary{cursor:pointer;width:fit-content;padding:4px 0}.oeLog div{display:flex;gap:10px;padding:3px 0}.oeLog b{color:var(--ink-2);min-width:96px}
+.oeFt{max-width:none!important;position:sticky;bottom:0;z-index:4;display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 -24px;padding:14px 24px;background:var(--surface);border-top:1px solid var(--line)}
+.oeFt .err{flex:1 0 100%;color:var(--bad);font-weight:600;font-size:13.5px}.oeFt .err:empty{display:none}
+.oeSum{flex:1;min-width:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.oeSum>b{font-size:26px;line-height:1.1;white-space:nowrap}.oeSum span{font-size:13px;color:var(--muted)}.oeSum span b{color:var(--ink)}.oeSum span b.neg{color:var(--bad)}
+.oeFt .btn{height:44px;padding:0 20px;justify-content:center}.oeFt .btn.primary{min-width:132px;font-size:15px}
+.oeFt .oeDel{border-color:transparent;background:none;color:var(--bad)}.oeFt .oeDel:hover{background:var(--bad-bg)}
+@media (max-width:860px){
+ .modal.oem{padding:26px 16px 0}.oeX{display:none}.oeHd{padding-right:40px}
+ .oeCols{grid-template-columns:minmax(0,1fr);gap:20px}
+ .oeL{grid-template-columns:44px 80px minmax(0,1fr) auto;gap:8px 10px}
+ .oeImg{grid-area:1/1}.oeN{grid-area:1/2/2/4}.oeRm{grid-area:1/4;justify-self:end;width:36px;height:36px}.oeQt{grid-area:2/1/3/3;height:42px;grid-template-columns:44px 1fr 44px}.oeP{grid-area:2/3}.oeL .sum{grid-area:2/4;min-width:64px}
+ .oe .oeP .input,.oeCol .input{height:44px}.oe .oeN .input{font-size:16px}.oeQt input{font-size:16px}
+ .oe .ovSt button{flex-direction:column;height:46px;gap:4px;font-size:12.5px}
+ .oeSeg button{height:42px}.oeCol h4{font-size:15px}
+ .oeFt{margin:0 -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}.oeSum{flex:1 0 100%;justify-content:space-between}.oeFt .btn{flex:1}.oeFt .btn.primary{flex:2}
+}
+@media (max-width:379px){.oe3{grid-template-columns:1fr 1fr}.oe3 .field:first-child{grid-column:1/-1}}
+@media (max-width:860px){.oeFt .oeDel{padding:0 10px;font-size:13px;white-space:nowrap}}
+/* no double-tap zoom anywhere; pinch still works */
+html,body,body *{touch-action:manipulation}
 </style>
 
 <div class="app">
@@ -6894,54 +6947,83 @@ async function orderMark(id,k){
   if(k==='paid'){n.paid=true;n.paidAt=now;if(dl)n.dl=dl}else{if(o.dl.st===k)return;dl.st=k;n.dl=dl}
   buzz();await S.db.doc('pos/'+id).set(n);toast(k==='paid'?'გადახდილად მოინიშნა':'სტატუსი · '+(n.dl.pick&&k==='done'?'გაიტანა':ST_KA[k]));orderView(id);render();
 }
+const kaDt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.getDate()+' '+kaMs(d.toLocaleDateString('sv').slice(0,7))+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function custOrderModal(id){
-  const o=S.pos.get(id);if(!o)return;const c=chOf(o);const cu=custOf(o)||{};
+  const o=S.pos.get(id);if(!o)return;const c=chOf(o);const cu=custOf(o)||{};const live=o.status!=='void';
   S.oe={id,ch:c,lines:o.lines.map(l=>({...l})),q:''};
-  const regCash=!o.src&&o.pay==='cash'&&o.shift;
-  modal(`<h3>${chChip(c)} ${esc(cu.name||'Order')} ${o.no?'<span class="muted">№'+o.no+'</span>':''}</h3>
-   <p class="muted small">${esc(srcOf(o))}${o.user&&o.src!=='mars'&&o.src!=='sheet'?' · '+esc(o.user.name):''} · entered ${esc(dtS(o.at))}${o.dl&&o.dl.seen?' · seen by '+esc(o.dl.seen.by)+' '+esc(dtS(o.dl.seen.at)):''}${o.editedAt?' · last edited '+esc(dtS(o.editedAt)):''}${o.status==='void'?' · <b style="color:var(--bad)">cancelled</b> '+esc(o.voidWhy||''):''}</p>
-   <div class="field"><span>Products — name, quantity, price ₾</span><div id="oeLines"></div><div class="ofsearch" style="margin-top:4px"><input class="input" id="oeQ" placeholder="+ add a product: search the catalog or type a name and press Enter" autocomplete="off"><div class="ofsug" id="oeSug"></div></div></div>
-   <div class="ofgrid mt"><label class="field"><span>ტიპი</span><select class="input" id="omCh">${CHS.map(([k,ic,t])=>`<option value="${k}" ${c===k?'selected':''}>${ic} ${t}</option>`).join('')}</select></label>
-    <label class="field"><span>Date</span><input class="input" type="date" id="omDay" value="${esc(o.day)}" max="${today()}"></label>
-    <label class="field"><span>Delivery fee ₾</span><input class="input num" id="omFee" value="${esc(String(o.ship||0))}" inputmode="decimal"></label>
-    <label class="field"><span>გადახდა</span><select class="input" id="omPay" onchange="const f=document.getElementById('omSplitF');if(f)f.hidden=this.value!=='split'">${Object.entries(PAYS).filter(([k])=>k!=='unknown').map(([k,t])=>`<option value="${k}" ${o.pay===k?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
-    <label class="field" id="omSplitF" ${o.pay==='split'?'':'hidden'}><span>Of which cash · rest by ${esc(POSPAY[Object.keys(o.parts||{}).find(k=>k!=='cash')||'pos'])}</span><input class="input num" id="omSplitCash" inputmode="decimal" value="${esc(String((o.parts&&o.parts.cash)||''))}"></label>
-    <label class="field"><span>Paid</span><select class="input" id="omPaid"><option value="1" ${o.paid!==false?'selected':''}>Paid</option><option value="0" ${o.paid===false?'selected':''}>Not paid yet</option></select></label>
-    <label class="field"><span>სტატუსი</span><select class="input" id="omSt"><option value="">—</option>${OST.map(([k,t])=>`<option value="${k}" ${o.dl&&o.dl.st===k?'selected':''}>${t}</option>`).join('')}</select></label>
-    <label class="field"><span>Name</span><input class="input" id="omName" value="${esc(cu.name||'')}"></label><label class="field"><span>Phone</span><input class="input num" id="omPhone" value="${esc(fmtPh(cu.phone||''))}"></label><label class="field"><span>Discount ₾</span><input class="input num" id="omDisc" value="${esc(String(o.disc||0))}" inputmode="decimal"></label>
-    <label class="field span3"><span>მისამართი</span><input class="input" id="omAddr" value="${esc(cu.addr||'')}"></label>
-    <label class="field span3"><span>Note</span><input class="input" id="omNote" value="${esc(o.note||'')}"></label></div>
-   <div class="small mt" id="omProfit"></div>
-   ${regCash?'<p class="small" style="color:var(--warn);margin:8px 0 0">A cash sale from the register: changing its amount changes what that shift\'s drawer should hold.</p>':''}
-   ${o.dl&&o.dl.log&&o.dl.log.length?`<div class="small muted mt">${o.dl.log.map(x=>esc((OSTN[x.st]||({seen:'Seen',paid:'Paid',edit:'Edited'})[x.st]||x.st)+' · '+dtS(x.at)+(x.by?' · '+x.by:''))).join(' → ')}</div>`:''}
-   <div class="row mt"><div><div class="small muted">Total</div><b class="num" style="font-size:22px" id="omTot"></b></div><span class="spacer"></span>${o.status!=='void'?`<button class="btn danger" data-act="or_void" data-id="${esc(o.id)}">Cancel order…</button>`:`<button class="btn" data-act="or_unvoid" data-id="${esc(o.id)}">Restore order</button>`}<button class="btn" data-close>Close</button>${o.status!=='void'?`<button class="btn primary" data-act="or_upd" data-id="${esc(o.id)}">Save</button>`:''}</div>
-   <div class="err" id="omErr" style="color:var(--bad);font-weight:600"></div>`,true);
-  oeLines();
-  ['omFee','omDisc','omCh'].forEach(k=>{const el=$('#'+k);if(el){el.oninput=oeTot;if(k==='omCh')el.onchange=oeTot}});
-  const q=$('#oeQ');q.oninput=()=>{S.oe.q=q.value;oeSug()};q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=$('#oeSug [data-b]');if(b)oeAdd(b.dataset.b);else if(q.value.trim()){S.oe.lines.push({b:null,n:q.value.trim(),q:1,p:0,d:0});q.value='';S.oe.q='';oeSug();oeLines();const ins=document.querySelectorAll('[data-oe][data-k="p"]');if(ins.length)ins[ins.length-1].focus()}}};
+  const regCash=!o.src&&o.pay==='cash'&&o.shift,pick=!!(o.dl&&o.dl.pick),st=o.dl?o.dl.st||'new':'';
+  const steps=OST.filter(([k])=>!(pick&&k==='out'&&st!=='out')).map(([k])=>[k,pick&&k==='done'?'გაიტანა':ST_KA[k]]);
+  const log=(o.dl&&o.dl.log)||[];const LG={seen:'ნანახია',paid:'გადახდილია',edit:'შეცვლილია'};
+  modal(`<div class="oe">
+   <div class="oeHd"><div><h3>${esc(cu.name||'შეკვეთა')}</h3><div class="ovMeta">${o.no?'№'+o.no+' · ':''}${esc(srcOf(o))}${o.user&&o.src!=='mars'&&o.src!=='sheet'?' · '+esc(o.user.name):''} · ${esc(kaDt(o.at))}${live?'':` · <b class="neg">გაუქმებული${o.voidWhy?' · '+esc(o.voidWhy):''}</b>`}</div></div><button class="oeX" data-close aria-label="დახურვა">${ico('close',18)}</button></div>
+   <input type="hidden" id="omSt" value="${esc(st)}"><input type="hidden" id="omCh" value="${esc(c)}"><input type="hidden" id="omPaid" value="${o.paid===false?'0':'1'}">
+   <div class="ovSt" id="oeSt" style="--n:${steps.length}">${steps.map(([k,l])=>`<button type="button" class="st-${k}" data-seg="omSt" data-v="${k}"><i></i>${l}</button>`).join('')}</div>
+   <section class="oeBox"><div id="oeLines"></div><div class="ofsearch oeAddP">${ico('add',16)}<input class="input" id="oeQ" placeholder="პროდუქტის დამატება" aria-label="პროდუქტის დამატება" autocomplete="off"><div class="ofsug" id="oeSug"></div></div></section>
+   <div class="oeCols">
+    <section class="oeCol"><h4>კლიენტი</h4>
+     <label class="field"><span>სახელი</span><input class="input" id="omName" value="${esc(cu.name||'')}" autocomplete="off"></label>
+     <label class="field"><span>ტელეფონი</span><input class="input num" id="omPhone" type="tel" value="${esc(fmtPh(cu.phone||''))}" autocomplete="off"></label>
+     <label class="field" id="oeAddrF"><span>მისამართი</span><textarea class="input" id="omAddr" rows="2">${esc(cu.addr||'')}</textarea></label>
+     <label class="field"><span>შენიშვნა</span><textarea class="input" id="omNote" rows="1">${esc(o.note||'')}</textarea></label></section>
+    <section class="oeCol"><h4>შეკვეთა</h4>
+     <div class="field"><span>ტიპი</span><div class="oeSeg">${CHS.map(([k,,n])=>`<button type="button" data-seg="omCh" data-v="${k}">${k==='extra'?'Extra':n}</button>`).join('')}</div></div>
+     <div class="field"><span>გადახდა</span><div class="oeSeg two"><button type="button" class="ok" data-seg="omPaid" data-v="1">გადახდილი</button><button type="button" class="no" data-seg="omPaid" data-v="0">გადაუხდელი</button></div><select class="input" id="omPay" aria-label="გადახდის მეთოდი"></select></div>
+     <label class="field" id="omSplitF"><span>აქედან ნაღდი ₾</span><input class="input num" id="omSplitCash" inputmode="decimal" value="${esc(String((o.parts&&o.parts.cash)||''))}"></label>
+     <div class="oe3"><label class="field"><span>თარიღი</span><input class="input" type="date" id="omDay" value="${esc(o.day)}" max="${today()}"></label>
+      <label class="field"><span>მიტანა ₾</span><input class="input num" id="omFee" value="${esc(String(o.ship||0))}" inputmode="decimal"></label>
+      <label class="field"><span>ფასდაკლება ₾</span><input class="input num" id="omDisc" value="${esc(String(o.disc||0))}" inputmode="decimal"></label></div>
+    </section></div>
+   ${regCash?'<p class="oeWarn">სალაროს ნაღდი გაყიდვაა: თანხის შეცვლა შეცვლის იმ ცვლის სალაროს ნაშთს.</p>':''}
+   ${log.length?`<details class="oeLog"><summary>ისტორია</summary>${log.map(x=>`<div><b>${esc(LG[x.st]||ST_KA[x.st]||x.st)}</b><span>${esc(kaDt(x.at))}${x.by?' · '+esc(x.by):''}</span></div>`).join('')}</details>`:''}
+   <div class="oeFt"><div class="err" id="omErr" role="alert"></div><div class="oeSum"><b class="num" id="omTot"></b><span id="omProfit"></span></div>${live?`<button class="btn oeDel" data-act="or_void" data-id="${esc(o.id)}">შეკვეთის გაუქმება</button><button class="btn primary" data-act="or_upd" data-id="${esc(o.id)}">შენახვა</button>`:`<button class="btn primary" data-act="or_unvoid" data-id="${esc(o.id)}">აღდგენა</button>`}</div></div>`,true);
+  const box=$('#scrim .modal');box.classList.add('oem');
+  const pays=()=>{const s=$('#omPay'),cur=s.value||o.pay,ch=$('#omCh').value,main=CH_PAYS[ch]||[];const rest=Object.keys(PAYS).filter(k=>!main.includes(k)&&(k!=='unknown'||cur==='unknown'));
+    const op=k=>`<option value="${k}" ${k===cur?'selected':''}>${esc(PAY_KA[k]||PAYS[k])}</option>`;s.innerHTML=main.map(op).join('')+(rest.length?`<optgroup label="სხვა">${rest.map(op).join('')}</optgroup>`:'')};
+  const sync=()=>{const ch=$('#omCh').value,del=ADDR_CH.has(ch)||!!o.dl;
+    box.querySelectorAll('[data-seg]').forEach(b=>{const v=$('#'+b.dataset.seg).value||(b.dataset.seg==='omSt'?'new':'');b.setAttribute('aria-pressed',String(b.dataset.v===v))});
+    $('#oeSt').hidden=!del;$('#oeAddrF').hidden=!del&&!$('#omAddr').value;$('#omSplitF').hidden=$('#omPay').value!=='split';oeTot()};
+  box.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{const k=b.dataset.seg;$('#'+k).value=b.dataset.v;
+    if(k==='omCh'){const ok=CH_PAYS[b.dataset.v]||[],s=$('#omPay');pays();if(ok.length&&!ok.includes(s.value))s.value=ok[0];oeLines()}sync()});
+  const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+2+'px'};
+  ['omAddr','omNote'].forEach(k=>{const el=$('#'+k);el.oninput=()=>grow(el);el.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};if(el.value)grow(el)});
+  $('#omPay').onchange=sync;['omFee','omDisc'].forEach(k=>{const el=$('#'+k);el.oninput=oeTot;el.onfocus=()=>el.select()});
+  box.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){const b=box.querySelector('[data-act="or_upd"]');if(b)b.click()}};
+  pays();oeLines();sync();
+  const q=$('#oeQ');q.oninput=()=>{S.oe.q=q.value;oeSug()};q.onkeydown=e=>{if(e.key==='Enter'&&!e.metaKey&&!e.ctrlKey){e.preventDefault();const b=$('#oeSug [data-b]');if(b)oeAdd(b.dataset.b);else if(q.value.trim()){S.oe.lines.push({b:null,n:q.value.trim(),q:1,p:0,d:0});q.value='';S.oe.q='';oeSug();oeLines();const ins=document.querySelectorAll('[data-oe][data-k="p"]');if(ins.length)ins[ins.length-1].focus()}}};
 }
 function oeTot(){const E=S.oe;if(!E)return;const sub=E.lines.reduce((a,l)=>a+(+l.q||0)*(+l.p||0),0);const disc=parseFloat(($('#omDisc')||{}).value)||0;const t=sub-disc+(parseFloat(($('#omFee')||{}).value)||0);const el=$('#omTot');if(el)el.textContent=gel(r2(Math.max(0,t)));
-  const ch=(($('#omCh')||{}).value)||E.ch;const P=orderProfit({lines:E.lines,disc},ch);const pe=$('#omProfit');if(pe)pe.innerHTML=P.rev||P.unk?`Profit on the products: <b class="num ${P.profit<0?'neg':''}">${gel(P.profit)}</b> <span class="muted">(sold for ${gel(P.rev-disc)}, item cost ${gel(P.cost)}${P.fee?' · '+(CHN[ch]||ch)+' keeps '+Math.round(platRate(ch)*100)+'% = '+gel(P.fee):''}${P.unk?' · '+gel(P.unk)+' of products with no cost in the catalog':''})</span>`:''}
+  const ch=(($('#omCh')||{}).value)||E.ch;const P=orderProfit({lines:E.lines,disc},ch);const pe=$('#omProfit');if(!pe)return;
+  pe.innerHTML=P.rev||P.unk?`მოგება <b class="num ${P.profit<0?'neg':''}">${gel(P.profit)}</b>${P.fee?` · ${esc(CHN[ch]||ch)} ${Math.round(platRate(ch)*100)}% = ${gel(P.fee)}`:''}${P.unk?` · ${gel(P.unk)} თვითღირებულების გარეშე`:''}`:'';pe.title=`გაყიდვა ${gel(P.rev-disc)} · თვითღირებულება ${gel(P.cost)}`}
+// Store count beside a line; the arrow appears only when this edit would change it.
+function oeStock(l){const E=S.oe,x=S.catalog.get(l.b),o=S.pos.get(E.id);if(!x)return '';const n=a=>a.reduce((s,y)=>s+(y.b===l.b?+y.q||0:0),0);
+  const c=String(x.countedAt||''),inCount=!(c&&(c.length>10?String(o.at||'')<c:(o.day||'')<c));const now=catLive(x),after=inCount?now-(n(E.lines)-(o.status==='void'?0:n(o.lines))):now;
+  return `<span class="stk ${after<0?'neg':''}">მაღაზიაში ${now}${after!==now?` → <b>${after}</b>`:''}${after<0&&whQ(x)>0?` · საწყობში ${whQ(x)}`:''}</span>`}
 function oeLines(){const E=S.oe;const box=$('#oeLines');if(!box)return;
-  box.innerHTML=E.lines.map((l,i)=>`<div class="oline" title="${(()=>{const x=l.b&&S.catalog.get(l.b);return x?'Catalog '+gel(x.price)+(costOf(l.b)?' · cost '+gel(costOf(l.b)):''):''})()}"><input class="input" data-oe="${i}" data-k="n" value="${esc(l.n)}"><input class="input num" data-oe="${i}" data-k="q" value="${esc(String(l.q))}" inputmode="numeric" style="text-align:right"><input class="input num" data-oe="${i}" data-k="p" value="${esc(String(l.p))}" inputmode="decimal" style="text-align:right"><span class="sum num">${gel((+l.q||0)*(+l.p||0))}</span><button class="btn sm ghost" data-oerm="${i}" aria-label="Remove">✕</button><div class="oline-st small">${l.b?(S.catalog.get(l.b)?stockNote(l.b,0):''):`<button class="chip warn" data-oelink="${i}">not linked to stock · pick</button>`}</div></div>`).join('')||'<div class="muted small">No products.</div>';
+  box.innerHTML=E.lines.map((l,i)=>{const x=l.b&&S.catalog.get(l.b),img=(x&&x.img)||l.img;return `<div class="oeL"><span class="oeImg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:ico('products',20)}</span>
+   <div class="oeN"><input class="input" data-oe="${i}" data-k="n" value="${esc(l.n)}" title="${esc(l.n)}" aria-label="დასახელება"><div class="oeS" data-oest="${i}">${l.b?(x?oeStock(l):''):`<button class="oeLink" data-oelink="${i}">არ არის დაკავშირებული · აირჩიე</button>`}</div></div>
+   <div class="oeQt"><button type="button" data-oeq="${i}" data-d="-1" aria-label="ერთით ნაკლები">−</button><input class="num" data-oe="${i}" data-k="q" value="${esc(String(l.q))}" inputmode="numeric" aria-label="რაოდენობა"><button type="button" data-oeq="${i}" data-d="1" aria-label="ერთით მეტი">+</button></div>
+   <label class="oeP"><input class="input num" data-oe="${i}" data-k="p" value="${esc(String(l.p))}" inputmode="decimal" aria-label="ფასი"><i>₾</i></label>
+   <b class="sum num">${gel((+l.q||0)*(+l.p||0))}</b><button type="button" class="oeRm" data-oerm="${i}" aria-label="წაშლა">${ico('close',15)}</button></div>`}).join('')||'<div class="oeNone">პროდუქტი არ არის</div>';
+  const upd=()=>{box.querySelectorAll('.oeL').forEach((r,i)=>{const l=E.lines[i];r.querySelector('.sum').textContent=gel((+l.q||0)*(+l.p||0));if(l.b)r.querySelector('.oeS').innerHTML=oeStock(l);r.querySelector('[data-d="-1"]').disabled=(+l.q||0)<=1});oeTot()};
   box.querySelectorAll('[data-oelink]').forEach(b=>b.onclick=()=>{E.relink=+b.dataset.oelink;const q=$('#oeQ');if(q){q.value=E.lines[E.relink].n;E.q=q.value;q.focus();oeSug()}});
-  box.querySelectorAll('[data-oe]').forEach(el=>el.oninput=()=>{const l=E.lines[+el.dataset.oe];l[el.dataset.k]=el.dataset.k==='n'?el.value:el.value.replace(',','.');const r=el.closest('.oline');if(r)r.querySelector('.sum').textContent=gel((+l.q||0)*(+l.p||0));oeTot()});
-  box.querySelectorAll('[data-oerm]').forEach(b=>b.onclick=()=>{E.lines.splice(+b.dataset.oerm,1);oeLines()});oeTot()}
+  box.querySelectorAll('[data-oe]').forEach(el=>{el.oninput=()=>{const l=E.lines[+el.dataset.oe];l[el.dataset.k]=el.dataset.k==='n'?el.value:el.value.replace(',','.');upd()};if(el.dataset.k!=='n')el.onfocus=()=>el.select()});
+  box.querySelectorAll('[data-oeq]').forEach(b=>b.onclick=()=>{const l=E.lines[+b.dataset.oeq];l.q=Math.max(1,Math.round(+l.q||0)+ +b.dataset.d);b.parentElement.querySelector('input').value=l.q;upd()});
+  box.querySelectorAll('[data-oerm]').forEach(b=>b.onclick=()=>{E.lines.splice(+b.dataset.oerm,1);E.relink=null;oeLines()});upd()}
 function oeSug(){const E=S.oe;const box=$('#oeSug');if(!box)return;const q=E.q.trim().toLowerCase();if(!q){box.innerHTML='';return}
   box.innerHTML=[...S.catalog.values()].filter(x=>!x.hidden&&String(x.n||'').toLowerCase().includes(q)).slice(0,6).map(x=>`<button data-b="${esc(x.b)}"><span>${esc(x.n)}</span><b class="num">${gel(x.sale>0&&x.sale<x.price?x.sale:x.price)}</b></button>`).join('');
   box.querySelectorAll('[data-b]').forEach(b=>b.onmousedown=e=>{e.preventDefault();oeAdd(b.dataset.b)})}
 function oeAdd(bc){const x=S.catalog.get(bc);if(!x)return;const E=S.oe;
-  if(E.relink!=null&&E.lines[E.relink]){const l=E.lines[E.relink];l.b=x.b;l.n=x.n;l.img=x.img||null;E.relink=null;const q=$('#oeQ');if(q)q.value='';E.q='';oeSug();oeLines();return toast('Linked · '+x.n+' comes off the store count')}
+  if(E.relink!=null&&E.lines[E.relink]){const l=E.lines[E.relink];l.b=x.b;l.n=x.n;l.img=x.img||null;E.relink=null;const q=$('#oeQ');if(q)q.value='';E.q='';oeSug();oeLines();return toast('დაკავშირდა · '+x.n)}
   S.oe.lines.push({b:x.b,n:x.n,q:1,p:+(x.sale>0&&x.sale<x.price?x.sale:x.price)||0,d:0,img:x.img||null});const q=$('#oeQ');if(q)q.value='';S.oe.q='';oeSug();oeLines()}
 const dtS=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 async function orderUpdate(id){
   const o=S.pos.get(id);const E=S.oe;if(!o||!E||E.id!==id)return;const v=k=>($('#'+k)||{}).value;const err=m=>{const e=$('#omErr');if(e)e.textContent=m};
   const ch=v('omCh'),ph=cxPhone(v('omPhone')),name=(v('omName')||'').trim(),addr=(v('omAddr')||'').trim(),st=v('omSt'),day=v('omDay');
-  if(v('omPhone')&&v('omPhone').trim()&&!ph)return err('That phone number doesn\'t look right');
+  if(v('omPhone')&&v('omPhone').trim()&&!ph)return err('ტელეფონის ნომერი არასწორია');
   const lines=E.lines.filter(l=>String(l.n).trim()).map(l=>({...l,n:String(l.n).trim(),q:Math.max(1,Math.round(+l.q||0)),p:r2(+l.p||0),d:+l.d||0}));
-  if(!lines.length)return err('An order needs at least one product');
-  if(lines.some(l=>!(l.p>=0)))return err('Check the prices');
-  if(!day||day>today())return err('Check the date');
+  if(!lines.length)return err('დაამატე მინიმუმ ერთი პროდუქტი');
+  if(lines.some(l=>!(l.p>=0)))return err('შეამოწმე ფასები');
+  if(!day||day>today())return err('შეამოწმე თარიღი');
   const sub=r2(lines.reduce((a,l)=>a+l.q*l.p,0));const fee=Math.max(0,r2(parseFloat(v('omFee'))||0));const disc=Math.max(0,r2(parseFloat(v('omDisc'))||0));const total=r2(Math.max(0,sub-disc+fee));
   const now=new Date().toISOString();
   const n={...o,ch,day,lines,sub,disc,total,ship:fee,cash:o.pay==='cash'&&v('omPay')==='cash'?Math.max(o.cash||0,total):total,pay:v('omPay'),paid:v('omPaid')==='1',note:(v('omNote')||'').trim(),editedAt:now,editedBy:{id:'mars',name:'Mars'}};
@@ -6950,10 +7032,10 @@ async function orderUpdate(id){
   if(n.paid&&o.paid===false)n.paidAt=now;
   if(ADDR_CH.has(ch)||o.dl||st){const prev=o.dl||{log:[]};const lg=[...(prev.log||[])];if(st&&st!==prev.st)lg.push({st,at:now,by:'Mars'});else lg.push({st:'edit',at:now,by:'Mars'});n.dl={...prev,name,phone:ph,addr,fee,st:st||prev.st||'new',log:lg};delete n.cust}
   else if(ph||name)n.cust={name,phone:ph};else delete n.cust;
-  await S.db.doc('pos/'+id).set(n);closeModal();S.oe=null;toast('Saved · '+gel(total));
+  await S.db.doc('pos/'+id).set(n);closeModal();S.oe=null;toast('შენახულია · '+gel(total));
 }
 function orderVoid(id){const o=S.pos.get(id);if(!o)return;
-  modal(`<h3>Cancel this order?</h3><p class="muted">${esc(custOf(o)?.name||'')} · ${gel(o.total)}. It stays in the list as cancelled and leaves the totals${o.lines.some(l=>l.b)?'; the pieces go back into the store count':''}.</p><label class="field"><span>Why</span><input class="input" id="ovWhy" placeholder="customer cancelled, typed twice…"></label><div class="row mt"><span class="spacer"></span><button class="btn" data-close>Back</button><button class="btn danger" data-act="or_voidgo" data-id="${esc(id)}">Cancel order</button></div>`);$('#ovWhy').focus()}
+  modal(`<h3>გავაუქმოთ შეკვეთა?</h3><p class="muted">${esc(custOf(o)?.name||'')} · ${gel(o.total)}${o.lines.some(l=>l.b)?'. პროდუქტები მაღაზიის ნაშთს დაუბრუნდება':''}.</p><label class="field"><span>მიზეზი</span><input class="input" id="ovWhy" placeholder="კლიენტმა გადაიფიქრა, ორჯერ ჩაიწერა…"></label><div class="row mt"><span class="spacer"></span><button class="btn" data-act="or_edit" data-id="${esc(id)}">უკან</button><button class="btn danger" data-act="or_voidgo" data-id="${esc(id)}">შეკვეთის გაუქმება</button></div>`);$('#ovWhy').focus()}
 /* ---------- customers ---------- */
 function ordCustomers(){
   const C=customers();const q=(S.ord.cq||'').toLowerCase().trim();const qp=cxPhone(q)||q.replace(/\D/g,'');
@@ -7962,7 +8044,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-21-shift-hours-v31';
+// A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
+addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
+const BUILD='2026-12-26-order-edit-v32';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

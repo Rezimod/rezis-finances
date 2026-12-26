@@ -65,7 +65,7 @@ check('planets 2 → 1', await live('7788371') === 1);
 // pick for an unlinked line in the editor
 const oid = await page.evaluate(() => [...S.pos.values()].find(o => o.src === 'mars').id);
 await page.evaluate(id => custOrderModal(id), oid); await page.waitForSelector('[data-oelink]');
-check('order window shows store counts and the unlinked line', /store -1/.test(await page.textContent('#oeLines')) && await page.isVisible('[data-oelink]'));
+check('order window shows store counts and the unlinked line', /მაღაზიაში -1/.test(await page.textContent('#oeLines')) && await page.isVisible('[data-oelink]'));
 await page.keyboard.press('Escape');
 
 // a receipt from the warehouse corrects the store

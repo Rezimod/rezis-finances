@@ -199,7 +199,7 @@ await page.setViewportSize({ width: 1366, height: 1500 }); await page.waitForTim
 await page.evaluate(() => act('or_tab', { dataset: { v: 'list' } })); await page.waitForTimeout(300);
 const mid = [...store.values()].find(x => x.c === 'pos' && x.d.src === 'mars').id;
 await page.evaluate(id => custOrderModal(id), mid); await page.waitForSelector('#oeLines [data-k="p"]');
-await page.fill('#oeLines [data-oe="0"][data-k="q"]', '2'); await page.fill('#oeLines [data-oe="0"][data-k="p"]', '200'); await page.fill('#omFee', '15'); await page.selectOption('#omSt', 'ready'); await page.selectOption('#omPaid', '1');
+await page.fill('#oeLines [data-oe="0"][data-k="q"]', '2'); await page.fill('#oeLines [data-oe="0"][data-k="p"]', '200'); await page.fill('#omFee', '15'); await page.click('[data-seg="omSt"][data-v="ready"]'); await page.click('[data-seg="omPaid"][data-v="1"]');
 await page.fill('#oeQ', 'მთვარ'); await page.waitForSelector('#oeSug [data-b]'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
 await page.click('[data-act="or_upd"]'); await page.waitForTimeout(900);
 const ed = store.get('pos/' + mid).d;
