@@ -644,7 +644,7 @@ addEventListener('beforeunload',e=>{if(outbox.length||(P.user&&!P.user.admin&&op
 function items(){return [...P.cat.values()].filter(x=>x&&!x.hidden&&+x.price>0)}
 // what is on the shelf now: the Optimo count minus what this register sold since that count
 // plus what was received into the store (მიღება) since that count
-function liveQ(x){let q=x.qs!=null?+x.qs||0:(+x.q||0);const c=String(x.countedAt||'');P.pos.forEach(o=>{if(o.status==='void'||!o.lines)return;if(c&&(c.length>10?String(o.at||'')<c:(o.day||'')<c))return;o.lines.forEach(l=>{if(l.b===x.b)q-=+l.q||0})});return q+recvQ(x,false)}
+function liveQ(x){let q=x.qs!=null?+x.qs||0:(+x.q||0);const c=String(x.countedAt||'');P.pos.forEach(o=>{if(o.status==='void'||!o.lines)return;if(c&&(c.length>10?String(o.at||'')<c:(o.day||'')<c))return;o.lines.forEach(l=>{if(l.b===x.b)q-=+l.q||0})});q+=recvQ(x,false);return x.mto?Math.max(0,q):q}
 // Receipts (მიღება) are `shift` records with kind 'receive'. Each line adds pieces to the store; a receipt from the
 // warehouse (from 'wh') also takes them off the warehouse. Like sales, a receipt counts only after the number it changes
 // was last set: the store count after countedAt, the warehouse after qwT (typed or added) / qwAt (counted).
@@ -1607,7 +1607,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-26-no-dbl-zoom';
+const BUILD='2026-12-27-made-to-order';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!($('.ords')&&$('.ords').scrollTop)&&!selecting()&&!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
