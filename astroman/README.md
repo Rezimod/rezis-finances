@@ -133,3 +133,7 @@ Company orders, such as an office buying New Year gifts, have their own card on 
 - Sales: the order counts in the month's sales and profit (its own costs), on the day it was made, and shows as its own **კორპორატიული** tile on the Sales page.
 - Consultants never see it: the orders are kept in their own `corp` collection, and the register's key only reads sales, shifts and the catalog. The client isn't added to the customer base either.
 - Tests: `node astroman/tools/check-corp-node.mjs` (no browser) and `node astroman/tools/check-corp.mjs` (Playwright).
+
+## Look (Mars v18, December 2026)
+
+Light and dark share one palette, set at the top of the "Mars v18" block in `index.html`. One meaning per colour: violet = pressable or selected, green = money earned, amber = to do, rose = late or unpaid, aqua = moving. The Today card looks the same in both themes. All motion is off under the device's reduce-motion setting.
