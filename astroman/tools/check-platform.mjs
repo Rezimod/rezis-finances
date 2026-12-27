@@ -65,7 +65,7 @@ await ev(m => { S.tx.delete('tw'); S.mc = new Map(); });
 await ev(() => custOrderModal('p1')); await page.waitForSelector('#omProfit');
 const txt = await page.textContent('#omProfit');
 check('order window shows the profit after the platform share', /128/.test(txt) && /18%/.test(txt) && /72/.test(txt), txt);
-await page.selectOption('#omCh', 'shop'); await page.waitForTimeout(100);
+await page.click('[data-seg="omCh"][data-v="shop"]'); await page.waitForTimeout(100);
 check('switching the order to shop removes the commission', /200/.test(await page.textContent('#omProfit')) && !/18%/.test(await page.textContent('#omProfit')));
 await page.keyboard.press('Escape');
 
