@@ -2769,6 +2769,9 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 }
 @media (max-width:379px){.oe3{grid-template-columns:1fr 1fr}.oe3 .field:first-child{grid-column:1/-1}}
 @media (max-width:860px){.oeFt .oeDel{padding:0 10px;font-size:13px;white-space:nowrap}}
+.ocms{display:grid;gap:6px}.ocm{border-left:3px solid var(--ink);background:var(--surface-2);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.ocm small{display:block;font-size:12px;color:var(--muted)}
+.ocAdd{display:flex;gap:8px}.ocAdd .input{flex:1;min-width:0;height:42px}.ocAdd .btn{flex:none;height:42px}
+.oo2 .oCm{display:flex;align-items:center;gap:5px;color:var(--ink);font-weight:600}.oo2 .oCm svg{flex:none}.oo2 .oCm em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 /* no double-tap zoom anywhere; pinch still works */
 html,body,body *{touch-action:manipulation}
 </style>
@@ -6732,7 +6735,7 @@ function openOnline(){
     return `<div class="oo2 s-${esc(o.dl.st||'new')} ${old?'late':''}" role="button" tabindex="0" data-act="or_open" data-id="${esc(o.id)}">
       <span class="oT num"><b>${E.t||'—'}</b>${old?`<small>${ago} დღე</small>`:''}</span>
       <span class="oW"><b>${esc(cu.name||'—')}</b><small class="num">${ordRef(o)?`<span class="mgRef">${esc(ordRef(o))}</span> · `:''}${esc(fmtPh(cu.phone))}</small></span>
-      <span class="oI"><span>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${esc(where)}${chOf(o)==='extra'?' · Extra.ge':''}</small></span>
+      <span class="oI"><span>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${esc(where)}${chOf(o)==='extra'?' · Extra.ge':''}</small>${(o.comments||[]).length?`<small class="oCm">${svg('M4 5h16v11H10l-5 4v-4H4z',13)}<em>${esc(o.comments[o.comments.length-1].by)}: ${esc(o.comments[o.comments.length-1].t)}</em></small>`:''}</span>
       <span class="oP">${stPill(o)}${payPill(o)}<span class="oTm num">${old?`<em>${ago} დღე</em>`:E.t}${where?' · '+esc(shortAddr(where)):''}</span></span>
       <b class="oM num">${gel(+o.total||0)}</b>${ph?`<a class="oCall" href="tel:${ph}" aria-label="დარეკვა ${esc(cu.name||'')}" onclick="event.stopPropagation()">${ico('phone',18)}</a>`:'<i class="oCall none"></i>'}</div>`};
   let h='',cur='';for(const o of L){const d=loc(o).day;if(d!==cur){cur=d;const k=L.filter(x=>loc(x).day===d);h+=`<div class="ooday"><b>${dayLab(d)}</b><span class="num">${k.length} · ${gel(k.reduce((s,x)=>s+(+x.total||0),0))}</span></div>`}h+=row(o)}
@@ -6925,6 +6928,10 @@ async function ofSave(btn){
   catch(e){toast(errMsg(e));btn.disabled=false}
 }
 /* ---------- one order ---------- */
+// comments on an order: written by the consultants in the register or here ({at,by,t} in o.comments)
+const cmList=o=>(o.comments||[]).length?`<div class="ocms">${o.comments.map(c=>`<div class="ocm"><small><b>${esc(c.by)}</b> · ${esc(kaDt(c.at))}</small>${esc(c.t)}</div>`).join('')}</div>`:'';
+async function orderComment(id){const el=$('#ocT');const t=el?el.value.trim():'';const o=S.pos.get(id);if(!o)return;if(!t)return el&&el.focus();
+  await S.db.doc('pos/'+id).set({...o,comments:[...(o.comments||[]),{at:new Date().toISOString(),by:'Mars',t}]});toast('კომენტარი შენახულია');orderView(id);render()}
 function orderView(id){
   const o=S.pos.get(id);if(!o)return;const cu=custOf(o)||{},pick=!!(o.dl&&o.dl.pick),st=o.dl&&o.dl.st,ph=String(cu.phone||'').replace(/\D/g,'');
   const steps=pick?[['new','შესაფუთი'],['ready','შეფუთული'],['done','გაიტანა']]:[['new','შესაფუთი'],['ready','შეფუთული'],['out','კურიერთან'],['done','მიტანილი']];
@@ -6937,6 +6944,8 @@ function orderView(id){
    ${addr?`<a class="ovAddr" href="https://maps.google.com/?q=${encodeURIComponent(addr)}" target="_blank" rel="noopener">${ico('pin',18)}<span>${esc(addr)}</span></a>`:pick?`<div class="ovAddr">${ico('pin',18)}<span>მაღაზიიდან გაიტანს</span></div>`:''}
    <div class="ovItems">${o.lines.map(l=>`<div><span>${l.q>1?`<b>${l.q}×</b> `:''}${esc(l.n)}</span><b class="num">${gel((+l.q||0)*(+l.p||0))}</b></div>`).join('')}${o.ship?`<div class="m"><span>მიტანა</span><span class="num">${gel(o.ship)}</span></div>`:''}${o.disc?`<div class="m"><span>ფასდაკლება</span><span class="num">−${gel(o.disc)}</span></div>`:''}</div>
    ${o.note?`<div class="ovNote" onclick="this.style.webkitLineClamp='unset'">${esc(o.note)}</div>`:''}
+   <div class="ovLbl">კომენტარები</div>${cmList(o)}
+   <div class="ocAdd"><input class="input" id="ocT" maxlength="500" placeholder="დაწერე კომენტარი" aria-label="კომენტარი" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();this.nextElementSibling.click()}"><button class="btn" data-act="or_cm" data-id="${esc(o.id)}">დამატება</button></div>
    ${o.dl&&o.status!=='void'?`<div class="ovLbl">სტატუსი</div><div class="ovSt" style="--n:${steps.length}">${steps.map(([k,l])=>`<button class="st-${k}" data-act="or_st" data-id="${esc(o.id)}" data-v="${k}" aria-pressed="${st===k}"><i></i>${l}</button>`).join('')}</div>`:''}
    ${due&&o.status!=='void'?`<button class="ovPay ${cod?'cod':''}" data-act="or_paid" data-id="${esc(o.id)}">${svg('M5 12.5l4.5 4.5L19 7',20)}${cod?'კურიერმა თანხა აიღო':'გადახდილია'} <span class="num">${gel(+o.total||0)}</span></button>`:''}
    <div class="ovFt"><button class="btn" data-act="or_edit" data-id="${esc(o.id)}">${ico('edit',16)} რედაქტირება</button><button class="btn" data-close>დახურვა</button></div></div>`);
@@ -6964,7 +6973,7 @@ function custOrderModal(id){
      <label class="field"><span>სახელი</span><input class="input" id="omName" value="${esc(cu.name||'')}" autocomplete="off"></label>
      <label class="field"><span>ტელეფონი</span><input class="input num" id="omPhone" type="tel" value="${esc(fmtPh(cu.phone||''))}" autocomplete="off"></label>
      <label class="field" id="oeAddrF"><span>მისამართი</span><textarea class="input" id="omAddr" rows="2">${esc(cu.addr||'')}</textarea></label>
-     <label class="field"><span>შენიშვნა</span><textarea class="input" id="omNote" rows="1">${esc(o.note||'')}</textarea></label></section>
+     <label class="field"><span>შენიშვნა</span><textarea class="input" id="omNote" rows="1">${esc(o.note||'')}</textarea></label>${cmList(o)}</section>
     <section class="oeCol"><h4>შეკვეთა</h4>
      <div class="field"><span>ტიპი</span><div class="oeSeg">${CHS.map(([k,,n])=>`<button type="button" data-seg="omCh" data-v="${k}">${k==='extra'?'Extra':n}</button>`).join('')}</div></div>
      <div class="field"><span>გადახდა</span><div class="oeSeg two"><button type="button" class="ok" data-seg="omPaid" data-v="1">გადახდილი</button><button type="button" class="no" data-seg="omPaid" data-v="0">გადაუხდელი</button></div><select class="input" id="omPay" aria-label="გადახდის მეთოდი"></select></div>
@@ -7105,6 +7114,7 @@ async function ordersAct(a,b){
   if(a==='or_edit')return custOrderModal(b.dataset.id);
   if(a==='or_st')return orderMark(b.dataset.id,b.dataset.v);
   if(a==='or_paid')return orderMark(b.dataset.id,'paid');
+  if(a==='or_cm')return orderComment(b.dataset.id);
   if(a==='or_upd')return orderUpdate(b.dataset.id);
   if(a==='or_void')return orderVoid(b.dataset.id);
   if(a==='or_unvoid'){const o=S.pos.get(b.dataset.id);if(!o)return;const n={...o,status:'ok'};delete n.voidAt;delete n.voidBy;delete n.voidWhy;await S.db.doc('pos/'+o.id).set(n);closeModal();toast('Order restored');return}
@@ -8046,7 +8056,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-27-made-to-order';
+const BUILD='2026-12-27-comments';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
