@@ -3186,7 +3186,7 @@ function vConnect(){
 }
 async function connectBackend(c){
   S.backend=backendDB(c.u,c.k);S.db=S.backend;S.canWrite=true;S.mcp=null;
-  const sub=(path,key)=>S.db.collection(path).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));if(S.loaded[key]&&(key==='pos'||key==='shift'))liveAlerts(key,S[key],m);S[key]=m;S.loaded[key]=true;schedule()});
+  const sub=(path,key)=>S.db.collection(path).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));if(S.loaded[key]&&(key==='pos'||key==='shift'))liveAlerts(key,S[key],m);const was=S.loaded[key];S[key]=m;S.loaded[key]=true;schedule();if(was&&(key==='pos'||key==='shift'||key==='catalog'))siteKick()});
   sub('tx','tx');sub('sales','sales');sub('ships','ships');sub('rules','rules');sub('items','items');sub('itemsYear','itemsYear');sub('optimo','optimo');sub('loan','loan');sub('catalog','catalog');sub('counts','counts');sub('pos','pos');sub('shift','shift');sub('site','site');sub('bankin','bankin');sub('nw','nw');sub('corp','corp');
   S.db.doc('cfg/main').onSnapshot(d=>{S.cfg=d.exists?{...d.data()}:{};S.loaded.cfg=true;$('#fxTxt').textContent='1 USD = '+fx().toFixed(2)+' ₾';schedule()});
   await S.backend.fromCache();
@@ -4088,7 +4088,7 @@ const usdOfTx=t=>t.cur==='USD'&&t.orig?+t.orig:(()=>{const m=String(t.note||'').
 // (those carry goods and fees only, freight comes when they are shipped)
 function incoming(){const sd=lastCountDate();const out=[];
   for(const s of shipList()){if(s.personal)continue;const st=shipSt(s);if(st==='arrived'&&(s.stocked||!(s.arrivedAt&&sd&&s.arrivedAt>sd)))continue;
-    const nf=!(+s.freight>0);shipCalc(s).lines.forEach((l,i)=>!l.personal&&out.push({id:s.id+':'+i,shipId:s.id,ref:{o:l.orderId||'',s:s.id,li:l.li},grp:shipName(s),noFreight:nf,item:l.n,sku:l.sku,qty:l.q,land:l.landed,date:s.shippedAt||s.date||'',status:st,arrivedAt:s.arrivedAt||''}))}
+    const nf=!(+s.freight>0);shipCalc(s).lines.forEach((l,i)=>!l.personal&&out.push({id:s.id+':'+i,shipId:s.id,ref:{o:l.orderId||'',s:s.id,li:l.li},grp:shipName(s),noFreight:nf,item:l.n,sku:l.sku,qty:l.q,land:l.landed,date:s.shippedAt||s.date||'',status:st,arrivedAt:s.arrivedAt||'',eta:(shipEta(s)||{}).d||''}))}
   for(const o of orderList()){if(o.personal||shipOf(o))continue;const c=orderCalc(o);
     c.lines.forEach((l,i)=>{const g=l.q*l.p;out.push({id:o.id+':'+i,orderId:o.id,ref:{o:o.id,li:l.i},grp:o.supplier||'Order',noFreight:true,item:l.n,sku:l.sku,qty:l.q,land:(g+(c.goods?(c.fee+c.dlv)*g/c.goods:0))*c.rate,date:o.date||'',status:'order',arrivedAt:''})})}
   return out.sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
@@ -4123,12 +4123,12 @@ function vStock(){
   // the product list is the shared catalog: what the register sells, with Optimo's sold/profit figures joined by barcode
   const byInc=new Map([...incBy()].map(([b,o])=>[b,o.q]));
   const mgOf=x=>{const price=(+x.sale>0&&+x.sale<+x.price?+x.sale:+x.price)/(x.vat==='ჩვეულებრივი'?1.18:1);return price>0&&+x.cost>0?(price-x.cost)/price:null};
-  const all=[...S.catalog.values()].filter(x=>x&&x.b&&!catGone(x.b)).map(x=>{const m=items.get(String(x.b));return {...x,lq:catLive(x),inc:byInc.get(String(x.b))||0,sq:m?m.sq:0,profit:m?m.profit:0,mg:mgOf(x,m),sv:(Math.max(catLive(x)+whQ(x),0)+(byInc.get(String(x.b))||0))*(+x.cost||0)}});
+  const all=[...S.catalog.values()].filter(x=>x&&x.b&&!catGone(x.b)).map(x=>{const m=items.get(String(x.b));return {...x,lq:catLive(x),sp:splitQ(x),inc:byInc.get(String(x.b))||0,sq:m?m.sq:0,profit:m?m.profit:0,mg:mgOf(x,m),sv:(Math.max(catLive(x)+whQ(x),0)+(byInc.get(String(x.b))||0))*(+x.cost||0)}});
   const vis=all.filter(x=>!x.hidden);
-  const totStore=vis.reduce((a,x)=>a+Math.max(0,x.lq),0),totWh=vis.reduce((a,x)=>a+whPos(x),0);
-  const valStore=vis.reduce((a,x)=>a+Math.max(0,x.lq)*(+x.cost||0),0),valWh=vis.reduce((a,x)=>a+whPos(x)*(+x.cost||0),0);
+  const totStore=vis.reduce((a,x)=>a+x.sp.st,0),totWh=vis.reduce((a,x)=>a+x.sp.wh,0);
+  const valStore=vis.reduce((a,x)=>a+x.sp.st*(+x.cost||0),0),valWh=vis.reduce((a,x)=>a+x.sp.wh*(+x.cost||0),0);
   const shelf=vis.reduce((a,x)=>a+Math.max(0,x.lq+whQ(x))*(x.sale>0&&x.sale<x.price?+x.sale:+x.price||0),0);
-  const noCost=vis.filter(x=>(Math.max(0,x.lq)+whPos(x))>0&&!(+x.cost)).length;
+  const noCost=vis.filter(x=>x.sp.av>0&&!(+x.cost)).length;
   const incSell=sellTotals(incoming().map(r=>({...lineSell({sku:r.sku,unit:r.qty?r.land/r.qty:0}),q:+r.qty||0,land:+r.land||0}))).v;
   const kpis=`<div class="kpis stock4">
    <div class="kpi"><div class="lbl">მაღაზიაში</div><div class="val num">${cu(valStore)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totStore)}</b> ც · თვითღირ.</div></div>
@@ -4840,6 +4840,14 @@ const orderList=()=>[...S.ships.values()].filter(isOrder);
 const SHIP_ST=[['collecting','აგენტთან'],['transit','გზაში'],['customs','საბაჟოზე'],['arrived','ჩამოსული']];
 const shipSt=s=>SHIP_ST.some(x=>x[0]===s.status)?s.status:'collecting';
 const stLabel=st=>(SHIP_ST.find(x=>x[0]===st)||SHIP_ST[0])[1];
+// When a shipment should arrive: the date typed on it (eta), or else an estimate from the same forwarder's past trips
+// (and the same mode when known): the median days from shipped to arrived, counted from the day it shipped.
+function shipEta(s){if(!s||shipSt(s)==='arrived')return null;if(s.eta)return {d:s.eta,est:false};const from=s.shippedAt||'';if(!from)return null;
+  const k=String(s.forwarder||'').trim().toLowerCase();if(!k)return null;
+  const days=m=>shipList().filter(t=>t.id!==s.id&&!t.personal&&shipSt(t)==='arrived'&&t.shippedAt&&t.arrivedAt&&String(t.forwarder||'').trim().toLowerCase()===k&&(!m||!t.mode||t.mode===m)).map(t=>Math.round((Date.parse(t.arrivedAt)-Date.parse(t.shippedAt))/864e5)).filter(n=>n>=0&&n<200).sort((a,b)=>a-b);
+  let L=days(s.mode);if(!L.length)L=days('');if(!L.length)return null;const med=L[Math.floor(L.length/2)];
+  return {d:new Date(Date.parse(from)+med*864e5).toISOString().slice(0,10),est:true,n:L.length,days:med}}
+const etaTxt=e=>e?(e.est?'expected ~':'expected ')+shortD(e.d)+(e.d<today()?' (late)':''):'';
 const stIdx=st=>SHIP_ST.findIndex(x=>x[0]===st);
 const stChip=st=>`<span class="chip ${st==='arrived'?'good':st==='collecting'?'':'warn'}">${stLabel(st)}</span>`;
 const MODES=[['land','სახმელეთო'],['air','საჰაერო'],['sea','საზღვაო']];
@@ -4935,7 +4943,7 @@ const shortSup=v=>{const t=String(v||'Supplier?');const p=(t.match(/\(([^)]{1,20
 const TRUCK='M14 17V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1M14 17h-4M18 17h3v-4l-3-4h-4M6 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4M16 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4';
 function impView(k){const I=impState();if(!I.view){let v={};try{v=JSON.parse(lsGet('af.impView')||'{}')}catch(e){}I.view={ships:v.ships||'cards',orders:v.orders||'cards'}}return I.view[k]}
 const viewSeg=k=>`<div class="seg vseg" role="group" aria-label="View">${[['list','სია','M4 6h16M4 12h16M4 18h16'],['cards','ბარათები','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z']].map(([v,t,ic])=>`<button data-act="impView" data-k="${k}" data-v="${v}" aria-pressed="${impView(k)===v}" title="${t}">${svg(ic,15)}<span>${t}</span></button>`).join('')}</div>`;
-function shipWhen(s,C){const st=C.st;return st==='arrived'?'ჩამოვიდა '+shortD(s.arrivedAt)+(C.days!=null&&s.shippedAt?' · '+C.days+' დღე გზაში':''):st==='collecting'?'იტვირთება აგენტთან '+shortD(s.date)+'-დან':(st==='customs'?'საბაჟოზე · გამოიგზავნა ':'გამოიგზავნა ')+shortD(s.shippedAt||s.date)+(C.days!=null?' · '+C.days+' დღე':'')}
+function shipWhen(s,C){const st=C.st;return st==='arrived'?'ჩამოვიდა '+shortD(s.arrivedAt)+(C.days!=null&&s.shippedAt?' · '+C.days+' დღე გზაში':''):st==='collecting'?'იტვირთება აგენტთან '+shortD(s.date)+'-დან':(st==='customs'?'საბაჟოზე · გამოიგზავნა ':'გამოიგზავნა ')+shortD(s.shippedAt||s.date)+(C.days!=null?' · '+C.days+' დღე':'')+((e=>e?' · ჩამოვა '+(e.est?'~':'')+shortD(e.d):'')(shipEta(s)))}
 
 function impCharts(ships,trucks,y){
   const yr=ships.filter(s=>!s.personal&&shipYear(s)===y).map(s=>({s,C:shipCalc(s)}));
@@ -5510,6 +5518,7 @@ function shipModal(id,pre){
     <label class="field"><span>Opened</span><input class="input" type="date" id="sDate" value="${esc(s.date||today())}"></label>
     <label class="field"><span>Shipped on</span><input class="input" type="date" id="sShipped" value="${esc(s.shippedAt||'')}"></label>
     <label class="field"><span>Arrived on</span><input class="input" type="date" id="sArr" value="${esc(s.arrivedAt||'')}"></label>
+    <label class="field"><span>Expected arrival${(()=>{const e=!s.eta&&s0?shipEta(s0):null;return e?' · estimate '+esc(shortD(e.d)):''})()}</span><input class="input" type="date" id="sEta" value="${esc(s.eta||'')}"></label>
     <label class="field"><span>Total weight, kg</span><input class="input num" id="sKg" inputmode="decimal" value="${esc(s.kg||'')}"></label>
    </div>
    <h4 class="mt" style="margin-bottom:8px">Costs</h4>
@@ -5542,7 +5551,7 @@ function shipModal(id,pre){
   $('#sSave').onclick=async()=>{
     const fc=$('#sFc').value;const status=$('#sStatus').value;
     const b={...(s0||{}),date:$('#sDate').value||today(),forwarder:$('#sFw').value.trim(),mode:$('#sMode').value,origin:$('#sOrigin').value.trim(),track:$('#sTrack').value.trim(),status,
-      shippedAt:$('#sShipped').value||'',arrivedAt:$('#sArr').value||(status==='arrived'?today():''),kg:parseNum($('#sKg').value)||'',
+      shippedAt:$('#sShipped').value||'',arrivedAt:$('#sArr').value||(status==='arrived'?today():''),eta:$('#sEta').value||'',kg:parseNum($('#sKg').value)||'',
       freight:parseNum($('#sFreight').value),freightCur:fc,freightFx:fc==='GEL'?1:parseNum($('#sFfx').value),customs:parseNum($('#sDuty').value),vat:parseNum($('#sVat').value),local:parseNum($('#sLocal').value),other:parseNum($('#sOther').value),
       basis:$('#sBasis').value,personal:$('#sPers').checked,note:$('#sNote').value.trim(),source:(s0&&s0.source)||'manual'};
     delete b.kind;
@@ -6329,6 +6338,14 @@ const whQ=x=>(+x.qw||0)-recvQ(x,true);
 // in totals a warehouse below zero (more received than it showed) counts as empty, like the store
 const whPos=x=>Math.max(0,whQ(x));
 function catLive(x){let q=storeQ(x);const c=String(x.countedAt||'');S.pos.forEach(o=>{if(o.status==='void'||!o.lines)return;if(c&&(c.length>10?String(o.at||'')<c:(o.day||'')<c))return;o.lines.forEach(l=>{if(l.b===x.b)q-=+l.q||0})});q+=recvQ(x,false);return x.mto?Math.max(0,q):q}
+// What can be sold right now: the store and the warehouse together. Every order that isn't cancelled is already off the
+// store count (catLive), whatever its delivery status. When an order leaves from the warehouse without a receipt (მიღება),
+// the store goes below zero while the warehouse still shows the piece; adding the two nets that out instead of counting
+// the store as 0. Made-to-order products (mto) never run out.
+function availQ(x){const s=catLive(x);return x.mto?Math.max(0,s):s+whQ(x)}
+// The same number split over the two places for totals, so store + warehouse always add up to what can be sold:
+// a store below zero takes its pieces off the warehouse, and a warehouse below zero off the store.
+function splitQ(x){const s=catLive(x),w=x.mto?0:whQ(x);const av=Math.max(0,s+w);const st=Math.max(0,Math.min(s,av));return {st,wh:av-st,av}}
 function vStore(){
   const T=S.store.tab;
   const tabs=[['live','ცოცხლად'],['history','ისტორია'],['setup','პარამეტრები']];
@@ -6436,15 +6453,15 @@ function storeSetup(){
 }
 function prodView(b){
   const x=S.catalog.get(b);if(!x)return catEditModal(b);
-  const lq=catLive(x),wh=whQ(x),inc=(incBy().get(String(x.b))||{}).q||0;
+  const lq=catLive(x),wh=whQ(x),av=availQ(x),inc=(incBy().get(String(x.b))||{}).q||0,eta=incEta(x.b);
   const onSale=x.sale>0&&x.sale<x.price,price=onSale?+x.sale:(+x.price||0),cost=+x.cost||0,net=price/(x.vat==='ჩვეულებრივი'?1.18:1),mg=price>0&&cost>0?(net-cost)/net:null;
   const M=opModel(),m=M?M.items.find(y=>String(y.b)===String(x.b)):null;
   const img=x.img?`<img src="${esc(x.img)}" alt="" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`;
-  const low=x.min>0&&lq+wh<=x.min;
+  const low=x.min>0&&av<=x.min;
   modal(`<div class="ov pv">
    <div class="pvHd"><span class="pvImg">${img}</span><div><h3>${esc(x.n)}</h3><div class="ovMeta">${esc(x.cat||'სხვადასხვა')} · <span class="num">${esc(x.b)}</span></div></div></div>
    <div class="pvPrice"><b class="num">${price?gel(price):'ფასი არ აქვს'}</b>${onSale?`<s class="num">${gel(x.price)}</s><span class="opill pay-no">ფასდაკლება</span>`:''}${x.hidden?'<span class="opill st-new">სალაროში დამალული</span>':''}</div>
-   <div class="pvStock"><div class="${lq<0?'neg':lq===0?'zero':''}"><small>მაღაზიაში</small><b class="num">${lq}</b></div><div class="${wh?'':'zero'}"><small>საწყობში</small><b class="num">${wh}</b></div>${inc?`<div class="inc"><small>გზაში</small><b class="num">+${fmt(inc)}</b></div>`:''}<div class="tot ${low?'low':''}"><small>სულ</small><b class="num">${lq+wh}</b></div></div>
+   <div class="pvStock"><div class="${lq<0?'neg':lq===0?'zero':''}"><small>მაღაზიაში</small><b class="num">${lq}</b></div><div class="${wh?'':'zero'}"><small>საწყობში</small><b class="num">${wh}</b></div>${inc?`<div class="inc"><small>გზაში${eta?' · ~'+esc(shortD(eta.d)):''}</small><b class="num">+${fmt(inc)}</b></div>`:''}<div class="tot ${low?'low':''} ${av<0?'neg':''}"><small>${av<0?'ზედმეტად გაყიდული':'გასაყიდად'}</small><b class="num">${av}</b></div></div>
    <div class="ovItems"><div><span>თვითღირებულება</span><b class="num">${cost?gel(cost,cost<20?2:0):'—'}</b></div><div><span>მოგება ერთზე</span><b class="num ${mg!=null&&mg<.25?'neg':''}">${mg!=null?gel(Math.round(net-cost))+' · '+Math.round(mg*100)+'%':'—'}</b></div>${x.sold?`<div><span>წელს გაყიდული</span><b class="num">${fmt(x.sold)} ც</b></div>`:''}${m&&m.sq?`<div><span>Optimo პერიოდში</span><b class="num">${fmt(m.sq)} ც · ${gel(Math.round(m.profit))} მოგება</b></div>`:''}</div>
    ${x.storeNote?`<div class="ovNote">${esc(x.storeNote)}</div>`:''}
    <div class="ovFt"><button class="btn" data-act="st_editF" data-b="${esc(x.b)}">${ico('edit',16)} რედაქტირება</button><button class="btn" data-close>დახურვა</button></div></div>`);
@@ -7240,19 +7257,30 @@ function negPanel(all){
 /* ---------- website stock ---------- */
 function sitePanel(){
   const last=S.site.get('last');const st=S.cfg.site||{};
-  return `<div class="panel stack"><h2>Website stock (astroman.ge)</h2><p class="sub" style="margin:0">Twice a day the backend marks every product in the register catalog as <b>in stock</b> or <b>ამოწურულია</b> on astroman.ge, from the store and warehouse counts together. Needs a WordPress application password (wp-admin → Users → Profile → Application Passwords); it is kept in the backend script, never on this page.</p>
+  return `<div class="panel stack"><h2>Website stock (astroman.ge)</h2><p class="sub" style="margin:0">Twice a day the backend marks every product in the register catalog as <b>in stock</b> or <b>ამოწურულია</b> on astroman.ge, from the number that can be sold (store and warehouse together, open orders already off). Needs a WordPress application password (wp-admin → Users → Profile → Application Passwords); it is kept in the backend script, never on this page.</p>
    <div class="grid g2"><label class="field"><span>WordPress user</span><input class="input" id="siUser" autocomplete="off" placeholder="LTDastroman"></label><label class="field"><span>Application password</span><input class="input" id="siPass" type="password" autocomplete="off" placeholder="xxxx xxxx xxxx xxxx"></label></div>
    <label class="row"><input type="checkbox" id="siOn" ${st.enabled?'checked':''}> Sync automatically twice a day</label>
+   <label class="row"><input type="checkbox" id="siLive" ${st.live?'checked':''}> Also update the site within minutes of every order, cancel or receipt (while Mars is open), with the number that can be sold</label>
+   <p class="small muted" style="margin:0">Mars sends each product's available-to-sell number (store + warehouse, open orders already off). The backend's site_sync must use the <code>stock</code> list it receives; see backend-site-sync.md in the repository.</p>
    <div class="row" style="flex-wrap:wrap"><button class="btn primary" data-act="si_save">Save</button><button class="btn" data-act="si_test">Test connection</button><button class="btn" data-act="si_sync">Sync now</button><span class="muted small" id="siMsg" aria-live="polite"></span></div>
    <div class="small muted">${last?`Last sync ${dtShort(last.at)}${last.manual?' (manual)':''}: ${last.error?'<span style="color:var(--bad)">'+esc(last.error)+'</span>':fmt(last.updated)+' products updated, '+fmt(last.outofstock||0)+' marked out of stock'}`:'Not synced yet.'}</div></div>`;
 }
+// The site's numbers: every product with a website id, with what can be sold now (never below 0).
+function siteStock(){return [...S.catalog.values()].filter(x=>x&&x.b&&x.wooId&&!catGone(x.b)).map(x=>({b:String(x.b),wooId:x.wooId,q:x.mto?null:Math.max(0,availQ(x)),hidden:!!x.hidden}))}
+const siteSig=L=>L.map(o=>o.wooId+':'+o.q).sort().join(',');
+let siteLastSig=null,siteTimer=null,siteBusy=false;
+// After any order, cancel, receipt or count change, push the new numbers to the site: waits 2 minutes so a burst of
+// changes is sent once, sends only when a number really changed, and only when "update within minutes" is switched on.
+function siteKick(){const st=S.cfg.site||{};if(!st.enabled||!st.live||!S.backend)return;clearTimeout(siteTimer);
+  siteTimer=setTimeout(async()=>{const c=readCreds();if(!c||siteBusy)return;const L=siteStock();const sig=siteSig(L);if(sig===siteLastSig)return;
+    siteBusy=true;try{const r=await gasCall(c.u,c.k,{action:'site_sync',stock:L,auto:true});if(!r||!r.error)siteLastSig=sig}catch(e){}siteBusy=false},120000)}
 async function siteAct(a,b){
   const c=readCreds();const m=$('#siMsg');if(!c){if(m)m.textContent='Hosted version only';return}
-  if(a==='si_save'){const user=$('#siUser').value.trim(),pass=$('#siPass').value.trim(),enabled=$('#siOn').checked;m.textContent='Saving…';
-    try{const r=await gasCall(c.u,c.k,{action:'site_setup',user,pass,enabled});await saveCfg({site:{...(S.cfg.site||{}),enabled}});m.textContent=(r.hasUser&&r.hasPass?'Saved. ':'Saved, but the user or password is still missing. ')+(enabled?'Automatic sync is on.':'Automatic sync is off.');$('#siPass').value=''}
+  if(a==='si_save'){const user=$('#siUser').value.trim(),pass=$('#siPass').value.trim(),enabled=$('#siOn').checked,live=!!($('#siLive')&&$('#siLive').checked);m.textContent='Saving…';
+    try{const r=await gasCall(c.u,c.k,{action:'site_setup',user,pass,enabled});await saveCfg({site:{...(S.cfg.site||{}),enabled,live}});m.textContent=(r.hasUser&&r.hasPass?'Saved. ':'Saved, but the user or password is still missing. ')+(enabled?'Automatic sync is on.':'Automatic sync is off.');$('#siPass').value=''}
     catch(e){m.textContent=/unknown action/.test(e.message||'')?'The backend still runs the old script — paste the new Code.gs and deploy a new version':(e.message||'Failed')}return}
   if(a==='si_test'){m.textContent='Testing…';try{const r=await gasCall(c.u,c.k,{action:'site_test'});m.textContent='Connected to astroman.ge'+(r.sample?' (first product: '+r.sample+')':'')}catch(e){m.textContent=/unknown action/.test(e.message||'')?'The backend still runs the old script':(e.message||'Failed')}return}
-  if(a==='si_sync'){m.textContent='Syncing — up to a minute…';b.disabled=true;try{const r=await gasCall(c.u,c.k,{action:'site_sync'});m.textContent=r.error?'Failed: '+r.error:fmt(r.updated)+' products updated, '+fmt(r.outofstock||0)+' out of stock';if(S.backend)S.backend.load().catch(()=>{})}catch(e){m.textContent=e.message||'Failed'}b.disabled=false;return}
+  if(a==='si_sync'){m.textContent='Syncing — up to a minute…';b.disabled=true;try{const r=await gasCall(c.u,c.k,{action:'site_sync',stock:siteStock()});siteLastSig=siteSig(siteStock());m.textContent=r.error?'Failed: '+r.error:fmt(r.updated)+' products updated, '+fmt(r.outofstock||0)+' out of stock';if(S.backend)S.backend.load().catch(()=>{})}catch(e){m.textContent=e.message||'Failed'}b.disabled=false;return}
 }
 
 /* ============================== store checks (აღწერა on the register) ============================== */
@@ -7436,6 +7464,8 @@ function incBy(){if(S.mc.has('#inc'))return S.mc.get('#inc');const m=new Map();
   incoming().forEach(s=>{const b=wayProduct(s.sku);if(!b)return;const o=m.get(b)||(m.set(b,{q:0,land:0}),m.get(b));o.q+=+s.qty||0;o.land+=+s.land||0});
   m.forEach((o,b)=>{const pk=+(S.catalog.get(b)||{}).pack;if(pk>1)o.q=Math.round(o.q/pk*100)/100});
   S.mc.set('#inc',m);return m}
+// the earliest expected arrival of a product on the way (null when none of its shipments has a date or an estimate)
+function incEta(b){let best=null;incoming().forEach(s=>{if(wayProduct(s.sku)!==String(b)||!s.eta)return;if(!best||s.eta<best.d)best={d:s.eta}});return best}
 // link on-the-way lines to a product: writes the code into the order line (or the old-style shipment)
 async function linkWay(refs,b){const by=new Map();refs.forEach(r=>{const id=r.li<0?r.s:r.o;if(id)by.set(id,(by.get(id)||[]).concat(r))});
   for(const [id,rs] of by){const d=S.ships.get(id);if(!d)continue;const n={...d,lines:(d.lines||[]).map(l=>({...l}))};
@@ -7462,8 +7492,9 @@ function wayLinkModal(key){const W=typeof key==='string'?S.wayRows&&S.wayRows.ge
       await saveCat(x0.b,{price:v,priceEdited:true,...(+x0.sale>=v?{sale:null}:{})});closeModal();toast(x0.n+' now sells for '+gel(v))}}
 }
 function stockTotals(){const all=wcItems();const way=wayLines();
-  const st=all.reduce((a,x)=>{const q=Math.max(0,catLive(x));a.q+=q;a.v+=q*(+x.cost||0);if(q)a.n++;return a},{q:0,v:0,n:0});
-  const wh=all.reduce((a,x)=>{const q=whPos(x);a.q+=q;a.v+=q*(+x.cost||0);if(q)a.n++;return a},{q:0,v:0,n:0});
+  const sp=new Map(all.map(x=>[x.b,splitQ(x)]));
+  const st=all.reduce((a,x)=>{const q=sp.get(x.b).st;a.q+=q;a.v+=q*(+x.cost||0);if(q)a.n++;return a},{q:0,v:0,n:0});
+  const wh=all.reduce((a,x)=>{const q=sp.get(x.b).wh;a.q+=q;a.v+=q*(+x.cost||0);if(q)a.n++;return a},{q:0,v:0,n:0});
   const wy={q:way.reduce((a,s)=>a+(+s.qty||0),0),v:way.reduce((a,s)=>a+(+s.land||0),0),n:way.length};
   return {st,wh,wy}}
 function vCount(){
@@ -7532,7 +7563,7 @@ function countWay(){
   const money3=rows=>`${fmt(pcs(rows))} pcs · ${gel(cost(rows))} cost · <span style="color:var(--accent)">${gel(cost(rows)*MARKUP)} to sell</span>`;
   const row=s=>{const x=s.sku&&S.catalog.get(s.sku);const unit=s.qty?s.land/s.qty:0;const same=x&&nrm(x.n)===nrm(s.item);
     return `<div class="ln" data-act="wc_link" data-k="${esc(s.key)}" style="cursor:pointer"><span class="k row" style="gap:8px">${thumb(x||{n:s.item},34)}<span><b>${esc(x?x.n:s.item)}</b><div class="small muted">${x?`${esc(x.b)} · store ${catLive(x)} · warehouse ${whQ(x)}${+x.price?' · price now '+gel(+x.price):''}`:'<span class="chip warn">დაუკავშირებელი</span> not counted for any product'}${x&&!same?' · invoice: '+esc(s.item):''}${s.from.size>1?' · in '+s.from.size+' shipments':''}</div></span></span><span class="v num"><b>+${fmt(s.qty)}</b><div class="small muted">${gel(unit,2)} → <b style="color:var(--accent)">${gel(unit*MARKUP,2)}</b> each</div><button class="btn sm ${x?'':'amber'}" style="margin-top:4px" tabindex="-1">${x?'Change':'Link'}</button></span></div>`};
-  const groups=new Map();inc.forEach(s=>{const k=s.shipId||s.orderId;const g=groups.get(k)||(groups.set(k,{ship:s.shipId,order:s.orderId,name:s.grp,date:s.date,status:s.status,arrivedAt:s.arrivedAt,noFreight:s.noFreight,rows:[]}),groups.get(k));g.rows.push(s)});
+  const groups=new Map();inc.forEach(s=>{const k=s.shipId||s.orderId;const g=groups.get(k)||(groups.set(k,{ship:s.shipId,order:s.orderId,name:s.grp,date:s.date,status:s.status,arrivedAt:s.arrivedAt,eta:s.shipId?shipEta(S.ships.get(s.shipId)):null,noFreight:s.noFreight,rows:[]}),groups.get(k));g.rows.push(s)});
   const G=[...groups.values()];const nf=G.filter(g=>g.noFreight);
   const head=`<div class="panel"><div class="row" style="gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">On the way · ${gel(cost(inc)*MARKUP)} to sell</h2><p class="sub" style="margin:2px 0 0">${fmt(pcs(inc))} pieces · ${gel(cost(inc))} landed cost · sale price = 300% of the cost · ${gel(cost(inc)*(MARKUP-1))} profit</p></div><span class="spacer"></span>
     <div class="seg" role="group" aria-label="Group by">${[['ship','By shipment'],['prod','By product']].concat(unl.length||by==='unl'?[['unl','Not linked · '+unl.length]]:[]).map(([k,t])=>`<button data-act="wc_way" data-v="${k}" aria-pressed="${by===k}">${t}</button>`).join('')}</div></div>
@@ -7540,7 +7571,7 @@ function countWay(){
   const tip=`<p class="hint" style="margin:0 0 10px">Tap a line to link it to a product in the store. Linked lines count as “coming” for that product on the Products page.</p>`;
   if(by==='prod')return `<div class="stack">${head}<div class="panel">${tip}<div class="flow">${merge(inc).map(row).join('')}</div></div></div>`;
   if(by==='unl')return `<div class="stack">${head}<div class="panel">${unl.length?tip+`<div class="flow">${merge(unl).map(row).join('')}</div>`:'<b>Every line on the way is linked to a product.</b>'}</div></div>`;
-  return `<div class="stack">${head}${G.map(g=>`<div class="panel"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip ${g.status==='arrived'?'good':g.status==='order'?'':'warn'}">${g.status==='arrived'?'arrived '+esc(g.arrivedAt):g.status==='order'?'ordered':esc(stLabel(g.status))}</span><b>${esc(g.name)}</b><span class="muted small">${esc(g.date||'')}</span>${g.noFreight?`<button class="btn sm amber" ${g.ship?`data-ship="${esc(g.ship)}"`:`data-order="${esc(g.order)}"`}>${g.ship?'Add shipping costs':'No shipment yet'}</button>`:`<button class="btn sm" data-ship="${esc(g.ship)}">სატვირთო</button>`}<span class="spacer"></span><span class="num small">${money3(g.rows)}</span></div>
+  return `<div class="stack">${head}${G.map(g=>`<div class="panel"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip ${g.status==='arrived'?'good':g.status==='order'?'':'warn'}">${g.status==='arrived'?'arrived '+esc(g.arrivedAt):g.status==='order'?'ordered':esc(stLabel(g.status))}</span><b>${esc(g.name)}</b><span class="muted small">${esc(g.date||'')}${g.eta?' · '+esc(etaTxt(g.eta)):''}</span>${g.noFreight?`<button class="btn sm amber" ${g.ship?`data-ship="${esc(g.ship)}"`:`data-order="${esc(g.order)}"`}>${g.ship?'Add shipping costs':'No shipment yet'}</button>`:`<button class="btn sm" data-ship="${esc(g.ship)}">სატვირთო</button>`}<span class="spacer"></span><span class="num small">${money3(g.rows)}</span></div>
     <div class="flow mt">${merge(g.rows,g.ship||g.order).map(row).join('')}</div></div>`).join('')}
    <p class="hint">When a shipment arrives, put it in stock on the Products page (“Put in stock”): it moves from here to the store or the warehouse, and new products get the 300% price.</p></div>`;
 }
@@ -7680,7 +7711,7 @@ function vTools(){
 
 /* ---- sale prices ---- */
 function saleRows(){const pct=Math.min(90,Math.max(1,+S.tools.pct||0));
-  return wcItems().map(x=>{const st=Math.max(0,catLive(x))+whPos(x);const r=rateOf(x);const price=+x.price||0,cost=+x.cost||0;
+  return wcItems().map(x=>{const st=splitQ(x).av;const r=rateOf(x);const price=+x.price||0,cost=+x.cost||0;
     const np=price?Math.round(price*(1-pct/100)):0;const on=+x.sale>0&&+x.sale<price;
     const cover=r.rate>0?st/r.rate:null;const slow=st>0&&r.known&&(cover==null||cover>12);
     return {x,st,rate:r.rate,sold:r.sold,price,cost,np,on,cover,slow,low:cost>0&&np<cost}}).filter(o=>o.price>0)}
@@ -7710,7 +7741,7 @@ async function saleApply(end){const T=S.tools;const rows=saleRows().filter(o=>T.
 
 /* ---- next order ---- */
 function orderRows(){const T=S.tools;const lead=Math.max(0.25,+T.lead||2),cover=Math.max(0.5,+T.cover||3);const inc=incBy();const buy=lastBuys();
-  return wcItems().map(x=>{const r=rateOf(x);const st=Math.max(0,catLive(x)),wh=whPos(x),co=(inc.get(x.b)||{}).q||0;const have=st+wh+co;
+  return wcItems().map(x=>{const r=rateOf(x);const sp=splitQ(x),st=sp.st,wh=sp.wh,co=(inc.get(x.b)||{}).q||0;const have=st+wh+co;
     const fast=r.rate>=0.3;const lasts=r.rate>0?have/r.rate:null;
     const status=!fast?'slow':have<r.rate*lead?'now':have<r.rate*(lead+1)?'soon':'ok';
     const qty=status==='now'||status==='soon'?Math.max(1,Math.ceil(r.rate*(lead+cover)-have)):0;
@@ -8056,7 +8087,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-27-comments';
+const BUILD='2026-12-27-stock';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
