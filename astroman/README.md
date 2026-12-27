@@ -66,6 +66,13 @@ Follows the real flow: supplier orders → a forwarder's warehouse → one shipm
 - Orders are stored in the `ships` collection with `kind: "order"`; older shipments with goods entered directly keep working.
 
 
+## Available to sell, on the way and the website (Dec 2026)
+
+- **Available to sell** = store + warehouse together (`availQ`). Every order that isn't cancelled already comes off the store count when it's entered, whatever its delivery status, so nothing is taken off twice. When an order leaves from the warehouse without a receipt, the store goes below zero; the totals now take that shortfall off the warehouse (`splitQ`) instead of counting the store as 0 and the warehouse in full. The product window shows **გასაყიდად** (or **ზედმეტად გაყიდული** when below zero).
+- **Register receipts**: choosing **სხვა** for products the system shows in the warehouse now asks whether they came from the warehouse, and goes on as "other" only with a note saying where from. "Other" never lowers the warehouse, so a wrong choice left phantom warehouse units.
+- **On the way**: a shipment can have an **Expected arrival** date. Without one, Mars estimates it from the same forwarder's past trips (median days shipped → arrived, same mode when known) and shows it on the shipment, on the On the way list and in the product window.
+- **Website**: Sync now sends each product's available-to-sell number with `site_sync`, and "Also update the site within minutes" pushes it about two minutes after any change while Mars is open. The backend has to use the list; see [backend-site-sync.md](backend-site-sync.md).
+
 ## Store register (astroman/store/)
 
 A point-of-sale page for the shop, in Georgian, modelled on Optimo: the consultant picks their name and PIN, taps products (with the pictures from astroman.ge), takes cash or a card terminal, prints a non-fiscal receipt, opens and closes shifts, and voids mistakes. Every sale is saved to the same Google backend within seconds and shows up on the owner's **Store sales** page here (live, history, best sellers, shifts, cash in the drawer).

@@ -1632,8 +1632,18 @@ function rcvQtyModal(i){
   const go=()=>{const q=parseInt(inp.value,10);if(!(q>=0)){inp.focus();return}closeModal();rcvSet(i,q)};
   $('#rqGo').onclick=go;inp.focus();inp.select();
 }
-function rcvConfirm(){
+function rcvConfirm(otherOk){
   const R=P.rcv;const T=rcvTot();if(!T.q||!R.from)return;const wh=R.from==='wh';const note=String(R.note||'').trim();
+  // "Other" leaves the warehouse untouched. When the system shows these products in the warehouse, they most likely came
+  // from there: ask once, and let "other" go on only with a note saying where they came from (supplier, return…).
+  if(!wh&&!otherOk){const inWh=R.lines.map(l=>({l,x:P.cat.get(l.b)})).filter(o=>o.x&&o.l.q>0&&whLive(o.x)>0);
+    if(inWh.length){modal('საწყობიდან ხომ არ არის?',`<p style="margin:0">ამ პროდუქტებს საწყობში სისტემით მარაგი აქვს. თუ საწყობიდან ჩამოიტანე, აირჩიე <b>„საწყობიდან“</b>, თორემ საწყობში ზედმეტი ცალები დარჩება და გაყიდვისას მარაგი არასწორად გამოჩნდება.</p>
+      <div class="kv">${inWh.map(o=>`<div><span>${esc(o.x.n)}</span><span class="num">საწყობში ${whLive(o.x)} · ჩაწერე ${o.l.q}</span></div>`).join('')}</div>
+      ${note?`<p class="small" style="margin:0">„სხვა“: ${esc(note)}</p>`:`<p class="small" style="margin:0;color:var(--warn)">„სხვა“-ს ასარჩევად ჯერ ჩაწერე, საიდან მოვიდა (მომწოდებელი, დაბრუნება…).</p>`}
+      <div class="row"><button class="btn primary big" id="rcWh" style="flex:1">${svg(I.box,20)} საწყობიდან</button>${note?`<button class="btn big" id="rcOther">სხვა · გაგრძელება</button>`:''}<button class="btn big" data-close>უკან</button></div>`);
+      $('#rcWh').onclick=()=>{closeModal();R.from='wh';saveRcv();render();rcvConfirm()};
+      const o=$('#rcOther');if(o)o.onclick=()=>{closeModal();rcvConfirm(true)};
+      return}}
   const over=wh?R.lines.map(l=>({l,x:P.cat.get(l.b)})).filter(o=>o.x&&o.l.q>whLive(o.x)):[];
   modal('მიღების დადასტურება',`<div class="kv"><div><span>საიდან</span><b>${esc(wh?'საწყობიდან':'სხვა'+(note?' · '+note:''))}</b></div><div><span>პროდუქტი</span><span class="num">${T.n}</span></div><div class="sum"><span>სულ ცალი</span><span class="num">${T.q}</span></div></div>
    <p style="margin:0">${wh?`მაღაზიას დაემატება <b>${T.q}</b> ცალი და საწყობს დააკლდება <b>${T.q}</b> ცალი.`:`მაღაზიას დაემატება <b>${T.q}</b> ცალი. საწყობის მარაგი არ შეიცვლება.`}</p>
@@ -1690,7 +1700,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-27-comments-popups';
+const BUILD='2026-12-28-stock';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!($('.ords')&&$('.ords').scrollTop)&&!selecting()&&!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
