@@ -55,6 +55,7 @@ The receipt is **non-fiscal** ("არაფისკალური ქვი�
 - **შესვლა** — tap your name, type the PIN. If the shift is closed the app asks how much cash is in the drawer (ხურდა) and opens a shift.
 - **გაყიდვა** — tap products or scan barcodes. Tap a line and use the keypad: რაოდენობა (quantity), ფასდაკლება (discount in ₾, on the line; with no line selected it applies to the whole order), ფასი (price override). "გასუფთავება" empties the order.
 - **გადახდა** — type the cash given (or ზუსტი თანხა for exact), or pick BOG / TBC terminal, განვადება, გადარიცხვა. "დადასტურება" saves the sale and prints the receipt if the switch is on.
+- **🛵 შეკვეთები** — the online orders. The buttons on top filter them by status (შესაფუთი = not packed yet, გამზადებული, კურიერმა წაიღო, ჩაბარებული, გაუქმებული) and payment (გადასახდელი = unpaid); „ფილტრები“ adds the channel, the date, late orders, orders to call and store pick-ups. Filters work together and only change what is shown; opening the page again starts with all open orders.
 - **≡ ფუნქციები** — ცვლის დახურვა / დღის დახურვა (count the cash, Z report prints), ცვლის ნავაჭრი (shift totals), თანხის მიღება / გაცემა (cash in/out of the drawer), გაყიდვების ისტორია (today's sales; open one to reprint or void it with a reason), სინქრონიზაცია, გასვლა.
 - The top-right dot: green "შენახულია" = everything is saved in Google; amber "ინახება…" = a sale is still being sent (keep the app open, it retries by itself, also after the internet comes back).
 
