@@ -1129,7 +1129,7 @@ function checkNewOrders(){
 }
 function openOrders(){return [...P.pos.values()].filter(isOpenOrder).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
 function dayHd(d){const t=today(),y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+pad2(y.getMonth()+1)+'-'+pad2(y.getDate());return d===t?'დღეს':d===ys?'გუშინ':(+d.slice(8))+' '+KA_M[+d.slice(5,7)-1]}
-function byDay(L,card){let d=null,h='';L.forEach(o=>{const k=String(o.day||o.at||'').slice(0,10);if(k!==d){d=k;const D=L.filter(x=>String(x.day||x.at||'').slice(0,10)===k&&x.status!=='void');h+=`<div class="odayh"><b>${esc(dayHd(k))}</b><span>${D.length} შეკვეთა · <b class="num">${gel(D.reduce((a,x)=>a+(+x.total||0),0))}</b></span></div>`}h+=card(o)});return h}
+function byDay(L,card,voids){let d=null,h='';L.forEach(o=>{const k=String(o.day||o.at||'').slice(0,10);if(k!==d){d=k;const D=L.filter(x=>String(x.day||x.at||'').slice(0,10)===k&&(voids||x.status!=='void'));h+=`<div class="odayh"><b>${esc(dayHd(k))}</b><span>${D.length} შეკვეთა · <b class="num">${gel(D.reduce((a,x)=>a+(+x.total||0),0))}</b></span></div>`}h+=card(o)});return h}
 // late: not delivered two days after the order, or still unpaid five days after
 function isLate(o){const age=(Date.now()-Date.parse(o.at))/864e5;return (o.dl.st!=='done'&&age>2)||(o.paid===false&&age>5)}
 function courierText(o){return [isWebCod(o)&&!(o.dl.called&&o.dl.called.ok)?'⚠️ ჯერ დაურეკე მყიდველს და დაადასტურე':'',o.dl.name,fmtPhone(o.dl.phone),o.dl.addr,o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '),o.paid?'გადახდილია':'ჩამოსართმევი: '+fmt(o.total,2)+' ₾'].filter(Boolean).join('\n')}
@@ -1206,7 +1206,7 @@ function vOrders(){
   <div class="ords"><div class="ordtabs"><div class="oftop"><input class="input ordsearch" id="oq" placeholder="ძებნა: სახელი, ტელეფონი, მისამართი…" value="${esc(P.ord.q||'')}"><button class="btn sm ofbtn ${nm?'on':''}" data-ofmore aria-expanded="${!!P.ord.more}">${svg('M4 6h16M7 12h10M10 18h4',16)} ფილტრები${nm?' · '+nm:''}</button>${busy?`<div class="ofres"><span>ნაჩვენებია <b class="num">${L.length}</b> შეკვეთა${sum?` · <b class="num">${gel(sum)}</b>`:''}${P.ord.day==='all'&&['done','void','all'].includes(P.ord.tab)?' <span class="muted">· ბოლო 90 დღე</span>':''}</span><button data-ofclr>✕ გასუფთავება</button></div>`:''}<span class="spacer"></span><button class="btn sm primary" data-act="dlNew">+ ახალი შეკვეთა</button></div>
    <div class="ofrows">${ordRow('tab',pool)}${ordRow('pay',pool)}</div>
    ${P.ord.more?`<div class="ofmore">${ordRow('ch',pool)}${ordRow('day',pool)}${ordRow('x',pool)}</div>`:''}</div>
-  ${L.length?byDay(L,card):`<div class="empty" style="padding:40px;text-align:center"><div>${busy?'ამ ფილტრით შეკვეთა არ არის':'აქ ცარიელია ✨'}</div><div class="small muted">ახალი ონლაინ შეკვეთა: აირჩიე პროდუქტი → გადახდა → „მიწოდება“.</div></div>`}</div>`;
+  ${L.length?byDay(L,card,P.ord.tab==='void'):`<div class="empty" style="padding:40px;text-align:center"><div>${busy?'ამ ფილტრით შეკვეთა არ არის':'აქ ცარიელია ✨'}</div><div class="small muted">ახალი ონლაინ შეკვეთა: აირჩიე პროდუქტი → გადახდა → „მიწოდება“.</div></div>`}</div>`;
 }
 // comments on an order: consultants write them here, Mars shows them and can answer ({at,by,t} in o.comments)
 const cmList=o=>(o.comments||[]).length?`<div class="ocms">${o.comments.map(c=>`<div class="ocm"><small><b>${esc(c.by)}</b> · ${esc(dtShort(c.at))}</small>${esc(c.t)}</div>`).join('')}</div>`:'';
@@ -1216,11 +1216,13 @@ function cmModal(id){const o=P.pos.get(id);if(!o)return;
   const save=()=>{const t=ta.value.trim();if(!t){ta.focus();return}const n=P.pos.get(id);if(!n||!P.user)return;push('pos',id,{...n,comments:[...(n.comments||[]),{at:new Date().toISOString(),by:P.user.name,t}]});closeModal();render();toast('კომენტარი შენახულია')};
   $('#cmSave').onclick=save;ta.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();save()}}}
 function bindOrders(){
-  document.querySelectorAll('[data-otab]').forEach(b=>b.onclick=()=>{P.ord.tab=b.dataset.otab;render()});
+  // on a phone the rows slide sideways: each keeps its place, so the pressed button stays under the finger
+  const rows=document.querySelectorAll('[data-ofg]'),keepX=()=>rows.forEach(r=>{P.ord.sx[r.dataset.ofg]=r.scrollLeft});
+  document.querySelectorAll('[data-otab]').forEach(b=>b.onclick=()=>{keepX();P.ord.tab=b.dataset.otab;render()});
   // pressing a chosen filter again takes it off
-  document.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{const [g,k]=b.dataset.of.split(':');P.ord[g]=P.ord[g]===k?ORD_F0[g]:k;render()});
-  document.querySelectorAll('[data-ofg]').forEach(r=>{const g=r.dataset.ofg;r.scrollLeft=P.ord.sx[g]||0;r.onscroll=()=>{P.ord.sx[g]=r.scrollLeft}});
-  const mo=$('[data-ofmore]');if(mo)mo.onclick=()=>{P.ord.more=!P.ord.more;render()};const cl=$('[data-ofclr]');if(cl)cl.onclick=()=>{ordReset();render()};
+  document.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{const [g,k]=b.dataset.of.split(':');keepX();P.ord[g]=P.ord[g]===k?ORD_F0[g]:k;render()});
+  rows.forEach(r=>{r.scrollLeft=P.ord.sx[r.dataset.ofg]||0;r.onscroll=()=>{P.ord.sx[r.dataset.ofg]=r.scrollLeft}});
+  const mo=$('[data-ofmore]');if(mo)mo.onclick=()=>{keepX();P.ord.more=!P.ord.more;render()};const cl=$('[data-ofclr]');if(cl)cl.onclick=()=>{ordReset();render()};
   const q=$('#oq');if(q)q.oninput=()=>{P.ord.q=q.value;clearTimeout(q.t);q.t=setTimeout(()=>{render();const n=$('#oq');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)}}
 function dlUpdate(id,ch,msg){const o=P.pos.get(id);if(!o)return;const at=new Date().toISOString();const n={...o,...ch,dl:{...o.dl,...(ch.dl||{}),log:[...(o.dl.log||[]),{st:(ch.dl&&ch.dl.st)||(ch.paid?'paid':'edit'),at,by:P.user.name}]}};if(ch.paid)n.paidAt=at;push('pos',id,n);render();if(msg)toast(msg)}
 
