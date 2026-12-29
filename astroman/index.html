@@ -3018,6 +3018,13 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 @media (prefers-reduced-motion:reduce){.mgDash *,.mgDash *::before,.mgDash *::after,#main.anim .marsCard,.hxIc,.hxAdd,nav.menu *{animation:none!important;transition:none!important}}
 /* no double-tap zoom anywhere; pinch still works */
 html,body,body *{touch-action:manipulation}
+/* order picture (star map etc.) */
+.ovLbl small{font-weight:500;opacity:.65;margin-left:6px}
+.ovPic{display:flex;flex-direction:column;gap:8px}
+.ovPic img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#0b1020;border:1px solid var(--line,rgba(127,127,127,.25));cursor:zoom-in}
+.ovPic.big img{max-height:none;cursor:zoom-out}
+.ovPicBtns{display:flex;gap:8px}.ovPicBtns .btn{flex:1}
+.ovPicAdd{width:100%;justify-content:center;border-style:dashed!important}
 </style>
 
 <div class="app">
@@ -7238,12 +7245,44 @@ function orderView(id){
    ${addr?`<a class="ovAddr" href="https://maps.google.com/?q=${encodeURIComponent(addr)}" target="_blank" rel="noopener">${ico('pin',18)}<span>${esc(addr)}</span></a>`:pick?`<div class="ovAddr">${ico('pin',18)}<span>მაღაზიიდან გაიტანს</span></div>`:''}
    <div class="ovItems">${o.lines.map(l=>`<div><span>${l.q>1?`<b>${l.q}×</b> `:''}${esc(l.n)}</span><b class="num">${gel((+l.q||0)*(+l.p||0))}</b></div>`).join('')}${o.ship?`<div class="m"><span>მიტანა</span><span class="num">${gel(o.ship)}</span></div>`:''}${o.disc?`<div class="m"><span>ფასდაკლება</span><span class="num">−${gel(o.disc)}</span></div>`:''}</div>
    ${o.note?`<div class="ovNote" onclick="this.style.webkitLineClamp='unset'">${esc(o.note)}</div>`:''}
+   ${orderPicBox(o)}
    <div class="ovLbl">კომენტარები</div>${cmList(o)}
    <div class="ocAdd"><input class="input" id="ocT" maxlength="500" placeholder="დაწერე კომენტარი" aria-label="კომენტარი" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();this.nextElementSibling.click()}"><button class="btn" data-act="or_cm" data-id="${esc(o.id)}">დამატება</button></div>
    ${o.dl&&o.status!=='void'?`<div class="ovLbl">სტატუსი</div><div class="ovSt" style="--n:${steps.length}">${steps.map(([k,l])=>`<button class="st-${k}" data-act="or_st" data-id="${esc(o.id)}" data-v="${k}" aria-pressed="${st===k}"><i></i>${l}</button>`).join('')}</div>`:''}
    ${due&&o.status!=='void'?`<button class="ovPay ${cod?'cod':''}" data-act="or_paid" data-id="${esc(o.id)}">${svg('M5 12.5l4.5 4.5L19 7',20)}${cod?'კურიერმა თანხა აიღო':'გადახდილია'} <span class="num">${gel(+o.total||0)}</span></button>`:''}
    <div class="ovFt"><button class="btn" data-act="or_edit" data-id="${esc(o.id)}">${ico('edit',16)} რედაქტირება</button><button class="btn" data-close>დახურვა</button></div></div>`);
 }
+// Order picture (e.g. the customer's star map), kept apart from the order so the order row stays small: a JPEG data URL split into
+// records shift/opic-<order id> (first piece) and shift/opic-<order id>-1..3, each under 45,000 characters, since a Sheet cell holds at most 50,000.
+// The register joins the pieces and shows the picture on the order.
+const PIC_PART=44000,PIC_PARTS=4;
+const orderPic=o=>{const r=o&&S.shift&&S.shift.get('opic-'+o.id);if(!r||!r.img)return null;let img=r.img;
+  for(let i=1;i<(+r.n||1);i++){const q=S.shift.get('opic-'+o.id+'-'+i);if(!q||typeof q.s!=='string')return null;img+=q.s}return {...r,img}};
+function orderPicBox(o){const r=orderPic(o);
+  return `<div class="ovLbl">სურათი <small>ჩანს სალაროში</small></div>${r?`<div class="ovPic"><img src="${esc(r.img)}" alt="შეკვეთის სურათი" onclick="this.parentNode.classList.toggle('big')"><div class="ovPicBtns"><button class="btn" data-act="or_pic" data-id="${esc(o.id)}">შეცვლა</button><button class="btn" data-act="or_picdel" data-id="${esc(o.id)}">წაშლა</button></div></div>`
+   :`<button class="btn ovPicAdd" data-act="or_pic" data-id="${esc(o.id)}">${ico('add',16)} სურათის ან PDF-ის დამატება</button>`}`}
+async function picCanvas(file){
+  if(/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||'')){await loadPdfJs();const pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    const pg=await pdf.getPage(1),v0=pg.getViewport({scale:1}),sc=1800/Math.max(v0.width,v0.height),v=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;return c}
+  const url=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej({message:'სურათი ვერ წავიკითხე'});i.src=url});
+    const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);return c}finally{URL.revokeObjectURL(url)}}
+function picShrink(src){const PIC_MAX=PIC_PART*PIC_PARTS;
+  for(const L of [1600,1400,1200,1050,900,780,660,560]){const k=Math.min(1,L/Math.max(src.width,src.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(src.width*k));c.height=Math.max(1,Math.round(src.height*k));
+    const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);
+    for(const q of [0.82,0.7,0.6,0.5]){const d=c.toDataURL('image/jpeg',q);if(d.length<=PIC_MAX)return {img:d,w:c.width,h:c.height}}}
+  throw {message:'სურათი ძალიან დიდია'}}
+function orderPicPick(id){const o=S.pos.get(id);if(!o)return;const f=document.createElement('input');f.type='file';f.accept='image/*,application/pdf,.pdf';
+  f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;toast('სურათს ვამზადებ…');
+    try{const p=picShrink(await picCanvas(file)),parts=[];for(let i=0;i<p.img.length;i+=PIC_PART)parts.push(p.img.slice(i,i+PIC_PART));
+      const old=S.shift.get('opic-'+id),oldN=old?+old.n||1:0;
+      for(let i=1;i<parts.length;i++)await S.db.doc('shift/opic-'+id+'-'+i).set({kind:'opicp',pos:id,i,s:parts[i]});
+      await S.db.doc('shift/opic-'+id).set({kind:'opic',pos:id,no:o.no||'',w:p.w,h:p.h,n:parts.length,img:parts[0],at:new Date().toISOString(),by:'Mars'});
+      for(let i=parts.length;i<oldN;i++)await S.db.doc('shift/opic-'+id+'-'+i).delete();buzz();toast('სურათი შენახულია — ჩანს სალაროში');orderView(id)}
+    catch(e){toast((e&&e.message)||'სურათი ვერ შევინახე')}};
+  f.click()}
+async function orderPicDel(id){if(!confirm('წავშალო სურათი?'))return;const r=S.shift.get('opic-'+id),n=r?+r.n||1:1;
+  await S.db.doc('shift/opic-'+id).delete();for(let i=1;i<n;i++)await S.db.doc('shift/opic-'+id+'-'+i).delete();toast('სურათი წაიშალა');orderView(id)}
 async function orderMark(id,k){
   const o=S.pos.get(id);if(!o||!o.dl&&k!=='paid')return;const now=new Date().toISOString();
   const dl=o.dl?{...o.dl,log:[...(o.dl.log||[]),{st:k,at:now,by:'Mars'}]}:undefined;const n={...o};
@@ -7409,6 +7448,8 @@ async function ordersAct(a,b){
   if(a==='or_st')return orderMark(b.dataset.id,b.dataset.v);
   if(a==='or_paid')return orderMark(b.dataset.id,'paid');
   if(a==='or_cm')return orderComment(b.dataset.id);
+  if(a==='or_pic')return orderPicPick(b.dataset.id);
+  if(a==='or_picdel')return orderPicDel(b.dataset.id);
   if(a==='or_upd')return orderUpdate(b.dataset.id);
   if(a==='or_void')return orderVoid(b.dataset.id);
   if(a==='or_unvoid'){const o=S.pos.get(b.dataset.id);if(!o)return;const n={...o,status:'ok'};delete n.voidAt;delete n.voidBy;delete n.voidWhy;await S.db.doc('pos/'+o.id).set(n);closeModal();toast('Order restored');return}
