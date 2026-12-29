@@ -3036,21 +3036,13 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 .navN{font-style:normal;font-size:11.5px;font-weight:800;line-height:1;min-width:20px;padding:4px 6px;border-radius:999px;background:var(--c-no-bg);color:var(--c-no);text-align:center;margin-left:auto}
 .navN[hidden]{display:none!important}
 .hxIc{position:relative}.hxIc .navN,#tabbar .navN{position:absolute;top:-5px;right:-5px;margin:0;min-width:18px;padding:3px 5px;font-size:10.5px;background:var(--c-no);color:var(--surface)}
-.rail .footRow{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rail .footRow .hxIc{width:36px;height:36px}.rail .footRow span{margin-left:auto;font-size:11px;white-space:nowrap}.rail .footRow{gap:6px}.rail .foot{padding:10px!important}.rail .footRow .hxIc{width:34px!important;height:34px!important}
 .hx #topBell{display:grid}
 .hubTabs{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--surface-2);overflow-x:auto;scrollbar-width:none;min-width:0}
 .hubTabs[hidden]{display:none}.hubTabs::-webkit-scrollbar{display:none}
 .hubTabs button{flex:none;height:34px;padding:0 13px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .hubTabs button:hover{color:var(--ink)}
 .hubTabs button[aria-current="page"]{background:var(--surface);color:var(--iris);box-shadow:0 1px 3px rgba(20,10,60,.14)}
-.hubTabs button:focus-visible,.rmMain:focus-visible,.rmBtn:focus-visible,.moHub button:focus-visible,.moFoot button:focus-visible{outline:2px solid var(--iris);outline-offset:-2px}
-.moHub{grid-column:1/-1;padding:4px 0 12px}.moHub h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px}
-.moHub h3 .hxTile{width:32px;height:32px}
-.moHub>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#moreInner .moHub button,#moreInner .moFoot svg{flex:none;width:18px;height:18px}#moreInner .moFoot button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:4px 6px;border:0!important;border-radius:14px;background:var(--surface-2)!important;color:var(--ink);font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
-#moreInner .moHub button[aria-current="page"]{background:var(--acc-bg)!important;color:var(--iris)!important}
-.moFoot{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:14px}
-#moreInner .moFoot svg{flex:none;width:18px;height:18px}#moreInner .moFoot button{background:transparent!important;color:var(--ink-2);font-size:12.5px}
+.hubTabs button:focus-visible,.rmMain:focus-visible,.rmBtn:focus-visible,.rmHome:focus-visible{outline:2px solid var(--iris);outline-offset:-2px}
 .rmRow{display:flex;align-items:stretch;gap:4px;border-radius:16px;background:var(--surface-2);min-width:0}
 .rmRow.bad{background:var(--c-no-bg)}.rmRow.warn{background:var(--c-new-bg)}
 .rmMain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 4px 11px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px}
@@ -3060,10 +3052,6 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 .rmMain small{font-size:12.5px;line-height:1.35;color:var(--ink-2);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .rmBtn{flex:none;width:44px;min-height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink-2);cursor:pointer;border-radius:14px;transition:background .15s,color .15s}
 .rmBtn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
-.rmGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rmHome .rmMain small{-webkit-line-clamp:1}
-#main .mgDash .rmHome .mgSectionHead{display:flex;align-items:center;justify-content:space-between}
-#main .mgDash .rmHome .mgTextBtn{margin:0!important}
 #main .mgDash .mgPlan{width:100%;padding-left:0!important;padding-right:0!important;min-height:34px;margin:0!important;align-items:center;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left}.mgPlan svg{vertical-align:-2px;opacity:.6}
 .rmPage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
 .rmPage>div{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -3077,19 +3065,45 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 .rmTog input:checked{background:var(--iris)}.rmTog input:checked::after{transform:translateX(18px)}.rmTog input:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
 @media (min-width:861px){.hashub .hxPage b{display:none}.hashub .hxPage{flex:none}.hashub .hubTabs{margin-right:auto}}
 @media (min-width:861px) and (max-width:1180px){.app{grid-template-columns:72px minmax(0,1fr)}nav.menu button .navN{position:absolute;top:0;right:0;padding:3px 5px;min-width:18px}}
-@media (max-width:1099px){#main .mgDash .rmHome{order:0}}
 @media (max-width:860px){
  .app{grid-template-columns:minmax(0,1fr)}
- .hx #topBell{display:none!important}
- .hx{flex-wrap:wrap}.hubTabs{order:9;flex:0 0 100%}.hubTabs button{height:40px;flex:1 0 auto}
+ .hx #topBell,.hubTabs{display:none!important}
+ .hx:has(#topBack:not([hidden])) .hxBrand{display:none!important}
  .hx.hx .hxDate{flex:1 1 0}
  .modal .foot{max-width:none!important}
- #tabbar button{position:relative}#tabbar .navN{top:3px;right:calc(50% - 25px)}
- .rmGrid,.rmPage{grid-template-columns:minmax(0,1fr)}
- .rmHome .rmRow:nth-child(4),.rmHome .rmMain small{display:none}.rmHome .rmGrid{gap:6px}.rmHome .rmMain{padding:8px 4px 8px 12px}.rmHome .rmMain b{font-size:13.5px}
+ #tabbar button,#moreInner button{position:relative}#moreInner .navN{position:absolute;top:2px;right:calc(50% - 32px);margin:0;background:var(--c-no);color:var(--surface)}#tabbar .navN{top:3px;right:calc(50% - 25px)}
+ .rmPage{grid-template-columns:minmax(0,1fr)}
  #tabbar button[aria-current="page"]>svg{background:none!important}
 }
+#main .pills button[aria-pressed="true"]{background:var(--acc-bg)!important;color:var(--iris)!important;border-color:var(--iris)!important;box-shadow:none!important}
+/* phone: nothing cut off, nothing outside its box */
+.kpis .kpi .lbl{display:flex;align-items:center;gap:6px}.kpi .lbl>*{flex:none;margin:0!important}
+@media (max-width:860px){
+ body .topbar.hx{gap:8px!important;padding-left:12px!important;padding-right:12px!important}
+ .hx #topSearch,.hx #topRecap,.hx #topBack{width:44px!important;height:44px!important;border-radius:14px!important}
+ .hxDate{height:44px!important;border-radius:14px!important}.hxDate #mPrev,.hxDate #mNext{width:32px!important}
+ .hxDate #hxPick{padding:0!important;gap:5px}.hxDate #hxPick b{font-size:16px!important}.hxDate #hxPick small{font-size:13px!important}
+ .hx:has(.hxDate[hidden]) .hxPage b{font-size:16px}
+ #main .kpis,#main.marsPage .kpis{padding:12px!important;gap:8px!important}
+ #main .kpis>.kpi{border:0!important;border-radius:14px!important;background:var(--surface-2)!important;padding:10px 12px!important;min-width:0}
+ #main .slTiles{grid-template-columns:1fr 1fr}
+ #main .impSt>span{white-space:normal}#main .impWayG{grid-template-columns:1fr 1fr}
+ #main .slCmp{align-items:flex-start;text-align:left}
+ #main .impWayG>:last-child:nth-child(odd),#main .plGrid>.plt:last-child:nth-child(even){grid-column:1/-1}
+ #main .exG>div{padding-left:8px!important;padding-right:6px!important}#main .exG span{font-size:11.5px!important}#main .exG span i{display:none}
+ .kpi .lbl .hxTile~.ldot{display:none}
+ #main .owng table.tight :is(th,td){padding-left:2px!important;padding-right:3px!important;font-size:10.5px!important;letter-spacing:-.02em}
+ #moreInner button span{line-height:1.5}#moreInner button{gap:3px}
+ .sccheck .ln .row{flex-wrap:nowrap}.sccheck .ln .row>span:last-child{min-width:0}
+}
+@media (max-width:380px){#main .exG span{font-size:10.5px!important;letter-spacing:-.02em}#main .owng table.tight :is(th,td){font-size:9.8px!important;padding-left:1px!important}}
 @media (prefers-reduced-motion:reduce){.rmTog input,.rmTog input::after,.hubTabs button{transition:none}}
+#main .mgDash .rmHome{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;width:100%;padding:12px 16px!important;border:0!important;background:var(--c-no-bg)!important;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rmHome>i{flex:none;display:grid;color:var(--c-no)}.rmHome>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rmHome b{font-size:14.5px;font-weight:700}.rmHome em{font-style:normal;color:var(--c-no);margin-left:4px}
+.rmHome small{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmHome>svg{flex:none;color:var(--muted)}
+@media (min-width:700px) and (max-width:1099px){#main .mgDash .rmHome{grid-column:1/-1;order:9}}
 </style>
 
 <div class="app">
@@ -3097,8 +3111,9 @@ nav.menu button[data-go="settings"]{margin-top:10px}
     <div class="brand" data-go="overview" role="link" tabindex="0" title="Overview" aria-label="Astroman · go to Overview"><img class="lt" src="brand/astro-full-ondark-240.png" alt="Astroman"><img class="dk" src="brand/astro-full-onlight-240.png" alt="Astroman"><small>Mars</small></div>
     <nav class="menu" id="menu" aria-label="Sections"></nav>
     <div class="foot">
-      <div class="footRow"><button class="hxIc" id="topSync" data-act="reload" aria-label="განახლება" title="განახლება"></button><button class="hxIc" id="topTheme" aria-label="თემა" title="თემა"></button><span id="fxTxt">1 USD = 2.70 ₾</span></div>
       <div><span class="dot off" id="syncDot"></span><span id="syncTxt">Connecting…</span></div>
+      <div id="fxTxt">1 USD = 2.70 ₾</div>
+      <div>ალ. ყაზბეგის 17, თბილისი</div>
     </div>
   </aside>
   <div class="content">
@@ -3109,6 +3124,9 @@ nav.menu button[data-go="settings"]{margin-top:10px}
         <button class="toptitle" id="topTitle" tabindex="-1" aria-hidden="true"><b></b><small></small></button>
         <span class="spacer"></span>
         <button class="hxIc" id="topSearch" aria-label="ძებნა" title="ძებნა (/)"></button>
+        <button class="hxIc" id="topRecap" data-act="recap" aria-label="შეჯამება" title="შეჯამება"></button>
+        <button class="hxIc" id="topTheme" aria-label="თემა" title="თემა"></button>
+        <button class="hxIc" id="topSync" data-act="reload" aria-label="განახლება" title="განახლება"></button>
         <button class="hxIc" id="topBell" data-go="reminders" aria-label="შეხსენებები" title="შეხსენებები"></button>
         <button class="hxAdd" id="topAdd" aria-label="დამატება" title="დამატება"></button>
       </div>
@@ -3134,7 +3152,7 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2026-12-29-reminders-2"></script>
+<script src="push/rules.js?v=2026-12-30-layout"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -3769,7 +3787,7 @@ const ICO={phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A1
 const HUE={reminders:'#ff8a5c',costs:'#ffb547',overview:'#8b7bff',recap:'#ffc857',sales:'#3ddc97',orders:'#ff8fb1',products:'#ffb547',expenses:'#ff7a6b',bank:'#4c9bff',pl:'#5fc8ff',imports:'#2dd4bf',owner:'#c49bff',loan:'#f5a524',optimo:'#a8b8ff',store:'#38d9e8',count:'#9bdc5e',tools:'#94a3b8',worth:'#e879f9',settings:'#94a3b8',more:'#a8b8ff',add:'#6a8bff'};
 const ico=(k,s=20)=>svg(ICO[k]||IC[k]||ICO.more,s);
 const tile=(k,s=18,h)=>`<i class="hxTile" style="--h:${h||HUE[k]||HUE.more}" aria-hidden="true">${ico(k,s)}</i>`;
-const NAV_SHORT={reminders:'საქმეები',costs:'ფასები',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება',imports:'იმპორტი',owner:'რეზი',loan:'სესხი',optimo:'Optimo',store:'მაღაზია',count:'აღწერა',tools:'ხელსაწყოები',worth:'აქტივები',settings:'პარამეტრები',overview:'მთავარი',more:'მენიუ'};
+const NAV_SHORT={reminders:'საქმეები',costs:'ფასები',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება',imports:'იმპორტი',owner:'რეზი',loan:'სესხი',optimo:'Optimo',store:'მაღაზია',count:'აღწერა',tools:'ხელსაწყო',worth:'აქტივები',settings:'პარამეტრი',add:'ჩანაწერი',overview:'მთავარი',more:'მენიუ'};
 // Six sections; the pages that belong together are tabs inside their section, in the header.
 const HUBS=[{id:'overview'},{id:'reminders'},{id:'orders'},{id:'sales',sub:['sales','store','recap']},{id:'products',sub:['products','count','imports','costs','optimo','tools']},{id:'pl',t:'ფინანსები',ic:'worth',sub:['pl','expenses','bank','owner','loan','worth']},{id:'settings'}];
 const hubOf=v=>HUBS.find(h=>h.id===v||(h.sub||[]).includes(v));
@@ -3777,9 +3795,10 @@ const hubName=h=>h.t||sectionKA[h.id];
 function hxShell(){
   const ti=h=>tile(h.ic||h.id);
   $('#menu').innerHTML=HUBS.map(h=>`<button data-go="${h.id}" title="${esc(hubName(h))}">${ti(h)}<span>${esc(hubName(h))}</span><em class="navN num" data-n="${h.id}" hidden></em></button>`).join('');
-  $('#tabbar').innerHTML=['overview','orders','add','reminders','more'].map(id=>id==='add'?`<button data-go="add" aria-label="დამატება"><span class="plus">${ico('add',24)}</span></button>`:`<button data-go="${id}" aria-label="${NAV_SHORT[id]}">${ico(id,22)}<span>${NAV_SHORT[id]}</span><em class="navN num" data-n="${id}" hidden></em></button>`).join('');
-  $('#moreInner').innerHTML='<div class="grab"></div>'+HUBS.filter(h=>h.sub).map(h=>`<section class="moHub"><h3>${ti(h)}${esc(hubName(h))}</h3><div>${h.sub.map(id=>`<button data-go="${id}">${esc(NAV_SHORT[id])}</button>`).join('')}</div></section>`).join('')+`<div class="moFoot"><button data-go="settings">${ico('settings',18)}${esc(sectionKA.settings)}</button><button onclick="document.getElementById('topTheme').click()">${ico('moon',18)}თემა</button><button onclick="document.getElementById('topSync').click()">${ico('sync',18)}განახლება</button></div>`;
-  $('#topBack').innerHTML=ico('back',22);$('#topSearch').innerHTML=ico('search',20);$('#topBell').innerHTML=ico('reminders',20)+'<em class="navN num" data-n="reminders" hidden></em>';$('#topSync').innerHTML=ico('sync',18);$('#topAdd').innerHTML=ico('add',20)+'<span>დამატება</span>';
+  $('#tabbar').innerHTML=['overview','orders','add','expenses','more'].map(id=>id==='add'?`<button data-go="add" aria-label="დამატება"><span class="plus">${ico('add',24)}</span></button>`:`<button data-go="${id}" aria-label="${NAV_SHORT[id]}">${ico(id,22)}<span>${NAV_SHORT[id]}</span><em class="navN num" data-n="${id}" hidden></em></button>`).join('');
+  const nb=id=>`<button data-go="${id}" title="${esc(sectionKA[id])}">${tile(id)}<span>${esc(NAV_SHORT[id])}</span><em class="navN num" data-n="${id}" hidden></em></button>`;
+  $('#moreInner').innerHTML='<div class="grab"></div>'+[['მთავარი',['reminders','sales','products','bank']],['ფინანსები',['pl','imports','owner','loan']],['მაღაზია',['store','count','optimo','tools']],['სხვა',['worth','settings']]].map(([g,ids])=>`<div class="hxGrp">${g}</div>`+ids.map(nb).join('')).join('')+`<button class="hxMx" onclick="document.getElementById('topTheme').click()">${tile('moon')}<span>თემა</span></button><button class="hxMx" onclick="document.getElementById('topSync').click()">${tile('sync')}<span>განახლება</span></button>`;
+  $('#topBack').innerHTML=ico('back',22);$('#topSearch').innerHTML=ico('search',20);$('#topBell').innerHTML=ico('reminders',20)+'<em class="navN num" data-n="reminders" hidden></em>';$('#topRecap').innerHTML=ico('recap',20);$('#topSync').innerHTML=ico('sync',19);$('#topAdd').innerHTML=ico('add',20)+'<span>დამატება</span>';
   $('#mPrev').innerHTML=ico('back',18);$('#mNext').innerHTML=ico('next',18);
 }
 // counts on the menu: what needs doing, and orders that are late
@@ -3794,7 +3813,7 @@ const kaMs=m=>kaM(m).slice(0,3);
 function hxHead(){
   const v=S.view==='connect'?'overview':S.view;
   const hub=hubOf(v),ht=$('#hubTabs'),multi=!!(hub&&hub.sub);
-  $('#hxPage').innerHTML=tile(multi&&hub.ic||hub&&hub.id||v,16)+`<b>${esc(multi?hubName(hub):sectionKA[v]||'')}</b>`;document.body.classList.toggle('hashub',multi);
+  $('#hxPage').innerHTML=tile(multi&&innerWidth>860?(hub.ic||hub.id):v,16)+`<b>${esc(innerWidth>860||v==='reminders'?sectionKA[v]||'':NAV_SHORT[v]||sectionKA[v]||'')}</b>`;document.body.classList.toggle('hashub',multi);
   ht.hidden=!multi;if(multi){ht.innerHTML=hub.sub.map(id=>`<button data-go="${id}" ${id===v?'aria-current="page"':''}>${esc(NAV_SHORT[id])}</button>`).join('');const c=ht.querySelector('[aria-current]');if(c&&ht.scrollWidth>ht.clientWidth)ht.scrollLeft=c.offsetLeft-(ht.clientWidth-c.offsetWidth)/2}
   navCounts();
   $('#topTheme').innerHTML=ico(document.documentElement.dataset.theme==='light'?'moon':'sun',19);
@@ -3906,7 +3925,7 @@ function edgeBack(){let x0=null,y0=0,dx=0,on=false;const m=$('#main');
 function render(){
   S.renderedOnce=true;S.mc=new Map();
   document.querySelectorAll('#menu button,#tabbar button,#moreInner button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(b.closest('#menu')?(hubOf(S.view)||{}).id:S.view)?'page':'false'));
-  if(!['overview','reminders','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
+  if(!['overview','expenses','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
   const v={reminders:vReminders,owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,costs:vCosts,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
   const main=$('#main');const y=window.scrollY;
   document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);document.body.dataset.view=S.view;main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main); emojiHeads(main); hxActions(main); hxHead();
@@ -4094,9 +4113,9 @@ function marsDayGross(day,M,virtual){
 function marsGrossLine({value,estimated,loading,net}){
  const show=n=>loading||n==null?'—':(estimated?'≈ ':'')+marsMoney(estimated?Math.round(n):Math.round(n*100)/100);
  const cls=n=>n==null||n===0?'neutral':n<0?'loss':'';
- const why=loading?'იტვირთება…':value==null?'თვითღირებულება აკლია':(estimated?'≈ ნაწილი შეფასებულია: ზოგ პროდუქტს თვითღირებულება აკლია. ':'')+(net==null?'გაყიდვები − საქონლის თვითღირებულება. საოპერაციო ხარჯები და გადასახადები არ აკლდება.':'სუფთა = გაყიდვები − საქონელი − ხარჯები − გადასახადები, რაც Mars-ში უკვე ჩაწერილია.');
+ const why=loading?'იტვირთება…':value==null?'თვითღირებულება აკლია':(estimated?'≈ ნაწილი შეფასებულია: ზოგ პროდუქტს თვითღირებულება აკლია. ':'')+(net==null?'გაყიდვები − საქონლის თვითღირებულება. საოპერაციო ხარჯები და გადასახადები არ აკლდება.':'გაყიდვები − საქონელი − ხარჯები − გადასახადები. ხარჯებამდე და გადასახადებამდე: '+marsMoney(Math.round(value))+'.');
  const both=net!=null&&value!=null;
- return `<details class="mgProfitBox"><summary class="mgProfit ${cls(both?net:value)}"><span>${both?'სუფთა მოგება':'საქონლის მოგება'}</span><b class="num">${show(both?net:value)}</b></summary><div class="mgProfitInfo">${why}</div></details>${both?`<div class="mgGoalLine"><span>საქონლის მოგება</span><b class="num">${show(value)}</b></div>`:''}`;
+ return `<details class="mgProfitBox"><summary class="mgProfit ${cls(both?net:value)}"><span>${both?'სუფთა მოგება':'მოგება'}</span><b class="num">${show(both?net:value)}</b></summary><div class="mgProfitInfo">${why}</div></details>`;
 }
 function marsHomeOrderScope(X,focus,day){
  const scope=X.orders.filter(o=>!day||X.orderDay(o)===day);
@@ -4153,12 +4172,19 @@ function vOverview(){
     ${marsGlassSpark(d)}
     <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(X.yesterday.a)}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>წინა თვის იგივე დღე <b class="num">${marsMoney(X.last.a)}</b></span></div>
    </article>
+   ${remHome()}
    <article class="marsCard mgSales">
     ${section(marsGlassCal,kaM(m),'blue')}
     <div class="mgMonthTop"><div><div class="mgSum num">${marsBig(M.sales)}</div>
     <div class="mgMonthPrev"><small>${X.cmpLab}</small> <b class="num">${marsMoney(X.cmp)}</b> ${marsBadge(M.sales,X.cmp)}</div></div>${marsOrbit(progress)}</div>
     ${marsGrossLine(monthGross)}
     <button type="button" class="mgGoalLine mgPlan" data-act="rm_plan"><span>თვის გეგმა ${ico('edit',13)}</span><b class="num">${marsMoney(target)}</b></button>${m===thisMonth()&&M.sales>0?`<div class="mgGoalLine"><span>ამ ტემპით თვის ბოლოს</span><b class="num">≈ ${marsMoney(Math.round(M.sales/+today().slice(8)*daysIn(m)))}</b></div>`:''}
+   </article>
+   <article class="marsCard mgImport" data-mars="imports" role="link" tabindex="0">
+    ${section(TRUCK,'იმპორტი','teal')}
+    <div class="mgImportNum"><b class="mgSum num">${loaded('ships')?G.shipments.length:'—'}</b> <small>სატვირთო</small></div>
+    <div class="mgRoute">${['collecting','transit','customs'].map((k,i)=>`<span class="${G.stages[i]?'on':''}"><b class="num">${loaded('ships')?G.stages[i]:'—'}</b>${G.names[k]}</span>`).join('')}</div>
+    ${more('იმპორტი','data-mars="imports"')}
    </article>
   </div>${expCard('side')}
    <article class="marsCard mgTrend">
@@ -4175,7 +4201,6 @@ function vOverview(){
     ${more('სალარო','data-mars="shifts"')}
    </article>
   </aside><div class="mgRight">
-  ${remHome()}
   <article class="marsCard mgOrders" id="marsCurrent">
    <div class="mgSectionHead">${section(IC.orders,'მიმდინარე შეკვეთები','gold')}
     </div>
@@ -6558,7 +6583,7 @@ const cpDue=o=>!o.paid&&o.due&&o.due<today();
 function cpRow(o){const M=cpMoney(o);const tags=[[o.paid?'ready':cpDue(o)?'late':'due',o.paid?'გადახდილი':cpDue(o)?'ვადა გავიდა':'გადაუხდელი'+(o.due?' · '+(+o.due.slice(8))+' '+kaMs(o.due.slice(0,7))+'-მდე':'')]];
   return `<button class="mgLi" data-act="cp_open" data-id="${esc(o.id)}">${liIcon('corp')}<span class="mgLiN"><b>${esc(o.client&&o.client.name||'კომპანია')}</b><small>${esc((+String(o.day).slice(8))+' '+kaMs(String(o.day).slice(0,7)))}${o.invoice?' · '+esc(o.invoice):''} · ${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([c,t])=>`<span class="marsOrderTag ${c}">${esc(t)}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}<small class="cpProfit">მოგება ${M.unk?'—':marsMoney(M.profit)}</small></b>${liGo}</button>`}
 function corpCard(m){
-  if(!S.loaded.corp)return '';const L=cpList(m);if(!L.length)return '';const sum=k=>L.reduce((a,o)=>a+(k(o)||0),0);
+  if(!S.loaded.corp)return '';const L=cpList(m);const sum=k=>L.reduce((a,o)=>a+(k(o)||0),0);
   const tot=sum(o=>+o.total),due=sum(o=>o.paid?0:+o.total),prof=sum(o=>cpMoney(o).profit);
   return `<article class="marsCard mgCorp" id="marsCorp">
    <div class="mgSectionHead"><h2>${marsGlassLabel(IC.owner,'კორპორატიული შეკვეთები','teal')}</h2><span class="mgContext">${kaM(m)} · მხოლოდ შენ ხედავ</span></div>
@@ -8388,8 +8413,8 @@ const remReady=()=>!!window.MarsRem&&['pos','shift','catalog','tx','corp','loan'
 function remList(){if(!remReady())return [];if(S.mc.has('#rem'))return S.mc.get('#rem');const L=MarsRem.due(remData(),Date.now());S.mc.set('#rem',L);return L}
 const remRow=r=>`<div class="rmRow ${r.lvl}"><button class="rmMain" data-act="rm_go" data-k="${esc(r.k)}"><i aria-hidden="true">${ico(R_ICON[r.g],18)}</i><span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span></button><button class="rmBtn" data-act="${r.own||r.done?'rm_done':'rm_later'}" data-k="${esc(r.k)}" aria-label="${r.own||r.done?'შესრულდა':'ხვალ შემახსენე'}" title="${r.own||r.done?'შესრულდა':'ხვალ შემახსენე'}">${ico(r.own||r.done?'tick':'snooze',17)}</button></div>`;
 function remHome(){
-  if(!remReady())return '';const L=remList().filter(r=>r.lvl!=='info'),top=L.slice(0,4);
-  return `<article class="marsCard rmHome"><div class="mgSectionHead"><h2>${marsGlassLabel(ICO.reminders,'გასაკეთებელი','gold')}</h2>${L.length?`<button type="button" class="mgTextBtn" data-go="reminders">ყველა ${L.length} <span aria-hidden="true">›</span></button>`:''}</div>${top.length?`<div class="rmGrid">${top.map(remRow).join('')}</div>`:'<div class="marsEmpty">ყველაფერი რიგზეა</div>'}</article>`}
+  const L=remReady()?remList().filter(r=>r.lvl!=='info'):[];if(!L.length)return '';
+  return `<button type="button" class="marsCard rmHome" data-go="reminders"><i aria-hidden="true">${ico('reminders',20)}</i><span><b>გასაკეთებელი <em class="num">${L.length}</em></b><small>${esc(L[0].t)}</small></span>${ico('next',16)}</button>`}
 function vReminders(){
   if(!remReady())return loadingOr('<div class="panel empty">იტვირთება…</div>');
   const L=remList(),own=MarsRem.own(remData()).filter(r=>!L.some(x=>x.own===r.id)),sn=(S.rem.get('snooze')||{}).map||{},hid=MarsRem.auto(remData(),Date.now()).filter(r=>sn[r.k]>today()).length;
@@ -8578,7 +8603,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-29-reminders-2';
+const BUILD='2026-12-30-layout';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

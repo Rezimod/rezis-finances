@@ -54,7 +54,7 @@ if (chromium) {
       if (q.action === 'write') { writes.push(...q.ops); return r.fulfill({ json: { ok: true, n: q.ops.length } }); }
       return r.fulfill({ json: { docs: q.action === 'all' ? docs : [], keys: docs.map(x => x.c + '/' + x.id), at: Date.now() } }); });
     await p.goto('file://' + path.join(root, 'index.html') + '#connect=' + link);
-    await p.waitForSelector('.rmHome .rmRow'); check(name + ' home shows what to do', (await p.innerText('.rmHome')).includes('2 დღეზე მეტია'));
+    await p.waitForSelector('.rmHome'); check(name + ' home shows what to do', (await p.innerText('.rmHome')).includes('2 დღეზე მეტია'));
     if (name === 'desk') check('menu has 7 entries', await p.locator('#menu button').count() === 7);
     const pages = await p.evaluate(() => { const bad = []; for (const h of HUBS) for (const id of h.sub || [h.id]) { if (id === 'recap') continue; go(id, 'tab'); if (S.view !== id || !document.querySelector('#main').children.length) bad.push(id); if (document.documentElement.scrollWidth > innerWidth + 1) bad.push(id + ' scrolls sideways'); } return bad; });
     check(name + ' every page opens and fits', !pages.length, pages);
