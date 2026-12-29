@@ -5171,7 +5171,7 @@ function recapPeriod(mode,m){
   if(mode==='month'){m=m||now;const live=m===now,pm=addMonth(m,-1),ly=ago(m);
     if(!live)return {ms:[m],live,label:kaM(m)+' '+m.slice(0,4),eyebrow:'თვის შეჯამება',sub:recapDays(m,daysIn(m)),cur:[[m]],curLbl:kaM(m)+' '+m.slice(0,4),cmp:[[pm]],cmpLbl:kaM(pm)+(pm.slice(0,4)===m.slice(0,4)?'':' '+pm.slice(0,4)),ly:[[ly]],lyLbl:kaM(ly)+' '+ly.slice(0,4)};
     const n=Math.min(fin,daysIn(pm)),L=Math.min(fin,daysIn(ly));
-    return {ms:[m],live,label:recapDays(m,td),eyebrow:'მიმდინარე თვე · დღემდე',sub:m.slice(0,4)+' · დღევანდელი დღის ჩათვლით',cur:n?[[m,n]]:[],curLbl:n?recapDays(m,n):'',cmp:n?[[pm,n]]:[],cmpLbl:n?recapDays(pm,n):'',ly:n?[[ly,Math.min(n,L)]]:[],lyLbl:n?recapDays(ly,Math.min(n,L))+' '+ly.slice(0,4):''}}
+    return {ms:[m],live,label:recapDays(m,td),eyebrow:'მიმდინარე თვე · დღემდე',sub:m.slice(0,4)+' · დღევანდელი დღის ჩათვლით',cur:n?[[m,n]]:[],curLbl:n?recapDays(m,n):'',cmp:n?[[pm,n]]:[],cmpLbl:n?recapDays(pm,n)+(pm.slice(0,4)===m.slice(0,4)?'':' '+pm.slice(0,4)):'',ly:n?[[ly,Math.min(n,L)]]:[],lyLbl:n?recapDays(ly,Math.min(n,L))+' '+ly.slice(0,4):''}}
   let y=now.slice(0,4);const done=yearMonths(y).filter(x=>x<now);
   if(!done.length){y=String(+y-1);const ms=yearMonths(y);return {ms,live:false,label:y,eyebrow:'წლის შეჯამება',sub:kaM(ms[0])+' – '+kaM(ms[ms.length-1])+' '+y,cur:ms.map(x=>[x]),curLbl:y,cmp:ms.map(x=>[ago(x)]),cmpLbl:String(+y-1),ly:[],lyLbl:''}}
   const cur=done.map(x=>[x]).concat(fin?[[now,fin]]:[]),cmp=done.map(x=>[ago(x)]).concat(fin?[[ago(now),Math.min(fin,daysIn(ago(now)))]]:[]);const end=cmp[cmp.length-1];
