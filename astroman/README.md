@@ -141,6 +141,14 @@ Company orders, such as an office buying New Year gifts, have their own card on 
 - Consultants never see it: the orders are kept in their own `corp` collection, and the register's key only reads sales, shifts and the catalog. The client isn't added to the customer base either.
 - Tests: `node astroman/tools/check-corp-node.mjs` (no browser) and `node astroman/tools/check-corp.mjs` (Playwright).
 
+## Summary and the two profits (the star button)
+
+- Three periods: **დღემდე** (this month up to today, today included), the last finished month, and the year up to today. In January the year button is the year that just ended.
+- An unfinished month is compared over finished days only: 1–29 against 1–29 of the month before and of the same month a year earlier (`metricsTo`). A cost that comes once a month counts whole whatever day it was paid; an old month kept as one total per cost is shared out over its days.
+- Two profits, named the same on the home page, the summary and Finances: **საოპერაციო მოგება** = sales − cost of the goods, **სუფთა მოგება** = what is left after running costs and taxes. For a single day the fixed monthly costs are shared evenly over the days and the rest follows sales (`marsDayProfit`), so the days of a full month add up to the month.
+- Bank amounts in the summary are the last confirmed ones with their date, not the running estimate.
+- Test: `node astroman/tools/check-recap-node.mjs` (no browser).
+
 ## Look (Mars v18, December 2026)
 
 Light and dark share one palette, set at the top of the "Mars v18" block in `index.html`. One meaning per colour: violet = pressable or selected, green = money earned, amber = to do, rose = late or unpaid, aqua = moving. The Today card looks the same in both themes. All motion is off under the device's reduce-motion setting.
