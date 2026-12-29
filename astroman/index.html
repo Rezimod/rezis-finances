@@ -2449,6 +2449,38 @@ html,body,.content,#main{background:var(--bg)!important}
 #rep .wfall .wv{font-weight:800}#rep .legend i{border-radius:4px}
 #rep .rsplit-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
 @media (max-width:560px){#rep .wfall{min-width:520px!important}}
+/* recap up to today: period line, comparison table, day axis, profit steps as rows on a phone */
+#rep .rh{font-size:clamp(26px,6.6vw,46px);margin-bottom:4px}
+#rep .rper{font-size:13px;color:var(--ink-2);margin-bottom:16px}
+#rep .rs .up,#rep .rs .down{font-weight:700;margin-right:4px}
+#rep .rcard>.rsub:first-child{margin-top:0}
+#rep .rtog button{padding:8px 12px;white-space:nowrap}
+#rep .rcmp{display:flex;flex-direction:column}
+#rep .rcmp>div{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(var(--n),minmax(0,1fr));gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+#rep .rcmp>div.h{border-top:0;padding:0 0 6px;font-size:11.5px;color:var(--muted)}
+#rep .rcmp>div.h span:not(:first-child),#rep .rcmp b{text-align:right}
+#rep .rcmp span{font-size:13px;color:var(--ink-2);min-width:0}#rep .rcmp span strong{color:var(--ink)}
+#rep .rcmp span em{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
+#rep .rcmp b{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+#rep .rcmp b span{display:block;font-size:12px;font-weight:700}#rep .rcmp b .up{color:var(--good)}#rep .rcmp b .down{color:var(--bad)}
+#rep .rdays{margin-top:6px}#rep .rdays i.fut{opacity:.35}
+#rep .rdaysx{display:flex;gap:3px;margin-top:4px}#rep .rdaysx span{flex:1;min-width:0;overflow:visible;font-size:11px;color:var(--muted);display:flex;justify-content:center}
+#rep .rwf{display:flex;flex-direction:column;gap:12px}
+#rep .rwf>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:baseline;font-size:14px}
+#rep .rwf span{color:var(--ink-2)}#rep .rwf em{font-style:normal;font-size:12px;color:var(--muted)}
+#rep .rwf b{white-space:nowrap}#rep .rwf .in span,#rep .rwf .tot span,#rep .rwf .net span{color:var(--ink);font-weight:700}
+#rep .rwf u{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:var(--surface-2);text-decoration:none;overflow:hidden}
+#rep .rwf u i{position:absolute;top:0;bottom:0;border-radius:6px}
+#rep .alerts{margin-top:12px}
+@media (max-width:420px){#rep .rsplit{grid-template-columns:112px minmax(0,1fr)!important;gap:12px}#rep .rdonut{width:112px;height:112px}}
+#rep .rtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+#rep .rtwo>div{border-radius:18px;padding:13px 14px;background:var(--surface);box-shadow:var(--app-sh);min-width:0}
+#rep .rtwo>div:last-child{background:var(--rh);color:#fff}
+#rep .rtwo span{display:block;font-size:13px;font-weight:700}#rep .rtwo b{display:block;font-size:clamp(22px,6.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}#rep .rtwo b span{display:inline;font:inherit}
+#rep .rtwo small{font-size:.5em;font-weight:600;opacity:.75;letter-spacing:0}#rep .rtwo em{display:block;font-style:normal;font-size:11.5px;line-height:1.3;opacity:.8}
+#rep .rtwo p{margin:7px 0 0;font-size:12px;line-height:1.35}#rep .rtwo p span{display:inline-block;font-size:13px;margin-right:4px}
+#rep .rtwo>div:first-child p .up{color:var(--good)}#rep .rtwo>div:first-child p .down{color:var(--bad)}
+#rep .rtwo>div.neg b{color:var(--bad)}#rep .rtwo>div.neg:last-child{background:var(--bad)}#rep .rtwo>div.neg:last-child b{color:#fff}
 /* ===== imports: like products · compact numbers, one panel, slim rows ===== */
 #main .kpis.impkpis{gap:8px!important;border:0!important;background:none!important;box-shadow:none!important;margin-bottom:14px!important}
 #main .impkpis .impk{border:0!important;border-radius:16px!important;background:var(--surface)!important;box-shadow:var(--app-sh)!important;padding:12px 14px!important}#main .impkpis .impk .hxTile,#main .impkpis .impk .emh{display:none!important}
@@ -2874,6 +2906,17 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 .mgDash .mgDay .marsBadge{position:absolute;right:8px;top:8px;background:rgba(134,243,200,.18)!important;color:#9df7d3!important;border:0!important}.mgDash .mgDay .marsBadge.down{background:rgba(255,150,176,.2)!important;color:#ffc2d0!important}.mgDash .mgDay .marsBadge.na{background:rgba(255,255,255,.14)!important;color:#fff!important}
 .mgDash .marsBadge{border-radius:999px!important;font-weight:800;padding:3px 9px!important;background:var(--good-bg,var(--c-done-bg))!important;background:var(--c-done-bg)!important;color:var(--c-done)!important;border:0!important}.mgDash .marsBadge.down{background:var(--c-no-bg)!important;color:var(--c-no)!important}
 
+/* two profits side by side: operational (sales − goods) and pure (after costs and taxes) */
+#main .mgDash .mgTwo{margin:10px 0 0}
+#main .mgDash .mgTwo>summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#main .mgDash .mgTwo>summary>span{--tone:var(--marsProfitGreen,var(--c-done));display:block;min-width:0;padding:7px 11px 8px;border-radius:13px;background:color-mix(in srgb,var(--tone) 10%,transparent)}
+#main .mgDash .mgTwo>summary>span::after{content:none!important}
+#main .mgDash .mgTwo .loss{--tone:var(--mgRed)}#main .mgDash .mgTwo .neutral{--tone:var(--mgSoft)}
+#main .mgDash .mgTwo small{display:block;font-size:11.5px!important;font-weight:600;color:var(--ink-2);white-space:nowrap}#main .mgDash .mgTwo small i{font-style:normal;opacity:.7}
+#main .mgDash .mgTwo b{display:block;font-size:17px;font-weight:800;color:var(--tone);white-space:nowrap;margin-top:1px}
+#main .mgDash .mgDay .mgTwo>summary>span{background:rgba(8,4,34,.42);--tone:#86f3c8}#main .mgDash .mgDay .mgTwo .loss{--tone:#ffb3c4}#main .mgDash .mgDay .mgTwo .neutral{--tone:#dcd4ff}
+#main .mgDash .mgDay .mgTwo small{color:#d6cdff}
+
 /* month: the goal as an orbit; a second lap starts past 100% */
 #main .mgDash .mgMonthTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mgDash .mgOrbit{position:relative;flex:none;width:96px;height:96px}.mgDash .mgOrbit svg{width:100%;height:100%;display:block;transform:rotate(-90deg);overflow:visible}
@@ -2972,6 +3015,25 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
  #main .mgDash .mgDayChips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px!important;padding-inline:16px}#main .mgDash .mgDayChips button{flex:none}
  #main .mgDash .mgLi{grid-template-columns:38px minmax(0,1fr) auto!important;grid-template-areas:"i n a" ". t t"!important;padding:11px 12px!important}.mgDash .mgLiC{display:none}.mgDash .mgLiT{justify-content:flex-start!important}
  #main .mgDash .mgOrders .mgOrderList,#main .mgDash .mgDayOrders .mgOrderList{max-height:520px}
+}
+/* phone home: a shorter day card and a one-line reminder, so the whole month card shows on the first screen */
+@media (max-width:699px){
+ #main .mgDash .mgKpis{gap:9px!important}
+ #main .mgDash .mgDay{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h c" "s c" "p p" "k k";column-gap:12px;padding:12px 14px 9px!important}
+ #main .mgDash .mgDay h1{grid-area:h;margin:0!important;font-size:14.5px}#main .mgDash .mgDay .mgDayMain{grid-area:s}
+ #main .mgDash .marsCard.mgDay .mgDayMain .mgSum.mgDaySum{font-size:36px!important;margin-top:2px}
+ #main .mgDash .mgDay .mgPlanet{width:92px;right:-22px;top:-8px;opacity:.55}
+ #main .mgDash .mgDay .mgProfitBox{grid-area:p;margin-top:8px}
+ #main .mgDash .mgDay .mgSpark{grid-area:k;margin:6px 0 0}.mgDash .mgDay .mgSpark button{grid-template-rows:13px 26px 16px;gap:2px;padding:1px 0;font-size:11.5px}
+ #main .mgDash .mgDay .mgDayCompare{grid-area:c;align-self:end;justify-self:end;grid-template-columns:auto!important;gap:3px;margin:0 0 3px!important}
+ #main .mgDash .mgDay .mgDayCompare>span{background:none;padding:0;border-radius:0;text-align:right;font-size:11.5px;line-height:1.35}
+ #main .mgDash .mgDay .mgDayCompare b{display:inline;font-size:13px!important;margin:0}
+ .mgDash .mgDay .marsBadge{position:static;padding:1px 6px!important;font-size:11px!important}
+ #main .mgDash .rmHome{padding:9px 14px!important;min-height:44px!important}#main .mgDash .rmHome span{display:flex;align-items:baseline;gap:8px;min-width:0}#main .mgDash .rmHome b{white-space:nowrap}#main .mgDash .rmHome small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #main .mgDash .mgSales{padding:12px 14px!important}#main .mgDash .mgSales h2{margin-bottom:4px!important}
+ .mgDash .mgSales .mgOrbit{width:80px;height:80px;margin-top:-22px}.mgDash .mgSales .mgOrbit b{font-size:17px}
+ #main .mgDash .mgSales .mgMonthPrev{margin-top:3px!important}#main .mgDash .mgSales .mgProfitBox{margin-top:8px}
+ #main .mgDash .mgSales .mgGoalLine{margin-top:4px!important;padding-top:4px}#main .mgDash .mgSales .mgGoalLine+.mgGoalLine{margin-top:0!important}
 }
 /* the other pages: same corners, no hard stripes, text clear of the edges */
 #main .drop{border-radius:22px!important;border:1.5px dashed var(--line-2)!important;background:var(--card)!important}#main .drop:hover,#main .drop.over{border-color:var(--iris)!important;background:var(--acc-bg)!important}
@@ -3263,9 +3325,9 @@ function fixedFor(m,real){
   if(m>thisMonth())return [];
   return fixedList().filter(f=>(!f.from||m>=f.from)&&(!f.to||m<=f.to)&&!real.some(t=>fixedMatches(f,t))).map(f=>({id:'fx-'+f.id+'-'+m,virtual:true,recId:f.id,date:m+'-01',month:m,cat:f.cat,gel:+f.gel||0,vendor:f.label,employee:f.employee||'',account:f.account||'bog',note:'Fixed monthly cost · added automatically',source:'fixed',cur:'GEL'}));
 }
-function platFor(m,real){
+function platFor(m,real,only){
   const s=S.sales&&S.sales.get(m);if(!s||!s.rows)return [];let fee=0,n=0;const by={};
-  for(const r of s.rows){const ch=r.ch;const rate=platRate(ch);if(!rate)continue;const f=Math.max(0,(+r.a||0)-(+r.ship||0))*rate;fee+=f;n++;by[ch]=(by[ch]||0)+1}
+  for(const r of only||s.rows){const ch=r.ch;const rate=platRate(ch);if(!rate)continue;const f=Math.max(0,(+r.a||0)-(+r.ship||0))*rate;fee+=f;n++;by[ch]=(by[ch]||0)+1}
   if(!n)return [];const have=real.filter(t=>t.cat==='platform_fees').reduce((a,t)=>a+(+t.gel||0),0);const left=Math.round((fee-have)*100)/100;if(left<0.5)return [];
   const who=PLAT_CH.filter(c=>by[c]).map(c=>(CHN[c]||c)+' '+by[c]).join(', ');
   return [{id:'fx-plat-'+m,virtual:true,auto:'platform',date:m+'-'+String(daysIn(m)).padStart(2,'0'),month:m,cat:'platform_fees',gel:left,vendor:'Wolt · Glovo · Extra commission',account:'bog',note:'Platform share of '+n+' order'+(n===1?'':'s')+' ('+who+')'+(have?' · '+gel(have)+' already entered':'')+' · added automatically',source:'platform',cur:'GEL'}]}
@@ -3286,11 +3348,21 @@ function estRatio(m){let best=null;const t=mIdx(m);const take=(dist,ratio,from)=
   for(const d of S.items.values())if(d.hasCost&&d.revenue>0&&d.month)take(Math.abs(mIdx(d.month)-t),d.cost/d.revenue,mLabel(d.month)+' product report');
   for(const d of S.itemsYear.values())if(d.hasCost&&d.revenue>0&&d.from&&d.to)take(Math.max(0,mIdx(d.from)-t,t-mIdx(d.to)),d.cost/d.revenue,d.from.slice(0,4)+' yearly product report');
   return best}
-function metrics(m){
-  const hit=S.mc.get(m);if(hit)return hit;
-  const s=S.sales.get(m);const rows=s?.rows||[];
+function metrics(m){return metricsOf(m)}
+// The same figures for the first n days of a month, so an unfinished month is compared with the same days of another one.
+function metricsTo(m,n){return n>=daysIn(m)&&m!==thisMonth()?metricsOf(m):metricsOf(m,n)}
+// Costs of the first n days. A cost that comes once a month (rent, salaries) counts whole whatever day it was paid. Old
+// months hold one total per cost, all dated the last day: those are shared out over the days.
+function txTo(m,n,rows){
+  const real=realTxOf(m),dim=daysIn(m),cut=m+'-'+String(n).padStart(2,'0'),end=m+'-'+String(dim).padStart(2,'0');
+  if(n<dim&&real.length&&real.every(t=>t.date===end))return Object.assign(real.map(t=>({...t,gel:(+t.gel||0)*n/dim})),{shared:true});
+  const part=real.filter(t=>!t.date||t.date<=cut||fixedList().some(f=>fixedMatches(f,t)));
+  return part.concat(fixedFor(m,real),platFor(m,part,rows))}
+function metricsOf(m,n){
+  const key=n==null?m:m+'@'+n;const hit=S.mc.get(key);if(hit)return hit;
+  const s=S.sales.get(m);const cut=n==null?'':m+'-'+String(n).padStart(2,'0');const rows=n==null?s?.rows||[]:(s?.rows||[]).filter(r=>!r.d||r.d<=cut);
   const sales=rows.reduce((a,r)=>a+(+r.a||0),0);
-  const list=txOf(m);const by={};for(const t of list){by[t.cat]=(by[t.cat]||0)+(+t.gel||0)}
+  const list=n==null?txOf(m):txTo(m,n,rows);const by={};for(const t of list){by[t.cat]=(by[t.cat]||0)+(+t.gel||0)}
   const sum=g=>CATS.filter(c=>c.g===g).reduce((a,c)=>a+(by[c.id]||0),0);
   const stock=sum('goods'),opex=sum('opex'),tax=sum('tax'),below=sum('below'),otherInc=by.other_income||0,ownerIn=by.owner_in||0;
   let ratio=null,src=null,estFrom='';const O=optimoOf(m);
@@ -3308,8 +3380,8 @@ function metrics(m){
   const gross=sales-cogs;const operating=gross+otherInc-opex;const net=operating-tax;
   const stockOut=stock;const cash=sales+otherInc-opex-tax-below-stockOut+ownerIn;
   const fixed=list.filter(t=>t.virtual).reduce((a,t)=>a+t.gel,0);
-  const M={m,sales,orders:rows.length,aov:rows.length?sales/rows.length:0,by,stock,cogs,accurate,missing,allAccurate:!estimated,est:estimated,estFrom,srcs:src?[src]:[],ratio,src,opex,tax,below,stockOut,otherInc,ownerIn,gross,operating,net,cash,fixed,hasSales:!!s,rows,list};
-  S.mc.set(m,M);return M;
+  const M={m,sales,orders:rows.length,aov:rows.length?sales/rows.length:0,by,stock,cogs,accurate,missing,allAccurate:!estimated,est:estimated,estFrom,srcs:src?[src]:[],ratio,src,opex,tax,below,stockOut,otherInc,ownerIn,gross,operating,net,cash,fixed,hasSales:!!s,rows,list,shared:!!list.shared,known:itemC?itemC.rev:null};
+  S.mc.set(key,M);return M;
 }
 function costOf(b){const x=b&&S.catalog.get(b);return x&&+x.cost>0?+x.cost:null}
 function lineRev(l){return Math.max(0,(+l.q||0)*(+l.p||0)-(+l.d||0))}
@@ -3676,7 +3748,7 @@ function payOrdersPanel(){
  ${M?`<div class="paym">${kaM(S.month)}: 👤 <b class="num">${gel(M.pa)}</b> (${M.p}) · 💵 <b class="num">${gel(M.ca)}</b> (${M.c})</div>`:''}</section>`}
 
 const sectionKA={reminders:'შეხსენებები',costs:'თვითღირებულება',overview:'მთავარი',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება და ზარალი',imports:'იმპორტი',loan:'პროექტის სესხი',owner:'რეზის მოძრაობა',optimo:'Optimo',store:'მაღაზია',count:'ინვენტარიზაცია',tools:'ინსტრუმენტები',worth:'პირადი აქტივები',settings:'პარამეტრები',more:'სხვა',add:'ჩანაწერი'};
-const captionsKA={'Provisional result':'წინასწარი მოგება','Net profit':'წინასწარი მოგება','Gross profit':'მთლიანი მოგება','Gross margin %':'მარჟა %','Total revenue':'სულ შემოსავალი','Other income':'სხვა შემოსავალი','Sales (orders)':'გაყიდვები','Sales':'გაყიდვები','Running costs':'საოპერაციო ხარჯები','Taxes':'გადასახადები','Orders':'შეკვეთები','Average order':'საშუალო ჩეკი','Per day':'დღეში','Period':'პერიოდი','Month by month':'თვეების მიხედვით','Year to date':'წლის დასაწყისიდან','12 months':'12 თვე','All time':'სრული პერიოდი','Custom':'არჩევა','In the store':'მაღაზიაში','In the warehouse':'საწყობში','On the way':'გზაში','Total stock':'სულ მარაგი','Stock, prices & costs':'მარაგი და ფასი','Sales by month':'გაყიდვები თვეებით','Below zero':'უარყოფითი ნაშთი','In stock':'მარაგში','Out':'ამოწურული','No price':'ფასის გარეშე','No picture':'ფოტოს გარეშე','All products':'პროდუქციის სია','All':'ყველა','Profit & loss':'მოგება და ზარალი','Payment check':'ჩარიცხვები','Import from sheet':'ცხრილიდან დამატება','+ New order':'+ შეკვეთა','Open online orders':'ღია ონლაინ შეკვეთები','Sales by day':'გაყიდვები დღეების მიხედვით','How customers paid':'გადახდის მეთოდები','Latest entries':'ბოლო ჩანაწერები','Total spending':'ჯამური გასავალი','Stock & freight':'მარაგი და ტრანსპორტი','Import bank statement':'ამონაწერის დამატება','+ Expense':'+ ხარჯი','+ Loan entry':'+ პროექტის ჩანაწერი','Total loan':'მიღებული სესხი','Developers':'დეველოპერები','Other expenses':'სხვა გადახდები','Left':'დარჩენილი','Principal':'დაფარული ძირი','Interest':'პროცენტი','Money now':'ანგარიშების შეფასება','Needs attention':'შესამოწმებელი','Go deeper':'დეტალები','Sale prices':'ფასდაკლებები','Next order':'შემდეგი შესყიდვა','Payment methods':'გადახდის მეთოდები','Store sales':'მაღაზიის გაყიდვები','Orders to pay':'გადასახდელი','Waiting for a truck':'ელოდება გადაზიდვას','Trucks coming':'გადაზიდვები გზაში','Products':'პროდუქცია','Items sold':'გაყიდული ერთეული','Revenue':'შემოსავალი','Margin':'მარჟა','Total':'ჯამი','Product sales':'პროდუქციის გაყიდვები','Cost of goods sold':'გაყიდულის თვითღირებულება','Operating profit':'საოპერაციო მოგება','Total running costs':'საოპერაციო ხარჯები სულ','Provisional result¹':'წინასწარი მოგება¹','Estimated change · Astroman':'ფულის სავარაუდო ცვლილება','Net profit by month':'წინასწარი მოგება თვეების მიხედვით','Download Excel':'Excel-ის ჩამოტვირთვა','Owner draw':'რეზის გატანა','Owner money in':'რეზის შემოტანა','Date':'თარიღი','Amount':'თანხა','Customer':'მყიდველი','Product':'პროდუქტი','Payment':'გადახდა','Category':'კატეგორია','Save':'შენახვა','Cancel':'გაუქმება','Import a bank statement':'ამონაწერის დამატება','Total cash assets':'ფული ანგარიშებზე და ნაღდი','Add an expense':'ახალი ჩანაწერი','Edit expense':'ჩანაწერის შეცვლა','Stock count':'ინვენტარიზაცია','New arrivals':'ახალი','No cost':'თვითღირებულების გარეშე'};
+const captionsKA={'Provisional result':'სუფთა მოგება','Net profit':'სუფთა მოგება','Gross profit':'საოპერაციო მოგება','Gross margin %':'მარჟა %','Total revenue':'სულ შემოსავალი','Other income':'სხვა შემოსავალი','Sales (orders)':'გაყიდვები','Sales':'გაყიდვები','Running costs':'საოპერაციო ხარჯები','Taxes':'გადასახადები','Orders':'შეკვეთები','Average order':'საშუალო ჩეკი','Per day':'დღეში','Period':'პერიოდი','Month by month':'თვეების მიხედვით','Year to date':'წლის დასაწყისიდან','12 months':'12 თვე','All time':'სრული პერიოდი','Custom':'არჩევა','In the store':'მაღაზიაში','In the warehouse':'საწყობში','On the way':'გზაში','Total stock':'სულ მარაგი','Stock, prices & costs':'მარაგი და ფასი','Sales by month':'გაყიდვები თვეებით','Below zero':'უარყოფითი ნაშთი','In stock':'მარაგში','Out':'ამოწურული','No price':'ფასის გარეშე','No picture':'ფოტოს გარეშე','All products':'პროდუქციის სია','All':'ყველა','Profit & loss':'მოგება და ზარალი','Payment check':'ჩარიცხვები','Import from sheet':'ცხრილიდან დამატება','+ New order':'+ შეკვეთა','Open online orders':'ღია ონლაინ შეკვეთები','Sales by day':'გაყიდვები დღეების მიხედვით','How customers paid':'გადახდის მეთოდები','Latest entries':'ბოლო ჩანაწერები','Total spending':'ჯამური გასავალი','Stock & freight':'მარაგი და ტრანსპორტი','Import bank statement':'ამონაწერის დამატება','+ Expense':'+ ხარჯი','+ Loan entry':'+ პროექტის ჩანაწერი','Total loan':'მიღებული სესხი','Developers':'დეველოპერები','Other expenses':'სხვა გადახდები','Left':'დარჩენილი','Principal':'დაფარული ძირი','Interest':'პროცენტი','Money now':'ანგარიშების შეფასება','Needs attention':'შესამოწმებელი','Go deeper':'დეტალები','Sale prices':'ფასდაკლებები','Next order':'შემდეგი შესყიდვა','Payment methods':'გადახდის მეთოდები','Store sales':'მაღაზიის გაყიდვები','Orders to pay':'გადასახდელი','Waiting for a truck':'ელოდება გადაზიდვას','Trucks coming':'გადაზიდვები გზაში','Products':'პროდუქცია','Items sold':'გაყიდული ერთეული','Revenue':'შემოსავალი','Margin':'მარჟა','Total':'ჯამი','Product sales':'პროდუქციის გაყიდვები','Cost of goods sold':'გაყიდულის თვითღირებულება','Operating profit':'მოგება გადასახადებამდე','Total running costs':'საოპერაციო ხარჯები სულ','Provisional result¹':'სუფთა მოგება¹','Estimated change · Astroman':'ფულის სავარაუდო ცვლილება','Net profit by month':'სუფთა მოგება თვეების მიხედვით','Download Excel':'Excel-ის ჩამოტვირთვა','Owner draw':'რეზის გატანა','Owner money in':'რეზის შემოტანა','Date':'თარიღი','Amount':'თანხა','Customer':'მყიდველი','Product':'პროდუქტი','Payment':'გადახდა','Category':'კატეგორია','Save':'შენახვა','Cancel':'გაუქმება','Import a bank statement':'ამონაწერის დამატება','Total cash assets':'ფული ანგარიშებზე და ნაღდი','Add an expense':'ახალი ჩანაწერი','Edit expense':'ჩანაწერის შეცვლა','Stock count':'ინვენტარიზაცია','New arrivals':'ახალი','No cost':'თვითღირებულების გარეშე'};
 function improveView(main){
  const v=S.view,h=main.querySelector('.pagehead');
  if(!h||v==='connect'||!sectionKA[v])return;
@@ -4108,14 +4180,23 @@ function marsDayGross(day,M,virtual){
  if(monthUncovered<=.01)return {};
  return {value:day.a-known.cost-uncovered*Math.max(0,M.cogs-monthKnown.cost)/monthUncovered,estimated:true};
 }
-// Goods margin (sales minus the cost of the goods); with `net` also what is left after running costs and taxes.
-// Estimated figures are rounded to the lari, so an estimate never looks exact to the tetri.
-function marsGrossLine({value,estimated,loading,net}){
- const show=n=>loading||n==null?'—':(estimated?'≈ ':'')+marsMoney(estimated?Math.round(n):Math.round(n*100)/100);
- const cls=n=>n==null||n===0?'neutral':n<0?'loss':'';
- const why=loading?'იტვირთება…':value==null?'თვითღირებულება აკლია':(estimated?'≈ ნაწილი შეფასებულია: ზოგ პროდუქტს თვითღირებულება აკლია. ':'')+(net==null?'გაყიდვები − საქონლის თვითღირებულება. საოპერაციო ხარჯები და გადასახადები არ აკლდება.':'გაყიდვები − საქონელი − ხარჯები − გადასახადები. ხარჯებამდე და გადასახადებამდე: '+marsMoney(Math.round(value))+'.');
- const both=net!=null&&value!=null;
- return `<details class="mgProfitBox"><summary class="mgProfit ${cls(both?net:value)}"><span>${both?'სუფთა მოგება':'მოგება'}</span><b class="num">${show(both?net:value)}</b></summary><div class="mgProfitInfo">${why}</div></details>`;
+// What is left of one day after costs. Rent, salaries and the other fixed monthly costs are shared evenly over the days of
+// the month; every other cost and the taxes follow the day's part of the month's sales. The days of a full month add up to
+// the month's own result (other income apart).
+// Today before its first sale has no result yet.
+function marsDayProfit(day,M,virtual,isToday){
+ const G=marsDayGross(day,M,virtual);if(G.value==null||isToday&&!day.n)return G;
+ const monthly=M.list.filter(t=>t.auto!=='platform'&&['opex','tax'].includes(CAT[t.cat]?.g)&&fixedList().some(f=>fixedMatches(f,t))).reduce((a,t)=>a+(+t.gel||0),0);
+ return {...G,net:G.value-monthly/daysIn(M.m)-(M.sales>0?(M.opex+M.tax-monthly)*day.a/M.sales:0)};
+}
+const DAY_NET_KA='ერთი დღის სუფთა მოგება შეფასებითია: იჯარა, ხელფასი და სხვა ყოველთვიური ხარჯი თვის დღეებზე თანაბრად იყოფა, დანარჩენი ხარჯი და გადასახადი კი გაყიდვების პროპორციულად.';
+// Two profits, named the same on every page: საოპერაციო = sales − cost of the goods; სუფთა = what is left after running costs
+// and taxes. Estimated figures are rounded to the lari, so an estimate never looks exact to the tetri.
+function marsProfits({value,estimated,loading,net,day}){
+ const show=(n,e)=>loading||n==null?'—':(e?'≈ ':'')+marsMoney(e?Math.round(n):Math.round(n*100)/100);
+ const cls=n=>loading||n==null||Math.round(n)===0?'neutral':n<0?'loss':'';
+ const why=loading?'იტვირთება…':value==null?'თვითღირებულება აკლია':(estimated?'≈ ნაწილი შეფასებულია: ზოგ პროდუქტს თვითღირებულება აკლია. ':'')+'საოპერაციო = გაყიდვები − საქონლის თვითღირებულება. სუფთა = საოპერაციო − ხარჯები − გადასახადები. '+(day?DAY_NET_KA:'');
+ return `<details class="mgProfitBox mgTwo"><summary><span class="${cls(value)}"><small>საოპერაციო მოგება</small><b class="num">${show(value,estimated)}</b></span><span class="${cls(net)}"><small>სუფთა მოგება <i>ⓘ</i></small><b class="num">${show(net,estimated||day)}</b></span></summary><div class="mgProfitInfo">${why}</div></details>`;
 }
 function marsHomeOrderScope(X,focus,day){
  const scope=X.orders.filter(o=>!day||X.orderDay(o)===day);
@@ -4143,8 +4224,8 @@ function marsDayOrders(X){
 function vOverview(){
  const X=marsModel(), {m,pm,M,P,d}=X, G=marsGlassBuild(X);
  const profitReady=['sales','cfg','pos','catalog','items','itemsYear'].every(k=>S.loaded[k]);
- const dayGross=profitReady?marsDayGross(X.day,M,!!S.sales.get(m)?.virtual):{loading:true};
- const monthGross=!profitReady?{loading:true}:M.missing?{}:{value:M.gross,estimated:M.est,net:M.net};
+ const dayProfit=profitReady?{...marsDayProfit(X.day,M,!!S.sales.get(m)?.virtual,d===today()),day:true}:{loading:true};
+ const monthProfit=!profitReady?{loading:true}:M.missing?{}:{value:M.gross,estimated:M.est,net:M.net};
  const target=Math.round(DAY_TARGET*daysIn(m)), progress=Math.round(M.sales/target*100);
  const {scope,visible,toPack,needsPay}=marsHomeOrderScope(X,marsOrderFocus,marsOrderDate);
  const countBy=[['all','აქტიური',scope],['late','2+ დღე',scope.filter(X.late)],['pack','შესაფუთი',scope.filter(toPack)],['pay','გადასახდელი',scope.filter(needsPay)]];
@@ -4168,7 +4249,7 @@ function vOverview(){
    <article class="marsCard mgDay">
     <h1>${marsGlassLabel(IC.sales,d===today()?'დღეს':(+d.slice(8))+' '+kaM(m),'violet')}</h1>
     ${MARS_PLANET}<i class="mgStar" aria-hidden="true"></i><div class="mgDayMain"><div class="mgSum mgDaySum num">${marsBig(X.day.a)}</div></div>
-    ${marsGrossLine(dayGross)}
+    ${marsProfits(dayProfit)}
     ${marsGlassSpark(d)}
     <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(X.yesterday.a)}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>წინა თვის იგივე დღე <b class="num">${marsMoney(X.last.a)}</b></span></div>
    </article>
@@ -4177,7 +4258,7 @@ function vOverview(){
     ${section(marsGlassCal,kaM(m),'blue')}
     <div class="mgMonthTop"><div><div class="mgSum num">${marsBig(M.sales)}</div>
     <div class="mgMonthPrev"><small>${X.cmpLab}</small> <b class="num">${marsMoney(X.cmp)}</b> ${marsBadge(M.sales,X.cmp)}</div></div>${marsOrbit(progress)}</div>
-    ${marsGrossLine(monthGross)}
+    ${marsProfits(monthProfit)}
     <button type="button" class="mgGoalLine mgPlan" data-act="rm_plan"><span>თვის გეგმა ${ico('edit',13)}</span><b class="num">${marsMoney(target)}</b></button>${m===thisMonth()&&M.sales>0?`<div class="mgGoalLine"><span>ამ ტემპით თვის ბოლოს</span><b class="num">≈ ${marsMoney(Math.round(M.sales/+today().slice(8)*daysIn(m)))}</b></div>`:''}
    </article>
    <article class="marsCard mgImport" data-mars="imports" role="link" tabindex="0">
@@ -4190,7 +4271,7 @@ function vOverview(){
    <article class="marsCard mgTrend">
     <div class="mgSectionHead">${section(IC.overview,'გაყიდვების დინამიკა','blue')}<div class="marsModes">${[['day','7 დღე'],['month','თვე'],['year','წელი']].map(([key,label])=>`<button type="button" data-mars-mode="${key}" aria-pressed="${marsMode===key}">${label}</button>`).join('')}</div></div>
     ${X.trend.length?marsChart(X.trend):''}
-    <div class="mgMiniRow"><span>საოპერაციო მოგება${M.missing?'<small>თვითღირებულება აკლია</small>':M.est?'<small>თვითღირებულება შეფასებით</small>':''}</span><b class="num">${M.missing?'—':marsMoney(M.operating)}</b></div>
+    <div class="mgMiniRow"><span>საოპერაციო მოგება${M.missing?'<small>თვითღირებულება აკლია</small>':M.est?'<small>თვითღირებულება შეფასებით</small>':''}</span><b class="num">${M.missing?'—':marsMoney(M.gross)}</b></div>
     ${more('მოგება და ზარალი','data-go="pl"')}
    </article>
    <article class="marsCard mgShift">
@@ -4958,11 +5039,11 @@ function plBoard(A,title,net){
   const tiles=`<div class="plGrid">
     ${T('გაყიდვები',marsMoney(A.sales),'var(--ink)',A.orders?A.orders+' შეკვეთა · საშ. '+marsMoney(A.aov):'')}
     ${T('თვითღირებულება',miss?'—':neg(A.cogs),C.cogs,miss?'აკლია ღირებულება':P(A.cogs)+' გაყიდვების')}
-    ${T('მთლიანი მოგება',miss?'—':marsMoney(A.gross),C.profit,miss?'':'მარჟა '+pct(A.gross,A.sales)+'%')}
+    ${T('საოპერაციო მოგება',miss?'—':marsMoney(A.gross),C.profit,miss?'':'მარჟა '+pct(A.gross,A.sales)+'%')}
     ${T('სხვა შემოსავალი',marsMoney(A.otherInc),C.inc,'',A.otherInc?'':'zero')}
     ${T('საოპერაციო ხარჯები',neg(A.opex),C.opex,P(A.opex)+(A.fixed?' · ფიქსირებული '+marsMoney(A.fixed):''))}
     ${T('გადასახადები',neg(A.tax),C.tax,P(A.tax),A.tax?'':'zero')}
-    ${T(miss?'მოგება · ზედა ზღვარი':'წინასწარი მოგება',miss?'—':marsMoney(A.net),A.net<0?C.loss:C.profit,miss?'თვითღირებულება აკლია':(A.net<0?'ზარალი · ':'')+'გაყიდვების '+P(Math.abs(A.net)),'hero'+(A.net<0?' neg':''))}
+    ${T(miss?'მოგება · ზედა ზღვარი':'სუფთა მოგება',miss?'—':marsMoney(A.net),A.net<0?C.loss:C.profit,miss?'თვითღირებულება აკლია':((A.estMs||[]).length||A.est?'შეფასებით · ':'')+(A.net<0?'ზარალი · ':'')+'გაყიდვების '+P(Math.abs(A.net)),'hero'+(A.net<0?' neg':''))}
   </div>`;
   // Donut: where every lari of revenue went
   const segs=[['თვითღირებულება',miss?0:A.cogs,C.cogs],['საოპერაციო ხარჯები',A.opex,C.opex],['გადასახადები',A.tax,C.tax],['მოგება',miss?0:Math.max(0,A.net),C.profit]].filter(x=>x[1]>0);
@@ -4973,7 +5054,7 @@ function plBoard(A,title,net){
   // Waterfall from sales to profit
   const steps=[['გაყიდვები',0,A.sales,'var(--ink)'],['თვითღირებულება',A.sales,A.gross,C.cogs]];let run=A.gross;
   if(A.otherInc){steps.push(['სხვა შემოსავალი',run,run+A.otherInc,C.inc]);run+=A.otherInc}
-  steps.push(['საოპერაციო ხარჯები',run,run-A.opex,C.opex]);run-=A.opex;steps.push(['გადასახადები',run,run-A.tax,C.tax]);run-=A.tax;steps.push(['მოგება',0,run,run<0?C.loss:C.profit]);
+  steps.push(['საოპერაციო ხარჯები',run,run-A.opex,C.opex]);run-=A.opex;steps.push(['გადასახადები',run,run-A.tax,C.tax]);run-=A.tax;steps.push(['სუფთა მოგება',0,run,run<0?C.loss:C.profit]);
   const lo=Math.min(0,...steps.flatMap(x=>[x[1],x[2]])),hi=Math.max(1,...steps.flatMap(x=>[x[1],x[2]])),X=v=>(v-lo)/(hi-lo)*100;
   const wf=miss?'':`<div class="panel plCard"><h2>გაყიდვებიდან მოგებამდე</h2><div class="plWf">${steps.map(([k,a,b,c],i)=>`<div class="wr${i===0||i===steps.length-1?' tot':''}"><span>${k}</span><div class="wt"><i style="left:${X(Math.min(a,b))}%;width:${Math.max(.6,Math.abs(X(b)-X(a)))}%;background:${c}"></i></div><b class="num">${i===0||i===steps.length-1?marsMoney(b):(b<a?'−':'+')+marsMoney(Math.abs(b-a))}</b></div>`).join('')}</div></div>`;
   // Running costs and taxes by category
@@ -4981,7 +5062,7 @@ function plBoard(A,title,net){
   const cost=oc.length?`<div class="panel plCard"><h2>ხარჯები კატეგორიებით</h2><div class="plBars">${oc.map(([k,v,c])=>`<div><span>${esc(k)}</span><div class="wt"><i style="width:${v/om*100}%;background:${c}"></i></div><b class="num">${marsMoney(v)}</b></div>`).join('')}</div></div>`:'';
   // Estimated money movement, each figure in its own tile
   const cash=`<h2 class="plH">ფულის სავარაუდო მოძრაობა <small>არ არის ბანკის ნაშთი</small></h2><div class="plGrid cash">
-    ${T('მოგება',miss?'—':marsMoney(A.net),A.net<0?C.loss:C.profit,'ზემოდან')}
+    ${T('სუფთა მოგება',miss?'—':marsMoney(A.net),A.net<0?C.loss:C.profit,'ზემოდან')}
     ${T('+ გაყიდულის თვითღირებულება',marsMoney(A.cogs),C.cogs,'ფული შემოვიდა გაყიდვით')}
     ${T('− მარაგის შესყიდვა',neg(A.stock),'#C2410C',top(cats('goods')),A.stock?'':'zero')}
     ${T('− გატანა და დაფარვა',neg(A.below),'#7C3AED',top(cats('below')),A.below?'':'zero')}
@@ -5079,27 +5160,36 @@ async function exportXlsx(){
 }
 
 /* ============================== recap ============================== */
-// Last finished month and this year so far: where the money came from, where it went, and the real profit
-// (sales − cost of the items sold − running costs − taxes). Stock bought is shown as an asset.
+// The current month up to today, any finished month, and the year up to today: where the money came from, where it went,
+// and the real profit (sales − cost of the items sold − running costs − taxes). Stock bought is shown as an asset.
+// An unfinished month is compared over finished days only: 1–29 against 1–29 of the other month, today left out of both.
+const recapDays=(m,n)=>(n>1?'1–'+n:'1')+' '+kaM(m);
 function recapPeriod(mode,m){
-  const last=addMonth(thisMonth(),-1);
-  if(mode==='month'){m=m||last;const live=m===thisMonth();const P=[addMonth(m,-1)];return {ms:[m],label:kaM(m)+' '+m.slice(0,4),eyebrow:live?'მიმდინარე თვე':'თვის შეჯამება',sub:live?'1 – '+new Date().getDate()+' '+kaM(m)+', თვე ჯერ არ დასრულებულა':'1 – '+daysIn(m)+' '+kaM(m),cmp:P,cmpLbl:kaM(P[0])}}
-  let y=thisMonth().slice(0,4);let ms=yearMonths(y).filter(x=>x<thisMonth());if(!ms.length){y=String(+y-1);ms=yearMonths(y)}
-  const cmp=ms.map(x=>addMonth(x,-12));const open=ms[ms.length-1]<y+'-12';
-  return {ms,label:y+(open?' · დღემდე':''),eyebrow:'წლის შეჯამება',sub:kaM(ms[0])+' – '+kaM(ms[ms.length-1])+' '+y+(open?' · '+kaM(thisMonth())+' ჯერ არ შედის':''),cmp,cmpLbl:cmp[0].slice(0,4)}
+  const now=thisMonth(),td=+today().slice(8),fin=td-1,ago=k=>addMonth(k,-12);
+  if(mode==='month'){m=m||now;const live=m===now,pm=addMonth(m,-1),ly=ago(m);
+    if(!live)return {ms:[m],live,label:kaM(m)+' '+m.slice(0,4),eyebrow:'თვის შეჯამება',sub:recapDays(m,daysIn(m)),cur:[[m]],curLbl:kaM(m)+' '+m.slice(0,4),cmp:[[pm]],cmpLbl:kaM(pm)+(pm.slice(0,4)===m.slice(0,4)?'':' '+pm.slice(0,4)),ly:[[ly]],lyLbl:kaM(ly)+' '+ly.slice(0,4)};
+    const n=Math.min(fin,daysIn(pm)),L=Math.min(fin,daysIn(ly));
+    return {ms:[m],live,label:recapDays(m,td)+' '+m.slice(0,4),eyebrow:'მიმდინარე თვე · დღემდე',sub:'დღევანდელი დღის ჩათვლით. თვე ჯერ არ დასრულებულა.',cur:n?[[m,n]]:[],curLbl:n?recapDays(m,n):'',cmp:n?[[pm,n]]:[],cmpLbl:n?recapDays(pm,n):'',ly:n?[[ly,Math.min(n,L)]]:[],lyLbl:n?recapDays(ly,Math.min(n,L))+' '+ly.slice(0,4):''}}
+  let y=now.slice(0,4);const done=yearMonths(y).filter(x=>x<now);
+  if(!done.length){y=String(+y-1);const ms=yearMonths(y);return {ms,live:false,label:y,eyebrow:'წლის შეჯამება',sub:kaM(ms[0])+' – '+kaM(ms[ms.length-1])+' '+y,cur:ms.map(x=>[x]),curLbl:y,cmp:ms.map(x=>[ago(x)]),cmpLbl:String(+y-1),ly:[],lyLbl:''}}
+  const cur=done.map(x=>[x]).concat(fin?[[now,fin]]:[]),cmp=done.map(x=>[ago(x)]).concat(fin?[[ago(now),Math.min(fin,daysIn(ago(now)))]]:[]);const end=cmp[cmp.length-1];
+  return {ms:done.concat(now),live:true,label:y+' · დღემდე',eyebrow:'წლის შეჯამება',sub:'1 '+kaM(done[0])+' – '+td+' '+kaM(now)+' '+y+', დღევანდელი დღის ჩათვლით',cur,curLbl:'',cmp,cmpLbl:'1 '+kaMs(cmp[0][0])+' – '+(end[1]||daysIn(end[0]))+' '+kaMs(end[0])+' '+end[0].slice(0,4),ly:[],lyLbl:''}
 }
 function waterfall(A){
   const st=[];let run=0;
   const add=(k,v,t,sub)=>{const y0=t==='in'||t==='out'?run:0,y1=y0+v;run=y1;st.push({k,v,t,y0,y1,sub})};
   add('გაყიდვები',A.sales,'in',fmt(A.orders)+' შეკვეთა');
   add('საქონელი',-A.cogs,'out',A.sales?pct(A.cogs,A.sales)+'%':'');
-  add('მთლიანი მოგება',A.gross,'tot',A.sales?pct(A.gross,A.sales)+'% მარჟა':'');
+  add('საოპერაციო მოგება',A.gross,'tot',A.sales?pct(A.gross,A.sales)+'% მარჟა':'');
   if(A.otherInc)add('სხვა შემოსავალი',A.otherInc,'in','');
   add('ხარჯები',-A.opex,'out',A.sales?pct(A.opex,A.sales)+'%':'');
   add('გადასახადები',-A.tax,'out',A.sales?pct(A.tax,A.sales)+'%':'');
-  add('წმინდა მოგება',A.net,'net',A.sales?pct(A.net,A.sales)+'%':'');
-  const W=720,H=330,pl=8,pr=8,pt=30,pb=54,iw=W-pl-pr,ih=H-pt-pb;
-  const vs=st.flatMap(s=>[s.y0,s.y1]);const top=Math.max(1,...vs),bot=Math.min(0,...vs);const sy=v=>pt+(top-v)/(top-bot)*ih;
+  add('სუფთა მოგება',A.net,'net',A.sales?pct(A.net,A.sales)+'%':'');
+  const vs=st.flatMap(s=>[s.y0,s.y1]);const top=Math.max(1,...vs),bot=Math.min(0,...vs);
+  // a phone gets one row per step, so nothing has to be scrolled sideways
+  if(innerWidth<700){const X=v=>(v-bot)/(top-bot)*100;
+    return `<div class="rwf">${st.map((s,i)=>`<div class="${s.t}"><span>${esc(s.k)}${s.sub?` <em>${esc(s.sub)}</em>`:''}</span><b class="num">${s.t==='out'||s.v<0?'−':''}${gel(Math.abs(s.v))}</b><u><i style="--j:${i};left:${X(Math.min(s.y0,s.y1))}%;width:${Math.max(.8,Math.abs(X(s.y1)-X(s.y0)))}%;background:${s.t==='in'?'var(--c1)':s.t==='out'?'var(--c3)':s.v<0?'var(--bad)':'var(--c2)'}"></i></u></div>`).join('')}</div>`}
+  const W=720,H=330,pl=8,pr=8,pt=30,pb=54,iw=W-pl-pr,ih=H-pt-pb;const sy=v=>pt+(top-v)/(top-bot)*ih;
   const gw=iw/st.length,bw=Math.min(66,gw*.62);let g=`<line x1="${pl}" x2="${W-pr}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--line)"/>`;
   st.forEach((s,i)=>{const x=pl+gw*i+(gw-bw)/2;const a=sy(Math.max(s.y0,s.y1)),b=sy(Math.min(s.y0,s.y1));const h=Math.max(2,b-a);
     const c=s.t==='in'?'var(--c1)':s.t==='out'?'var(--c3)':s.v<0?'var(--bad)':'var(--c2)';
@@ -5107,84 +5197,113 @@ function waterfall(A){
     g+=`<g class="wf" style="--j:${i}"><rect x="${x}" y="${a}" width="${bw}" height="${h}" rx="5" fill="${c}" ${s.t==='out'?'opacity=".85"':''}/>
      <text x="${x+bw/2}" y="${s.v<0&&s.t!=='out'?b+15:a-8}" text-anchor="middle" class="wv">${s.t==='out'||s.v<0?'−':''}${fmt(Math.abs(s.v))}</text></g>
      <text x="${x+bw/2}" y="${H-pb+20}" text-anchor="middle" class="wk">${esc(s.k)}</text><text x="${x+bw/2}" y="${H-pb+36}" text-anchor="middle" class="ws">${esc(s.sub)}</text>`});
-  return `<div class="legend"><span><i style="background:var(--c1)"></i>შემოსავალი</span><span><i style="background:var(--c3)"></i>ხარჯი</span><span><i style="background:var(--c2)"></i>მოგება</span></div><div class="scrollx"><svg viewBox="0 0 ${W} ${H}" class="wfall" role="img" aria-label="გაყიდვებიდან წმინდა მოგებამდე" style="min-width:${innerWidth<700?560:0}px">${g}</svg></div>`;
+  return `<div class="legend"><span><i style="background:var(--c1)"></i>შემოსავალი</span><span><i style="background:var(--c3)"></i>ხარჯი</span><span><i style="background:var(--c2)"></i>მოგება</span></div><div class="scrollx"><svg viewBox="0 0 ${W} ${H}" class="wfall" role="img" aria-label="გაყიდვებიდან სუფთა მოგებამდე" style="min-width:${innerWidth<700?560:0}px">${g}</svg></div>`;
 }
 const PAY_KA={pos:'ბარათი (ტერმინალი)',bog:'BOG გადარიცხვა',tbc:'TBC გადარიცხვა',wolt:'Wolt',glovo:'Glovo',cash:'ნაღდი',personal:'რეზის პირადი ანგ.',extra:'Extra.ge',cod:'ნაღდი მიტანისას',pending:'მოლოდინში',installment:'განვადება',other:'სხვა',split:'ნაღდი + ბარათი',unknown:'არ არის მითითებული'};
+// The best products of register months: every line sold with a known cost, order discounts spread over the lines.
+function registerItems(rows){
+  const out=new Map();const put=(b,n,q,r,p)=>{const k=(b||'')+'|'+n.toLowerCase();const o=out.get(k)||{c:b||'',n,q:0,r:0,p:0};o.q+=q;o.r+=r;o.p+=p;out.set(k,o)};
+  rows.forEach(r=>{if(r.corp){const c=S.corp.get(r.corp);if(cpLive(c))c.lines.forEach(l=>{const u=cpUnit(l);if(u==null)return;const q=+l.q||0,v=q*(+l.p||0);put(l.b,String(l.n||''),q,v,v-u*q)});return}
+    const o=r.reg&&S.pos.get(r.reg);if(!o||o.status==='void'||!o.lines)return;const gross=o.lines.reduce((a,l)=>a+lineRev(l),0);const k=gross>0?Math.max(0,gross-Math.max(0,(+o.disc||0)-o.lines.reduce((a,l)=>a+(+l.d||0),0)))/gross:1;
+    o.lines.forEach(l=>{const c=costOf(l.b);if(c==null)return;const q=+l.q||0,v=lineRev(l)*k;put(l.b,String(S.catalog.get(l.b)?.n||l.n||''),q,v,v-c*q)})});
+  return [...out.values()]}
 // One period for the recap window: real profit (sales − cost of the items sold − running costs − taxes),
 // how sales were paid, costs, stock as an asset and the best products.
 function recapModel(mode,m){
-  const R=recapPeriod(mode,m);const D=R.ms.map(metrics);const A=aggregate(D);A.rows=D.flatMap(d=>d.rows);
-  const PA=aggregate(R.cmp.map(metrics));const hasCmp=PA.sales>0;
-  const inR=d=>d&&d.slice(0,7)>=R.ms[0]&&d.slice(0,7)<=R.ms[R.ms.length-1];
-  const ch=(a,b,inv)=>{if(!hasCmp||!b)return '';const c=Math.round((a-b)/Math.abs(b)*100);const good=inv?c<=0:c>=0;if(Math.abs(c)>300||a*b<0)return `${esc(R.cmpLbl)}: ${gel(b)}`;return `<span class="${good?'up':'down'}">${c>=0?'▲':'▼'} ${Math.abs(c)}%</span> ${esc(R.cmpLbl)}-თან`};
+  const R=recapPeriod(mode,m);const D=R.ms.map(x=>metrics(x));const A=aggregate(D);A.rows=D.flatMap(d=>d.rows);
+  const sum=L=>{const X=L.map(([x,n])=>n?metricsTo(x,n):metrics(x));return Object.assign(aggregate(X),{shared:X.some(d=>d.shared)})};
+  // CA is the shown period cut to finished days; PA the period before it; LA the same days a year earlier
+  const CA=sum(R.cur),PA=sum(R.cmp),LA=sum(R.ly);const inR=d=>d&&d.slice(0,7)>=R.ms[0]&&d.slice(0,7)<=R.ms[R.ms.length-1];
+  const delta=(a,b,inv)=>{if(!b||a*b<0)return '';const c=Math.round((a-b)/Math.abs(b)*100);const good=inv?c<=0:c>=0;return `<span class="${good?'up':'down'}">${c>=0?'▲':'▼'} ${fmt(Math.abs(c))}%</span>`};
+  const ch=(f,inv)=>{if(!(PA.sales>0))return '';return `${delta(f(CA),f(PA),inv)} ${esc(R.cmpLbl)}: ${gel(f(PA))}`};
   const pays={};A.rows.forEach(r=>{const k=r.pay||'unknown';const o=pays[k]||(pays[k]={v:0,n:0});o.v+=+r.a||0;o.n++});
   const payRows=Object.entries(pays).filter(([,o])=>o.v>0).sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>({k:PAY_KA[k]||k,v:o.v,n:o.n,hi:k==='personal'||k==='cash'||k==='cod'}));
   const loanTot=[...S.loan.values()].filter(e=>e.kind==='spend'&&inR(e.date)).reduce((a,e)=>a+(+e.gel||0),0);
   const goods=allTx().filter(t=>inR(t.date)&&CAT[t.cat]?.g==='goods');const sup={};goods.forEach(t=>{const k=(t.vendor||'').trim()||catLabel(t.cat);sup[k]=(sup[k]||0)+(+t.gel||0)});
   const sups=Object.entries(sup).sort((a,b)=>b[1]-a[1]).slice(0,5);
   let op=null;try{op=opModel()}catch(e){}
-  const cats=CATS.filter(c=>['opex','tax'].includes(c.g)&&A.by[c.id]>0).map(c=>({c,v:A.by[c.id],p:PA.by[c.id]||0})).sort((a,b)=>b.v-a.v);
-  // a sale history covering the period beats single monthly reports
+  const cats=CATS.filter(c=>['opex','tax'].includes(c.g)&&A.by[c.id]>0).map(c=>({c,v:A.by[c.id],now:CA.by[c.id]||0,p:PA.by[c.id]||0})).sort((a,b)=>b.v-a.v);
+  // a sale history covering the period beats single monthly reports; register months know their own items
   const yd=mode==='year'?[...S.itemsYear.values()].find(d=>d.hasCost&&d.from>=R.ms[0]&&d.to<=R.ms[R.ms.length-1]):null;
   const it=new Map();const addRows=rows=>(rows||[]).forEach(r=>{const k=(r.c||'')+'|'+r.n.toLowerCase();const o=it.get(k)||{n:r.n,q:0,r:0,p:0};o.q+=+r.q||0;o.r+=+r.r||0;o.p+=+r.p||0;it.set(k,o)});
-  if(yd)addRows(yd.rows);else R.ms.forEach(x=>{const d=S.items.get(x);if(d&&d.hasCost)addRows(d.rows)});
-  const best=[...it.values()].sort((a,b)=>b.p-a.p).slice(0,6);const itMs=yd?[]:R.ms.filter(x=>S.items.get(x)?.hasCost);
-  const est=D.filter(d=>d.est&&d.sales>0);
-  return {mode,R,D,A,PA,ch,payRows,loanTot,sups,op,cats,best,yd,itMs,est,neg:A.net<0};
+  if(yd)addRows(yd.rows);const itMs=[],regMs=[];
+  R.ms.forEach((x,i)=>{if(yd&&x>=yd.from&&x<=yd.to)return;const d=S.items.get(x);if(d&&d.hasCost){addRows(d.rows);itMs.push(x)}else if(S.sales.get(x)?.virtual&&D[i].rows.length){addRows(registerItems(D[i].rows));regMs.push(x)}});
+  const best=[...it.values()].filter(r=>r.p>0).sort((a,b)=>b.p-a.p).slice(0,6);
+  const est=D.filter(d=>d.est&&d.sales>0);const unpaid=A.rows.filter(r=>r.paid===false);
+  const lastTx=D.flatMap(d=>d.list).filter(t=>!t.virtual&&t.date&&t.date<=today()&&['opex','tax','goods'].includes(CAT[t.cat]?.g)).reduce((x,t)=>t.date>x?t.date:x,'');
+  return {mode,R,D,A,CA,PA,LA,year:R.ms[0].slice(0,4)<thisMonth().slice(0,4)&&mode==='year'?R.ms[0].slice(0,4):recapYear(),delta,ch,payRows,loanTot,sups,op,cats,best,yd,itMs,regMs,est,unpaid,lastTx,neg:A.net<0};
 }
+// the year behind the year button: this one, or in January the one that just ended
+function recapYear(){const y=thisMonth().slice(0,4);return thisMonth().slice(5)==='01'?String(+y-1):y}
+const dayKa=d=>(+d.slice(8))+' '+kaM(d.slice(0,7));
 function recapSlides(X){
-  const {mode,R,D,A,PA,ch,payRows,loanTot,sups,op,cats,best,yd,itMs,est,neg}=X;
+  const {mode,R,D,A,CA,PA,LA,delta,ch,payRows,loanTot,sups,op,cats,best,yd,itMs,regMs,est,unpaid,lastTx,neg}=X;
   const a=(i,h)=>`<div class="ra" style="--d:${i*110}ms">${h}</div>`;const n=v=>`<span class="cu" data-v="${+v||0}">0</span>`;
   const bars=(rows,color)=>{const mx=Math.max(1,...rows.map(r=>Math.abs(r.v)));return `<div class="bars">${rows.map(r=>`<div class="bar${r.hi?' hi':''}"><div class="name" title="${esc(r.k)}">${esc(r.k)}</div><div class="track"><div class="fill" style="width:${Math.max(2,Math.abs(r.v)/mx*100)}%;background:${r.c||color}"></div></div><div class="amt num">${gel(r.v)}${r.sub?`<small>${r.sub}</small>`:''}</div></div>`).join('')}</div>`};
   const tiles=L=>`<div class="rtiles">${L.map(([k,v,s])=>`<div><span>${k}</span><b class="num">${v}</b>${s?`<em>${s}</em>`:''}</div>`).join('')}</div>`;
+  const table=(cols,rows)=>`<div class="rcmp" style="--n:${cols.length-1}"><div class="h">${cols.map(c=>`<span>${c}</span>`).join('')}</div>${rows.map(([k,...v])=>`<div><span>${k}</span>${v.map(x=>`<b class="num">${x}</b>`).join('')}</div>`).join('')}</div>`;
+  const month=mode==='month',live=month&&R.live,ap=est.length?'≈ ':'';
   const out=[];const add=(t,h)=>out.push([t,h]);
-  // 1 · the result, and where every lari of sales went
+  // 1 · the result, today next to yesterday, and where every lari of sales went
   const base=A.sales+A.otherInc;const parts=[['საქონელი',A.cogs,'#f59e0b'],['ხარჯები',A.opex,'#ec4899'],['გადასახადები',A.tax,'#0ea5e9']];if(!neg)parts.push(['მოგება',A.net,'#10b981']);
   const tot=parts.reduce((s,p)=>s+p[1],0)||1;
   const C2=2*Math.PI*52;let acc=0;const ring=`<svg class="rdonut" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" class="rdt"/>${parts.map(([,v,c],j)=>{const L=Math.max(0,v)/tot*C2;const o=acc;acc+=L;return `<circle cx="70" cy="70" r="52" stroke="${c}" stroke-dasharray="${Math.max(0,L-2)} ${C2}" stroke-dashoffset="${-o}" style="--j:${j};--L:${L}"/>`}).join('')}<text x="70" y="66" text-anchor="middle" class="rdv">${base?pct(neg?0:A.net,base):0}%</text><text x="70" y="86" text-anchor="middle" class="rdl">${neg?'ზარალი':'მოგება'}</text></svg>`;
   const split=`<div class="rsplit">${ring}<div class="rsplit-l">${parts.map(([k,v,c])=>`<div><i style="background:${c}"></i><span>${k}</span><b class="num">${gel(v)}</b><em>${base?pct(v,base):0}%</em></div>`).join('')}</div></div>`;
-  add('შედეგი',a(0,`<div class="rk">${esc(R.eyebrow)}</div>`)+a(1,`<h2 class="rh">${esc(R.label)}</h2>`)+a(2,`<div class="rl">${neg?'ზარალი':'წმინდა მოგება'}</div><div class="rbig num ${neg?'rdown':''}">${n(A.net)}<small> ₾</small></div><div class="rs">${ch(A.net,PA.net)||'&nbsp;'}</div>`)+a(3,`<div class="rcard"><div class="rsub">ყოველი 100 ₾ გაყიდვიდან ${neg?'':`<b>${base?pct(A.net,base):0} ₾</b> დარჩა მოგებად`}</div>${split}</div>`)+a(4,tiles([['🛒 გაყიდვები',gel(A.sales)],['🧾 შეკვეთები',fmt(A.orders)],['💳 საშუალო ჩეკი',gel(A.aov)]])));
-  // 2 · sales: the trend and how customers paid
+  const two=(k,sub,v,c)=>`<div class="${v<0?'neg':''}"><span>${k}</span><b class="num">${ap}${n(v)}<small> ₾</small></b><em>${sub}</em>${c?`<p>${c}</p>`:''}</div>`;
+  let day='';if(live){const row=(t,d)=>{const o=dayOf(d),M=metrics(d.slice(0,7)),G=marsDayProfit(o,M,!!S.sales.get(d.slice(0,7))?.virtual,d===today());return [`${t}<em>${dayKa(d)} · ${o.n} შეკვ.</em>`,fmt(o.a),G.value==null?'—':fmt(G.value),G.net==null?'—':fmt(G.net)]};
+    day=`<div class="rcard">${table(['₾','გაყიდვები','საოპერაციო','სუფთა'],[row('დღეს',today()),row('გუშინ',addDay(today(),-1))])}<div class="rhint">${dayOf(today()).n?'':'დღეს გაყიდვა ჯერ არ არის. '}${DAY_NET_KA}</div></div>`}
+  add('შედეგი',a(0,`<div class="rk">${esc(R.eyebrow)}</div>`)+a(1,`<h2 class="rh">${esc(R.label)}</h2><div class="rper">${esc(R.sub)}</div>`)+a(2,`<div class="rtwo">${two('საოპერაციო მოგება','გაყიდვები − საქონელი',A.gross,ch(x=>x.gross))}${two('სუფთა მოგება','ხარჯებისა და გადასახადების შემდეგ',A.net,ch(x=>x.net))}</div>`)+a(3,tiles([['🛒 გაყიდვები',gel(A.sales)],['🧾 შეკვეთები',fmt(A.orders)],['💳 საშუალო ჩეკი',gel(A.aov)]]))+(day?a(4,day):'')+a(5,`<div class="rcard"><div class="rsub">ყოველი 100 ₾ გაყიდვიდან ${neg?'':`<b>${base?pct(A.net,base):0} ₾</b> დარჩა მოგებად`}</div>${split}</div>`));
+  // 2 · sales: against other periods, the trend and how customers paid
   let chart='';
-  if(mode==='month'){const m=R.ms[0];const days=daysIn(m),dv=Array(days).fill(0);A.rows.forEach(r=>{if(r.d&&r.d.startsWith(m))dv[+r.d.slice(8)-1]+=+r.a||0});const dmx=Math.max(1,...dv);const bd=dv.indexOf(Math.max(...dv));
-    chart=`<div class="rdays">${dv.map((v,i)=>`<i style="height:${Math.max(2,v/dmx*100)}%;--j:${i}" class="${v>=DAY_TARGET?'hi':''}" title="${i+1} ${kaM(m)}: ${gel(v)}"></i>`).join('')}</div><div class="rhint">საუკეთესო დღე: ${bd+1} ${kaM(m)} · ${gel(dv[bd])} · ღია ზოლი = ${fmt(DAY_TARGET)} ₾-ზე მეტი</div>`}
-  else{const smx=Math.max(1,...D.map(d=>d.sales));chart=`<div class="rmonths">${D.map((d,i)=>`<div><b class="num">${d.sales?fmt(d.sales/1000,1)+'k':''}</b><i class="s" style="height:${Math.max(2,d.sales/smx*100)}%;--j:${i}"></i><span>${kaM(d.m).slice(0,3)}</span></div>`).join('')}</div>`}
-  const live=mode==='month'&&R.ms[0]===thisMonth();const per=mode==='month'?(live?new Date().getDate():daysIn(R.ms[0])):R.ms.length;
-  add('გაყიდვები',a(0,`<div class="rk">🛒 გაყიდვები</div>`)+a(1,`<div class="rbig num">${n(A.sales)}<small> ₾</small></div><div class="rs">${ch(A.sales,PA.sales)||'&nbsp;'}</div>`)+a(2,tiles([['შეკვეთა',fmt(A.orders)],['საშუალო ჩეკი',gel(A.aov)],[mode==='month'?'დღეში':'თვეში',gel(A.sales/Math.max(1,per))]]))+a(3,`<div class="rcard">${chart}</div>`)+(payRows.length?a(4,`<div class="rcard"><div class="rsub">💳 როგორ გადაიხადეს</div>${bars(payRows.map(r=>({...r,sub:r.n+' შეკვ. · '+pct(r.v,A.sales)+'%'})),'var(--c1)')}</div>`):''));
+  if(month){const m=R.ms[0];const days=daysIn(m),dv=Array(days).fill(0);A.rows.forEach(r=>{if(r.d&&r.d.startsWith(m))dv[+r.d.slice(8)-1]+=+r.a||0});const dmx=Math.max(1,...dv);const bd=dv.indexOf(Math.max(...dv)),td=live?+today().slice(8):0;
+    chart=`<div class="rsub">დღეების მიხედვით</div><div class="rdays">${dv.map((v,i)=>`<i style="height:${Math.max(2,v/dmx*100)}%;--j:${i}" class="${v>=DAY_TARGET?'hi':''}${td&&i>=td?' fut':''}" title="${i+1} ${kaM(m)}: ${gel(v)}"></i>`).join('')}</div><div class="rdaysx">${dv.map((v,i)=>`<span>${i%7===0?i+1:''}</span>`).join('')}</div><div class="rhint">საუკეთესო დღე: ${bd+1} ${kaM(m)} · ${gel(dv[bd])} · მუქი ზოლი = ${fmt(DAY_TARGET)} ₾ ან მეტი</div>`}
+  else{const smx=Math.max(1,...D.map(d=>d.sales));chart=`<div class="rsub">თვეების მიხედვით</div><div class="rmonths">${D.map((d,i)=>`<div><b class="num">${d.sales?fmt(d.sales/1000,1)+'k':''}</b><i class="s" style="height:${Math.max(2,d.sales/smx*100)}%;--j:${i}"></i><span>${kaM(d.m).slice(0,3)}</span></div>`).join('')}</div>`}
+  // an unfinished month counts as the part of it that has passed
+  const td=+today().slice(8),dim=daysIn(thisMonth());const per=month?(live?td:daysIn(R.ms[0])):R.live?R.ms.length-1+td/dim:R.ms.length;
+  const cmpRows=[];if(month&&(PA.sales>0||LA.sales>0)&&CA.sales>0){const line=(l,P)=>[esc(l),`${fmt(P.sales)}${delta(CA.sales,P.sales)}`,`${fmt(P.gross)}${delta(CA.gross,P.gross)}`,`${fmt(P.net)}${delta(CA.net,P.net)}`];
+    cmpRows.push([`<strong>${esc(R.curLbl)}</strong>`,fmt(CA.sales),fmt(CA.gross),fmt(CA.net)]);if(PA.sales>0)cmpRows.push(line(R.cmpLbl,PA));if(LA.sales>0)cmpRows.push(line(R.lyLbl,LA))}
+  add('გაყიდვები',a(0,`<div class="rk">🛒 გაყიდვები</div>`)+a(1,`<div class="rbig num">${n(A.sales)}<small> ₾</small></div><div class="rs">${ch(x=>x.sales)||'&nbsp;'}</div>`)+a(2,tiles([['შეკვეთა',fmt(A.orders)],[month?'დღეში':'თვეში',gel(A.sales/Math.max(.03,per))],live&&td<dim?['ამ ტემპით თვის ბოლოს','≈ '+gel(A.sales/td*dim)]:['საშუალო ჩეკი',gel(A.aov)]]))+(cmpRows.length?a(3,`<div class="rcard"><div class="rsub">${live?'შედარება ერთი და იმავე დღეებით':'შედარება'}</div>${table(['₾','გაყიდვები','საოპერაციო','სუფთა'],cmpRows)}<div class="rhint">მოგება შეფასებითია.${live?' დღევანდელი დღე შედარებაში არ შედის, რადგან ჯერ არ დასრულებულა.':''}${LA.shared?' '+R.ly[0][0].slice(0,4)+' წლის ხარჯი მხოლოდ თვის ჯამით არის ცნობილი, ამიტომ დღეებზე თანაბრად გადანაწილდა.':''}</div></div>`):'')+a(4,`<div class="rcard">${chart}</div>`)+(payRows.length?a(5,`<div class="rcard"><div class="rsub">💳 როგორ გადაიხადეს</div>${bars(payRows.map(r=>({...r,sub:r.n+' შეკვ. · '+pct(r.v,A.sales)+'%'})),'var(--c1)')}</div>`):''));
   // 3 · from sales to profit
-  add('მოგების გზა',a(0,`<div class="rk">📊 გაყიდვებიდან მოგებამდე</div>`)+a(1,`<h3 class="rh3">${gel(base)} შემოსავლიდან ${neg?'ზარალი '+gel(-A.net):'მოგება '+gel(A.net)}</h3>`)+a(2,`<div class="rcard">${waterfall(A)}</div>`)+a(3,`<div class="rhint">${A.allAccurate?'საქონლის ღირებულება ზუსტია, Optimo-ს რეპორტიდან.':est.length?'საქონლის ღირებულება შეფასებულია: '+est.map(d=>kaM(d.m)).join(', ')+'.':''}</div>`));
+  add('მოგების გზა',a(0,`<div class="rk">📊 გაყიდვებიდან მოგებამდე</div>`)+a(1,`<h3 class="rh3">${gel(base)} შემოსავლიდან ${neg?'ზარალი '+gel(-A.net):'სუფთა მოგება '+gel(A.net)}</h3>`)+a(2,`<div class="rcard">${waterfall(A)}</div>`)+a(3,`<div class="rhint">${A.allAccurate?'საქონლის ღირებულება ზუსტია.':est.length?'≈ საქონლის ღირებულება შეფასებულია: '+est.map(d=>kaM(d.m)).join(', ')+'.':''}</div>`));
   // 4 · costs
   const ct=cats.slice(0,7);const rest=cats.slice(7).reduce((s,r)=>s+r.v,0);
-  add('ხარჯები',a(0,`<div class="rk">💸 ხარჯები და გადასახადები</div>`)+a(1,`<div class="rbig num">${n(A.opex+A.tax)}<small> ₾</small></div><div class="rs">${ch(A.opex+A.tax,PA.opex+PA.tax,true)||'&nbsp;'}${A.sales?' · გაყიდვების '+pct(A.opex+A.tax,A.sales)+'%':''}</div>`)+a(2,`<div class="rcard">${ct.length?bars(ct.map(r=>({k:r.c.ka||r.c.en,v:r.v,c:r.c.g==='tax'?'var(--c4)':'var(--c1)',sub:r.p?(r.v>=r.p?'▲ ':'▼ ')+gel(Math.abs(r.v-r.p)):''})),'var(--c1)'):'<div class="rs">ხარჯი არ არის.</div>'}${rest?`<div class="rhint">+ ${gel(rest)} სხვა ${cats.length-7} კატეგორიაში</div>`:''}</div>`));
+  add('ხარჯები',a(0,`<div class="rk">💸 ხარჯები და გადასახადები</div>`)+a(1,`<div class="rbig num">${n(A.opex+A.tax)}<small> ₾</small></div><div class="rs">${ch(x=>x.opex+x.tax,true)||'&nbsp;'}</div>`)+a(2,`<div class="rcard">${A.sales?`<div class="rsub">გაყიდვების <b>${pct(A.opex+A.tax,A.sales)}%</b></div>`:''}${ct.length?bars(ct.map(r=>({k:r.c.ka||r.c.en,v:r.v,c:r.c.g==='tax'?'var(--c4)':'var(--c1)',sub:r.p&&Math.abs(r.now-r.p)>=1?(r.now>=r.p?'▲ ':'▼ ')+gel(Math.abs(r.now-r.p)):''})),'var(--c1)'):'<div class="rs">ხარჯი არ არის.</div>'}${rest?`<div class="rhint">+ ${gel(rest)} სხვა ${cats.length-7} კატეგორიაში</div>`:''}${PA.sales>0&&ct.some(r=>r.p)?`<div class="rhint">▲▼ შედარება: ${esc(R.cmpLbl)}${PA.shared?' (≈, ძველი თვის ხარჯი დღეებზე გადანაწილებულია)':''}</div>`:''}${R.live&&lastTx?`<div class="rhint">ბოლო შეტანილი ხარჯი: ${dayKa(lastTx)}</div>`:''}</div>`));
   // 5 · stock
-  const grew=A.stock-A.cogs;
-  add('მარაგი',a(0,`<div class="rk">📦 მარაგი · აქტივი, არა ზარალი</div>`)+a(1,`<h3 class="rh3">თაროზე ${grew>=0?'დაემატა '+gel(grew):'შემცირდა '+gel(-grew)}</h3>`)+a(2,`<div class="stockflow"><div><div class="k">⬇️ ნაყიდი</div><div class="v num">${n(A.stock)}<small> ₾</small></div><em>იმპორტი, ადგილზე, ტრანსპორტი</em></div><div><div class="k">⬆️ გაყიდული (თვითღირ.)</div><div class="v num">${n(A.cogs)}<small> ₾</small></div><em>${est.length?'შეფასებით':'Optimo-დან'}</em></div><div class="${grew>=0?'pos':'negb'}"><div class="k">${grew>=0?'➕ დაემატა':'➖ შემცირდა'}</div><div class="v num">${n(Math.abs(grew))}<small> ₾</small></div><em>${grew>=0?'მეტი ვიყიდეთ, ვიდრე გავყიდეთ':'მეტი გავყიდეთ, ვიდრე ვიყიდეთ'}</em></div></div>`)+(sups.length?a(3,`<div class="rcard"><div class="rsub">🚢 უდიდესი მომწოდებლები</div>${bars(sups.map(([k,v])=>({k,v})),'var(--c3)')}</div>`):'')+(op&&op.value?a(4,`<div class="rhint">თაროზე ახლა: <b class="num">${gel(op.value)}</b> თვითღირებულებით · ${gel(op.retail)} გასაყიდი ფასით</div>`):''));
+  const grew=A.stock-A.cogs;const stockAt=op&&op.D&&op.D.stock&&op.D.stock.at?dayKa(String(op.D.stock.at).slice(0,10)):'';
+  add('მარაგი',a(0,`<div class="rk">📦 მარაგი · აქტივი, არა ზარალი</div>`)+a(1,`<h3 class="rh3">თაროზე ${grew>=0?'დაემატა '+gel(grew):'შემცირდა '+gel(-grew)}</h3>`)+a(2,`<div class="stockflow"><div><div class="k">⬇️ ნაყიდი</div><div class="v num">${n(A.stock)}<small> ₾</small></div><em>იმპორტი, ადგილზე, ტრანსპორტი</em></div><div><div class="k">⬆️ გაყიდული (თვითღირ.)</div><div class="v num">${n(A.cogs)}<small> ₾</small></div><em>${est.length?'შეფასებით':'ზუსტი'}</em></div><div class="${grew>=0?'pos':'negb'}"><div class="k">${grew>=0?'➕ დაემატა':'➖ შემცირდა'}</div><div class="v num">${n(Math.abs(grew))}<small> ₾</small></div><em>${grew>=0?'მეტი ვიყიდეთ, ვიდრე გავყიდეთ':'მეტი გავყიდეთ, ვიდრე ვიყიდეთ'}</em></div></div>`)+(sups.length?a(3,`<div class="rcard"><div class="rsub">🚢 უდიდესი მომწოდებლები</div>${bars(sups.map(([k,v])=>({k,v})),'var(--c3)')}</div>`):'')+(op&&op.value?a(4,`<div class="rhint">Optimo-ს ბოლო მარაგი${stockAt?' ('+stockAt+')':''}: <b class="num">${gel(op.value)}</b> თვითღირებულებით · ${gel(op.retail)} გასაყიდი ფასით</div>`):''));
   // 6 · best products
-  if(best.length)add('პროდუქცია',a(0,`<div class="rk">⭐ ყველაზე მომგებიანი</div>`)+a(1,`<h3 class="rh3">${esc(best[0].n)} · ${gel(best[0].p)} მოგება</h3>`)+a(2,`<div class="rcard">${bars(best.map(r=>({k:r.n,v:r.p,sub:fmt(r.q)+' ც · '+pct(r.p,r.r)+'%'})),'var(--c2)')}</div>`)+a(3,`<div class="rhint">${yd?'Optimo-ს გაყიდვების ისტორია':'პროდუქციის რეპორტი: '+itMs.map(kaM).join(', ')}</div>`));
-  // 7 · money now, or the year month by month
-  if(mode==='month'){const LB=liveBalances();const L=loanInfo();const bank=(LB.bog?.now||0)+(LB.tbc?.now||0);
-    add('ფული ახლა',a(0,`<div class="rk">🏦 ფული ახლა</div>`)+a(1,`<div class="rbig num">${n(bank)}<small> ₾ ბანკში</small></div>`)+a(2,tiles([['BOG',gel(LB.bog?.now||0)],['TBC',gel(LB.tbc?.now||0)],...(LB.personal?[['👤 პირადი ანგ.',gel(LB.personal.now)]]:[]),...(L?[['🏗️ პროექტს დარჩა',gel(L.left),fmt(L.received)+'-დან']]:[]),...(op&&op.value?[['📦 მარაგი (თვითღირ.)',gel(op.value)]]:[])])))}
-  else{const b=D.slice().sort((x,y)=>y.net-x.net)[0];add('თვეები',a(0,`<div class="rk">📅 თვეების მიხედვით</div>`)+a(1,`<h3 class="rh3">საუკეთესო: ${esc(kaM(b.m))} · ${gel(b.net)} მოგება</h3>`)+a(2,`<div class="rcard chart">${trendChart(R.ms,null)}</div>`))}
+  const src=[yd?'Optimo-ს გაყიდვების ისტორია':'',itMs.length?'Optimo-ს რეპორტი: '+itMs.map(kaM).join(', '):'',regMs.length?'Mars-ის შეკვეთები: '+regMs.map(kaM).join(', '):''].filter(Boolean).join(' · ');
+  if(best.length)add('პროდუქცია',a(0,`<div class="rk">⭐ ყველაზე მომგებიანი</div>`)+a(1,`<h3 class="rh3">${esc(best[0].n)} · ${gel(best[0].p)} მოგება</h3>`)+a(2,`<div class="rcard">${bars(best.map(r=>({k:r.n,v:r.p,sub:fmt(r.q)+' ც · '+pct(r.p,r.r)+'%'})),'var(--c2)')}</div>`)+a(3,`<div class="rhint">მოგება = გაყიდვა − საქონლის თვითღირებულება. ${src}</div>`));
+  // 7 · the last confirmed balances, or the year month by month
+  // Balances between statements are only a running estimate (every sale is booked to one account, costs leave another),
+  // so this page shows what a statement or Rezi last confirmed, with its date, never the estimate.
+  if(month){const L=loanInfo(),bal=S.cfg.balances||{};const known=BAL_ACC.filter(([k])=>bal[k]&&bal[k].asOf&&bal[k].gel!=null&&bal[k].gel!=='');const old=known.filter(([k])=>bal[k].asOf<addDay(today(),-7)).map(([k])=>bal[k].asOf).sort()[0];
+    add('ფული',a(0,`<div class="rk">🏦 ფული ანგარიშებზე</div>`)+a(1,`<h3 class="rh3">${known.length?'ბოლო დადასტურებული ნაშთი':'ნაშთი შეტანილი არ არის'}</h3>`)+a(2,tiles([...known.map(([k,t])=>[k==='personal'?'👤 პირადი ანგ.':k==='cash'?'სალარო':esc(t),gel(bal[k].gel),dayKa(bal[k].asOf)]),...(L?[['🏗️ პროექტს დარჩა',gel(L.left),fmt(L.received)+'-დან']]:[]),...(op&&op.value?[['📦 მარაგი (თვითღირ.)',gel(op.value),stockAt]]:[])]))+(old||!known.length?a(3,`<div class="alerts"><div class="alert warn"><span class="ic">!</span><div><b>დღევანდელი ნაშთი აქ არ ჩანს</b><div class="muted">${old?'ბოლო მონაცემი: '+dayKa(old)+'. ':''}ახალი ამონაწერის შეტანის შემდეგ ნაშთიც განახლდება.</div></div><div><button class="btn sm amber" data-go="bank">ამონაწერი</button></div></div></div>`):''))}
+  else{const b=D.slice().sort((x,y)=>y.net-x.net)[0];add('თვეები',a(0,`<div class="rk">📅 თვეების მიხედვით</div>`)+a(1,`<h3 class="rh3">საუკეთესო: ${esc(kaM(b.m))} · ${gel(b.net)} მოგება</h3>`)+a(2,`<div class="rcard chart">${trendChart(R.ms,null)}</div>`)+(R.live?a(3,`<div class="rhint">${kaM(thisMonth())}: ${td} დღის მონაცემი, თვე ჯერ არ დასრულებულა.</div>`):''))}
   // 8 · how exact
   const todo=[];
-  if(est.length)todo.push(['warn','≈',`<b>საქონლის ღირებულება შეფასებულია: ${est.map(d=>kaM(d.m)).join(', ')}</b><div class="muted">ზუსტი მოგებისთვის ატვირთე Optimo-ს რეპორტი.</div>`,`<button class="btn sm amber" data-act="optFor" data-m="${est[est.length-1].m}">ატვირთვა</button>`]);
-  else if(A.sales)todo.push(['good','✓','<b>საქონლის ღირებულება ზუსტია</b><div class="muted">Optimo-ს რეპორტებიდან.</div>','']);
+  if(R.live){const now=new Date();todo.push(['info','⏱',`<b>მონაცემები: ${dayKa(today())}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}</b><div class="muted">${kaM(thisMonth())} ჯერ არ დასრულებულა, ციფრები კიდევ შეიცვლება.${lastTx?' ბოლო შეტანილი ხარჯი: '+dayKa(lastTx)+'.':''}</div>`,''])}
+  if(est.length){const reg=est.filter(d=>d.known!=null),opt=est.filter(d=>d.known==null);
+    if(reg.length){const S1=reg.reduce((s,d)=>s+d.sales,0),K=reg.reduce((s,d)=>s+Math.min(d.sales,d.known),0);todo.push(['warn','≈',`<b>საქონლის ღირებულება ნაწილობრივ შეფასებულია: ${reg.map(d=>kaM(d.m)).join(', ')}</b><div class="muted">გაყიდვების ${Math.floor(K/S1*100)}%-ის თვითღირებულება ცნობილია. დანარჩენი ${gel(S1-K)} (მიტანის საფასურის ჩათვლით) საშუალო პროცენტით ითვლება.</div>`,'<button class="btn sm amber" data-go="costs">ფასები</button>'])}
+    if(opt.length)todo.push(['warn','≈',`<b>საქონლის ღირებულება შეფასებულია: ${opt.map(d=>kaM(d.m)).join(', ')}</b><div class="muted">ზუსტი მოგებისთვის ატვირთე Optimo-ს რეპორტი.</div>`,`<button class="btn sm amber" data-act="optFor" data-m="${opt[opt.length-1].m}">ატვირთვა</button>`])}
+  else if(A.sales)todo.push(['good','✓','<b>საქონლის ღირებულება ზუსტია</b><div class="muted">ყველა გაყიდული ნივთის თვითღირებულება ცნობილია.</div>','']);
+  if(unpaid.length)todo.push(['warn','₾',`<b>${unpaid.length} შეკვეთა ჯერ გადაუხდელია: ${gel(unpaid.reduce((s,r)=>s+(+r.a||0),0))}</b><div class="muted">გაყიდვებში უკვე ითვლება.</div>`,'<button class="btn sm" data-go="orders">შეკვეთები</button>']);
   if(A.fixed)todo.push(['info','↻',`<b>${gel(A.fixed)} ფიქსირებული ხარჯი დაგეგმილი თანხაა</b><div class="muted">ბანკის ამონაწერის შეტანამდე.</div>`,'']);
   if(loanTot)todo.push(['info','🏗️',`<b>${gel(loanTot)} სესხიდან გადახდილი მოგებაში არ ითვლება</b>`,'<button class="btn sm" data-go="loan">სესხი</button>']);
   const noSales=D.filter(d=>!d.hasSales&&d.list.length);if(noSales.length)todo.push(['bad','!',`<b>გაყიდვები არ არის: ${noSales.map(d=>kaM(d.m)).join(', ')}</b>`,'<button class="btn sm" data-go="sales">გაყიდვები</button>']);
-  add('სიზუსტე',a(0,`<div class="rk">✅ რამდენად ზუსტია</div>`)+a(1,`<div class="alerts">${todo.map(([c,i,t,b])=>`<div class="alert ${c}"><span class="ic">${i}</span><div>${t}</div><div>${b}</div></div>`).join('')}</div>`)+a(2,`<div class="row" style="margin-top:22px;gap:10px;flex-wrap:wrap"><button class="btn amber" data-act="recapClose">დახურვა</button>${mode==='month'?'<button class="btn" data-act="recapMode" data-v="year">მთელი წელი →</button>':''}</div>`));
+  add('სიზუსტე',a(0,`<div class="rk">✅ რამდენად ზუსტია</div>`)+a(1,`<div class="alerts">${todo.map(([c,i,t,b])=>`<div class="alert ${c}"><span class="ic">${i}</span><div>${t}</div><div>${b}</div></div>`).join('')}</div>`)+a(2,`<div class="row" style="margin-top:22px;gap:10px;flex-wrap:wrap"><button class="btn amber" data-act="recapClose">დახურვა</button>${month?'<button class="btn" data-act="recapMode" data-v="year">მთელი წელი →</button>':''}</div>`));
   return out;
 }
 let REP=null;
 const REP_HUES=['#7c5cff','#2f80ff','#10b981','#f97316','#f59e0b','#ec4899','#0ea5e9','#22c55e'];
 function openRecap(mode,m){
-  mode=mode||'month';m=m||addMonth(thisMonth(),-1);const X=recapModel(mode,m);const slides=recapSlides(X);const last=addMonth(thisMonth(),-1);
+  const now=thisMonth(),last=addMonth(now,-1);mode=mode||'month';m=m||(metrics(now).orders?now:last);const X=recapModel(mode,m);const slides=recapSlides(X);const done=m===now?REP?.done||last:m;const tab=(v,k,t,on)=>`<button data-act="recapMode" data-v="${v}" ${k?`data-m="${k}"`:''} aria-pressed="${on}">${esc(t)}</button>`;
   $('#modalRoot').innerHTML=`<div class="rep" id="rep" role="dialog" aria-modal="true" aria-label="შეჯამება ${esc(X.R.label)}"><canvas id="repStars" aria-hidden="true"></canvas>
-   <div class="rep-top"><div class="rtog" role="group" aria-label="Period"><button data-act="recapMode" data-v="month" aria-pressed="${mode==='month'}">${esc(kaM(mode==='month'?m:last))}</button><button data-act="recapMode" data-v="year" aria-pressed="${mode==='year'}">მიმდინარე წელი</button></div><span class="spacer"></span><button class="rep-btn" data-act="recapClose" aria-label="Close">✕</button></div>
+   <div class="rep-top"><div class="rtog" role="group" aria-label="Period">${tab('month',now,'დღემდე',mode==='month'&&m===now)}${tab('month',done,kaM(done),mode==='month'&&m!==now)}${tab('year','',X.year+' წელი',mode==='year')}</div><span class="spacer"></span><button class="rep-btn" data-act="recapClose" aria-label="Close">✕</button></div>
    <div class="rep-bar">${slides.map(([t],i)=>`<button data-rep="${i}" aria-label="${i+1}: ${esc(t)}"><b></b></button>`).join('')}</div>
    <div class="rep-stage" id="repStage">${slides.map(([,h],i)=>`<section class="slide" data-i="${i}" style="--rh:${REP_HUES[i%REP_HUES.length]}"><div class="slide-in">${h}</div></section>`).join('')}</div>
    <div class="rep-foot"><button class="btn rep-back" id="repPrev">← უკან</button><span class="rep-count"><b id="repN">1</b> / ${slides.length} · <span id="repT"></span></span><button class="btn amber rep-next" id="repNext">შემდეგი →</button></div></div>`;
-  REP={mode,m,i:-1,n:slides.length,titles:slides.map(s=>s[0])};starfield($('#repStars'));
+  REP={mode,m,done,i:-1,n:slides.length,titles:slides.map(s=>s[0])};starfield($('#repStars'));
   document.querySelectorAll('#rep [data-act]').forEach(b=>b.onclick=e=>act(b.dataset.act,b,e));
   $('#repNext').onclick=()=>repGo(REP.i+1);$('#repPrev').onclick=()=>repGo(REP.i-1);
   document.querySelectorAll('#rep [data-rep]').forEach(b=>b.onclick=()=>repGo(+b.dataset.rep));
@@ -8378,7 +8497,7 @@ async function act(a,b){
   if(a==='psFilter'){S.prod.sf=b.dataset.v;S.prod.sfull=false;return render()}
   if(a==='psFull'){S.prod.sfull=true;return render()}
   if(a==='shipFromTx'){const t=S.tx.get(b.dataset.id);if(!t)return;const u=usdOfTx(t);return orderModal(null,{date:t.date,supplier:t.vendor||'',cur:'USD',fx:u?Math.round(t.gel/u*10000)/10000:fx(),linkTx:t.id,note:'Paid '+t.date+' · '+gel(t.gel,2)})}
-  if(a==='recapMode')return openRecap(b.dataset.v,REP?.mode==='month'?REP.m:undefined);
+  if(a==='recapMode')return openRecap(b.dataset.v,b.dataset.m||undefined);
   if(a==='optFor'){closeRecap();S.opt={stage:'upload',month:b.dataset.m};return go('products')}
   if(a==='filterCat'){S.filters.q=catLabel(b.dataset.cat);S.filters.all=false;return go('expenses')}
   if(a==='filterFixed'){S.filters.q='';S.filters.all=false;return go('expenses')}
@@ -8603,7 +8722,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-30-layout';
+const BUILD='2026-12-30-summary';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
