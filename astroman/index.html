@@ -3064,7 +3064,7 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 .rmHome .rmMain small{-webkit-line-clamp:1}
 #main .mgDash .rmHome .mgSectionHead{display:flex;align-items:center;justify-content:space-between}
 #main .mgDash .rmHome .mgTextBtn{margin:0!important}
-#main .mgDash .mgPlan{width:100%;padding-left:0!important;padding-right:0!important;min-height:34px;margin:0!important;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left}.mgPlan svg{vertical-align:-2px;opacity:.6}
+#main .mgDash .mgPlan{width:100%;padding-left:0!important;padding-right:0!important;min-height:34px;margin:0!important;align-items:center;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left}.mgPlan svg{vertical-align:-2px;opacity:.6}
 .rmPage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
 .rmPage>div{display:flex;flex-direction:column;gap:16px;min-width:0}
 .rmSec{display:flex;flex-direction:column;gap:8px;margin:0!important}.rmSec h2{margin:0 0 4px!important}.rmSec h2 small{color:var(--muted);font-weight:600;font-size:.8em}
@@ -3134,7 +3134,7 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2026-12-29-reminders"></script>
+<script src="push/rules.js?v=2026-12-29-reminders-2"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -8578,7 +8578,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-29-reminders';
+const BUILD='2026-12-29-reminders-2';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
