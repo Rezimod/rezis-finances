@@ -3028,6 +3028,68 @@ html,body,body *{touch-action:manipulation}
 .ovPicMiss{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fee2e2;color:#991b1b;border:1px solid #ef4444;font-weight:700;font-size:13px}
 .ovPicAdd{margin-top:8px}
 .ovPicAdd{width:100%;justify-content:center;border-style:dashed!important}
+
+/* ============ six-section menu, section tabs, reminders ============ */
+.app{grid-template-columns:212px minmax(0,1fr)}
+nav.menu button{position:relative;min-height:44px!important}
+nav.menu button[data-go="settings"]{margin-top:10px}
+.navN{font-style:normal;font-size:11.5px;font-weight:800;line-height:1;min-width:20px;padding:4px 6px;border-radius:999px;background:var(--c-no-bg);color:var(--c-no);text-align:center;margin-left:auto}
+.navN[hidden]{display:none!important}
+.hxIc{position:relative}.hxIc .navN,#tabbar .navN{position:absolute;top:-5px;right:-5px;margin:0;min-width:18px;padding:3px 5px;font-size:10.5px;background:var(--c-no);color:var(--surface)}
+.rail .footRow{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rail .footRow .hxIc{width:36px;height:36px}.rail .footRow span{margin-left:auto;font-size:11px;white-space:nowrap}.rail .footRow{gap:6px}.rail .foot{padding:10px!important}.rail .footRow .hxIc{width:34px!important;height:34px!important}
+.hx #topBell{display:grid}
+.hubTabs{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--surface-2);overflow-x:auto;scrollbar-width:none;min-width:0}
+.hubTabs[hidden]{display:none}.hubTabs::-webkit-scrollbar{display:none}
+.hubTabs button{flex:none;height:34px;padding:0 13px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.hubTabs button:hover{color:var(--ink)}
+.hubTabs button[aria-current="page"]{background:var(--surface);color:var(--iris);box-shadow:0 1px 3px rgba(20,10,60,.14)}
+.hubTabs button:focus-visible,.rmMain:focus-visible,.rmBtn:focus-visible,.moHub button:focus-visible,.moFoot button:focus-visible{outline:2px solid var(--iris);outline-offset:-2px}
+.moHub{grid-column:1/-1;padding:4px 0 12px}.moHub h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px}
+.moHub h3 .hxTile{width:32px;height:32px}
+.moHub>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#moreInner .moHub button,#moreInner .moFoot svg{flex:none;width:18px;height:18px}#moreInner .moFoot button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:4px 6px;border:0!important;border-radius:14px;background:var(--surface-2)!important;color:var(--ink);font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+#moreInner .moHub button[aria-current="page"]{background:var(--acc-bg)!important;color:var(--iris)!important}
+.moFoot{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:14px}
+#moreInner .moFoot svg{flex:none;width:18px;height:18px}#moreInner .moFoot button{background:transparent!important;color:var(--ink-2);font-size:12.5px}
+.rmRow{display:flex;align-items:stretch;gap:4px;border-radius:16px;background:var(--surface-2);min-width:0}
+.rmRow.bad{background:var(--c-no-bg)}.rmRow.warn{background:var(--c-new-bg)}
+.rmMain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 4px 11px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.rmMain>i{flex:none;display:grid;place-items:center;color:var(--ink-2)}.rmRow.bad .rmMain>i{color:var(--c-no)}.rmRow.warn .rmMain>i{color:var(--c-new)}
+.rmMain>span{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rmMain b{font-size:14px;font-weight:700;line-height:1.3;color:var(--ink)}
+.rmMain small{font-size:12.5px;line-height:1.35;color:var(--ink-2);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.rmBtn{flex:none;width:44px;min-height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink-2);cursor:pointer;border-radius:14px;transition:background .15s,color .15s}
+.rmBtn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.rmGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rmHome .rmMain small{-webkit-line-clamp:1}
+#main .mgDash .rmHome .mgSectionHead{display:flex;align-items:center;justify-content:space-between}
+#main .mgDash .rmHome .mgTextBtn{margin:0!important}
+#main .mgDash .mgPlan{width:100%;padding-left:0!important;padding-right:0!important;min-height:34px;margin:0!important;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left}.mgPlan svg{vertical-align:-2px;opacity:.6}
+.rmPage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
+.rmPage>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.rmSec{display:flex;flex-direction:column;gap:8px;margin:0!important}.rmSec h2{margin:0 0 4px!important}.rmSec h2 small{color:var(--muted);font-weight:600;font-size:.8em}
+.rmSec>.btn,.rmSec .row .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}.rmSec>.btn{align-self:flex-start;margin-top:4px}
+.rmSec .muted{font-size:13px;line-height:1.5}
+.rmOn{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c-done)}
+.rmTog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14px;cursor:pointer}.rmTog+.rmTog{border-top:1px solid var(--line)}
+.rmTog input{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line-2);position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
+.rmTog input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.rmTog input:checked{background:var(--iris)}.rmTog input:checked::after{transform:translateX(18px)}.rmTog input:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
+@media (min-width:861px){.hashub .hxPage b{display:none}.hashub .hxPage{flex:none}.hashub .hubTabs{margin-right:auto}}
+@media (min-width:861px) and (max-width:1180px){.app{grid-template-columns:72px minmax(0,1fr)}nav.menu button .navN{position:absolute;top:0;right:0;padding:3px 5px;min-width:18px}}
+@media (max-width:1099px){#main .mgDash .rmHome{order:0}}
+@media (max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .hx #topBell{display:none!important}
+ .hx{flex-wrap:wrap}.hubTabs{order:9;flex:0 0 100%}.hubTabs button{height:40px;flex:1 0 auto}
+ .hx.hx .hxDate{flex:1 1 0}
+ .modal .foot{max-width:none!important}
+ #tabbar button{position:relative}#tabbar .navN{top:3px;right:calc(50% - 25px)}
+ .rmGrid,.rmPage{grid-template-columns:minmax(0,1fr)}
+ .rmHome .rmRow:nth-child(4),.rmHome .rmMain small{display:none}.rmHome .rmGrid{gap:6px}.rmHome .rmMain{padding:8px 4px 8px 12px}.rmHome .rmMain b{font-size:13.5px}
+ #tabbar button[aria-current="page"]>svg{background:none!important}
+}
+@media (prefers-reduced-motion:reduce){.rmTog input,.rmTog input::after,.hubTabs button{transition:none}}
 </style>
 
 <div class="app">
@@ -3035,9 +3097,8 @@ html,body,body *{touch-action:manipulation}
     <div class="brand" data-go="overview" role="link" tabindex="0" title="Overview" aria-label="Astroman · go to Overview"><img class="lt" src="brand/astro-full-ondark-240.png" alt="Astroman"><img class="dk" src="brand/astro-full-onlight-240.png" alt="Astroman"><small>Mars</small></div>
     <nav class="menu" id="menu" aria-label="Sections"></nav>
     <div class="foot">
+      <div class="footRow"><button class="hxIc" id="topSync" data-act="reload" aria-label="განახლება" title="განახლება"></button><button class="hxIc" id="topTheme" aria-label="თემა" title="თემა"></button><span id="fxTxt">1 USD = 2.70 ₾</span></div>
       <div><span class="dot off" id="syncDot"></span><span id="syncTxt">Connecting…</span></div>
-      <div id="fxTxt">1 USD = 2.70 ₾</div>
-      <div>ალ. ყაზბეგის 17, თბილისი</div>
     </div>
   </aside>
   <div class="content">
@@ -3048,13 +3109,12 @@ html,body,body *{touch-action:manipulation}
         <button class="toptitle" id="topTitle" tabindex="-1" aria-hidden="true"><b></b><small></small></button>
         <span class="spacer"></span>
         <button class="hxIc" id="topSearch" aria-label="ძებნა" title="ძებნა (/)"></button>
-        <button class="hxIc" id="topRecap" data-act="recap" aria-label="შეჯამება" title="შეჯამება"></button>
-        <button class="hxIc" id="topTheme" aria-label="თემა" title="თემა"></button>
-        <button class="hxIc" id="topSync" data-act="reload" aria-label="განახლება" title="განახლება"></button>
-        <button class="hxAdd" id="topAdd" data-go="add" aria-label="ახალი ჩანაწერი" title="ახალი ჩანაწერი"></button>
+        <button class="hxIc" id="topBell" data-go="reminders" aria-label="შეხსენებები" title="შეხსენებები"></button>
+        <button class="hxAdd" id="topAdd" aria-label="დამატება" title="დამატება"></button>
       </div>
       <div class="hxSub">
         <div class="hxPage" id="hxPage"></div>
+        <nav class="hubTabs" id="hubTabs" aria-label="განყოფილების გვერდები" hidden></nav>
         <div class="hxDate" role="group" aria-label="თარიღი">
           <button class="hxStep" id="mPrev" aria-label="წინა"></button>
           <button class="hxPick" id="hxPick" aria-haspopup="dialog"></button>
@@ -3074,6 +3134,7 @@ html,body,body *{touch-action:manipulation}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
+<script src="push/rules.js?v=2026-12-29-reminders"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -3129,7 +3190,7 @@ const DEFAULT_RULES=[
  ['ხაზინ','gezi','Treasury'],['treasury','gezi','Treasury'],
 ];
 const IC={owner:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',orders:'M4 7h16l-1.5 11a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8zM8 7V5a4 4 0 0 1 8 0v2',tools:'M3 12V4h8l9 9-8 8zM7.5 7.5h.01',count:'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 14l2 2 4-4',store:'M3 9l1.2-5h15.6L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6',overview:'M3 13h4v8H3zM10 3h4v18h-4zM17 9h4v12h-4z',recap:'M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.4l-5.3 2.9 1.1-5.9L3.4 9.3l6-.8z',sales:'M3 17l6-6 4 4 8-8M15 7h6v6',products:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',expenses:'M4 6h16M4 12h16M4 18h10',bank:'M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5',pl:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',imports:'M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7',settings:'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 12h2M18 12h2M12 4v2M12 18v2',more:'M5 12h.01M12 12h.01M19 12h.01',optimo:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4',worth:'M12 3v9h9M12 3a9 9 0 1 0 9 9M14.5 3.4A9 9 0 0 1 20.6 9.5',loan:'M3 6h18v12H3zM12 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M6.5 9v6M17.5 9v6'};
-const PAGES=[{id:'overview',t:'Overview'},{id:'recap',t:'Recap'},{id:'sales',t:'Sales'},{id:'orders',t:'Orders'},{id:'products',t:'Products'},{id:'expenses',t:'Expenses'},{id:'bank',t:'Bank import'},{id:'pl',t:'Profit & loss'},{id:'imports',t:'Imports'},{id:'owner',t:'რეზის მოძრაობა'},{id:'loan',t:'Loan'},{id:'optimo',t:'Optimo'},{id:'store',t:'Store sales'},{id:'count',t:'Stock count'},{id:'tools',t:'Tools'},{id:'costs',t:'Missing costs'},{id:'worth',t:'Net worth'},{id:'settings',t:'Settings'}];
+const PAGES=[{id:'overview',t:'Overview'},{id:'reminders',t:'Reminders'},{id:'recap',t:'Recap'},{id:'sales',t:'Sales'},{id:'orders',t:'Orders'},{id:'products',t:'Products'},{id:'expenses',t:'Expenses'},{id:'bank',t:'Bank import'},{id:'pl',t:'Profit & loss'},{id:'imports',t:'Imports'},{id:'owner',t:'რეზის მოძრაობა'},{id:'loan',t:'Loan'},{id:'optimo',t:'Optimo'},{id:'store',t:'Store sales'},{id:'count',t:'Stock count'},{id:'tools',t:'Tools'},{id:'costs',t:'Missing costs'},{id:'worth',t:'Net worth'},{id:'settings',t:'Settings'}];
 const DEFAULT_FIXED=[
  {id:'rent',label:'Rent',cat:'rent',gel:1500,account:'bog',match:'',from:'2026-09'},
  {id:'accountant',label:'Accountant',cat:'accounting',gel:200,account:'bog',match:'',from:'2026-09'},
@@ -3441,8 +3502,8 @@ function vConnect(){
 async function connectBackend(c){
   S.backend=backendDB(c.u,c.k);S.db=S.backend;S.canWrite=true;S.mcp=null;
   const sub=(path,key)=>S.db.collection(path).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));if(S.loaded[key]&&(key==='pos'||key==='shift'))liveAlerts(key,S[key],m);const was=S.loaded[key];S[key]=m;S.loaded[key]=true;schedule();if(was&&(key==='pos'||key==='shift'||key==='catalog'))siteKick()});
-  sub('tx','tx');sub('sales','sales');sub('ships','ships');sub('rules','rules');sub('items','items');sub('itemsYear','itemsYear');sub('optimo','optimo');sub('loan','loan');sub('catalog','catalog');sub('counts','counts');sub('pos','pos');sub('shift','shift');sub('site','site');sub('bankin','bankin');sub('nw','nw');sub('corp','corp');
-  S.db.doc('cfg/main').onSnapshot(d=>{S.cfg=d.exists?{...d.data()}:{};S.loaded.cfg=true;$('#fxTxt').textContent='1 USD = '+fx().toFixed(2)+' ₾';schedule()});
+  sub('tx','tx');sub('sales','sales');sub('ships','ships');sub('rules','rules');sub('items','items');sub('itemsYear','itemsYear');sub('optimo','optimo');sub('loan','loan');sub('catalog','catalog');sub('counts','counts');sub('pos','pos');sub('shift','shift');sub('site','site');sub('bankin','bankin');sub('nw','nw');sub('corp','corp');sub('rem','rem');
+  S.db.doc('cfg/main').onSnapshot(d=>{S.cfg=d.exists?{...d.data()}:{};S.loaded.cfg=true;DAY_TARGET=+S.cfg.dayTarget||1000;$('#fxTxt').textContent='1 USD = '+fx().toFixed(2)+' ₾';schedule()});
   await S.backend.fromCache();
   try{await S.backend.load(true);S.backend.flush()}catch(e){if(e.code==='bad_key'){toast('Wrong secret key. Connect again.');S.view='connect';render();return}toast(errMsg(e));setConn(false,'Offline — showing saved copy')}
 }
@@ -3475,8 +3536,8 @@ async function boot(){
   if(user){try{const w=await user.can('data.write');if(w===false)S.canWrite=false}catch(e){}}
   if(!db){setConn(false,'Sign in to load data');S.loaded.none=true;render();return}
   const sub=(path,key)=>db.collection(path).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));S[key]=m;S.loaded[key]=true;setConn(true);schedule()},err=>{setConn(false,'Sync paused ('+err.code+')')});
-  sub('tx','tx');sub('sales','sales');sub('ships','ships');sub('rules','rules');sub('items','items');sub('itemsYear','itemsYear');sub('optimo','optimo');sub('loan','loan');sub('catalog','catalog');sub('counts','counts');sub('pos','pos');sub('shift','shift');sub('site','site');sub('bankin','bankin');sub('nw','nw');sub('corp','corp');
-  db.doc('cfg/main').onSnapshot(d=>{S.cfg=d.exists?{...d.data()}:{};S.loaded.cfg=true;$('#fxTxt').textContent='1 USD = '+fx().toFixed(2)+' ₾';schedule()},()=>{});
+  sub('tx','tx');sub('sales','sales');sub('ships','ships');sub('rules','rules');sub('items','items');sub('itemsYear','itemsYear');sub('optimo','optimo');sub('loan','loan');sub('catalog','catalog');sub('counts','counts');sub('pos','pos');sub('shift','shift');sub('site','site');sub('bankin','bankin');sub('nw','nw');sub('corp','corp');sub('rem','rem');
+  db.doc('cfg/main').onSnapshot(d=>{S.cfg=d.exists?{...d.data()}:{};S.loaded.cfg=true;DAY_TARGET=+S.cfg.dayTarget||1000;$('#fxTxt').textContent='1 USD = '+fx().toFixed(2)+' ₾';schedule()},()=>{});
 }
 function setConn(ok,txt){if(ok&&navigator.onLine===false){ok=false;txt='Offline · changes wait on this device'}$('#syncDot').className='dot'+(ok?'':' off');$('#syncTxt').textContent=txt||(ok?'Saved to cloud':'Offline');document.body.classList.toggle('netoff',!ok);$('#netPill').textContent=ok?'':txt||'Offline'}
 let rq=0;
@@ -3596,7 +3657,7 @@ function payOrdersPanel(){
  <div class="payt">${tile('👤','პირადი ანგ.',T.pa,T.p,'pers')}${tile('💵','ნაღდი',T.ca,T.c,'cash')}${tile('🛒','ყველა გაყიდვა',T.ta,T.n,'all')}</div>
  ${M?`<div class="paym">${kaM(S.month)}: 👤 <b class="num">${gel(M.pa)}</b> (${M.p}) · 💵 <b class="num">${gel(M.ca)}</b> (${M.c})</div>`:''}</section>`}
 
-const sectionKA={overview:'მთავარი',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება და ზარალი',imports:'იმპორტი',loan:'პროექტის სესხი',owner:'რეზის მოძრაობა',optimo:'Optimo',store:'მაღაზია',count:'ინვენტარიზაცია',tools:'ინსტრუმენტები',worth:'პირადი აქტივები',settings:'პარამეტრები',more:'სხვა',add:'ჩანაწერი'};
+const sectionKA={reminders:'შეხსენებები',costs:'თვითღირებულება',overview:'მთავარი',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება და ზარალი',imports:'იმპორტი',loan:'პროექტის სესხი',owner:'რეზის მოძრაობა',optimo:'Optimo',store:'მაღაზია',count:'ინვენტარიზაცია',tools:'ინსტრუმენტები',worth:'პირადი აქტივები',settings:'პარამეტრები',more:'სხვა',add:'ჩანაწერი'};
 const captionsKA={'Provisional result':'წინასწარი მოგება','Net profit':'წინასწარი მოგება','Gross profit':'მთლიანი მოგება','Gross margin %':'მარჟა %','Total revenue':'სულ შემოსავალი','Other income':'სხვა შემოსავალი','Sales (orders)':'გაყიდვები','Sales':'გაყიდვები','Running costs':'საოპერაციო ხარჯები','Taxes':'გადასახადები','Orders':'შეკვეთები','Average order':'საშუალო ჩეკი','Per day':'დღეში','Period':'პერიოდი','Month by month':'თვეების მიხედვით','Year to date':'წლის დასაწყისიდან','12 months':'12 თვე','All time':'სრული პერიოდი','Custom':'არჩევა','In the store':'მაღაზიაში','In the warehouse':'საწყობში','On the way':'გზაში','Total stock':'სულ მარაგი','Stock, prices & costs':'მარაგი და ფასი','Sales by month':'გაყიდვები თვეებით','Below zero':'უარყოფითი ნაშთი','In stock':'მარაგში','Out':'ამოწურული','No price':'ფასის გარეშე','No picture':'ფოტოს გარეშე','All products':'პროდუქციის სია','All':'ყველა','Profit & loss':'მოგება და ზარალი','Payment check':'ჩარიცხვები','Import from sheet':'ცხრილიდან დამატება','+ New order':'+ შეკვეთა','Open online orders':'ღია ონლაინ შეკვეთები','Sales by day':'გაყიდვები დღეების მიხედვით','How customers paid':'გადახდის მეთოდები','Latest entries':'ბოლო ჩანაწერები','Total spending':'ჯამური გასავალი','Stock & freight':'მარაგი და ტრანსპორტი','Import bank statement':'ამონაწერის დამატება','+ Expense':'+ ხარჯი','+ Loan entry':'+ პროექტის ჩანაწერი','Total loan':'მიღებული სესხი','Developers':'დეველოპერები','Other expenses':'სხვა გადახდები','Left':'დარჩენილი','Principal':'დაფარული ძირი','Interest':'პროცენტი','Money now':'ანგარიშების შეფასება','Needs attention':'შესამოწმებელი','Go deeper':'დეტალები','Sale prices':'ფასდაკლებები','Next order':'შემდეგი შესყიდვა','Payment methods':'გადახდის მეთოდები','Store sales':'მაღაზიის გაყიდვები','Orders to pay':'გადასახდელი','Waiting for a truck':'ელოდება გადაზიდვას','Trucks coming':'გადაზიდვები გზაში','Products':'პროდუქცია','Items sold':'გაყიდული ერთეული','Revenue':'შემოსავალი','Margin':'მარჟა','Total':'ჯამი','Product sales':'პროდუქციის გაყიდვები','Cost of goods sold':'გაყიდულის თვითღირებულება','Operating profit':'საოპერაციო მოგება','Total running costs':'საოპერაციო ხარჯები სულ','Provisional result¹':'წინასწარი მოგება¹','Estimated change · Astroman':'ფულის სავარაუდო ცვლილება','Net profit by month':'წინასწარი მოგება თვეების მიხედვით','Download Excel':'Excel-ის ჩამოტვირთვა','Owner draw':'რეზის გატანა','Owner money in':'რეზის შემოტანა','Date':'თარიღი','Amount':'თანხა','Customer':'მყიდველი','Product':'პროდუქტი','Payment':'გადახდა','Category':'კატეგორია','Save':'შენახვა','Cancel':'გაუქმება','Import a bank statement':'ამონაწერის დამატება','Total cash assets':'ფული ანგარიშებზე და ნაღდი','Add an expense':'ახალი ჩანაწერი','Edit expense':'ჩანაწერის შეცვლა','Stock count':'ინვენტარიზაცია','New arrivals':'ახალი','No cost':'თვითღირებულების გარეშე'};
 function improveView(main){
  const v=S.view,h=main.querySelector('.pagehead');
@@ -3643,10 +3704,10 @@ function renderShell(){
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.brand[data-go]'))e.target.click()});
   document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');
     if(!g){const ph=e.target.closest('.pagehead p');if(ph&&!e.target.closest('a,button')&&PHONE())ph.classList.toggle('open');return}
-    e.preventDefault();const tab=!!g.closest('#tabbar'),top=(tab&&g.dataset.go!=='add')||!!g.closest('#moreInner,#menu,.brand')||g.classList.contains('tbrand');if(tab)buzz();if(g.dataset.go==='more')return openMore();if(tab&&g.dataset.go==='add')return openActions();
+    e.preventDefault();const tab=!!g.closest('#tabbar'),top=(tab&&g.dataset.go!=='add')||!!g.closest('#moreInner,#menu,#hubTabs,#topBell,.brand')||g.classList.contains('tbrand');if(tab)buzz();if(g.dataset.go==='more')return openMore();if(tab&&g.dataset.go==='add')return openActions();
     if(tab&&g.dataset.go===S.view&&S.view!=='add')return window.scrollTo({top:0,behavior:'smooth'});
     closeMore(true);go(g.dataset.go,top?'tab':undefined)});
-  $('#topBack').onclick=()=>goBack();$('#topSearch').onclick=()=>openSearch();$('#topTitle').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  $('#topBack').onclick=()=>goBack();$('#topAdd').onclick=()=>openActions();$('#topSearch').onclick=()=>openSearch();$('#topTitle').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
   edgeBack();
   $('#moreSheet').addEventListener('click',e=>{if(e.target.id==='moreSheet')closeMore(true)});
   sheetDrag($('#moreInner'),()=>closeMore(true));pullToRefresh();
@@ -3679,6 +3740,7 @@ const ICO={phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A1
  tools:'M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z',
  worth:'M6 3h12l3 6-9 12L3 9zM3 9h18M9.5 3 12 9l2.5-6M12 9v12',
  settings:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
+ reminders:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',costs:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',snooze:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
  more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
  add:'M12 5v14M5 12h14',
  search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M21 21l-4.6-4.6',
@@ -3704,25 +3766,37 @@ const ICO={phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A1
  xc:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9l6 6M15 9l-6 6',cal2:'M4 6h16v14H4zM8 3v5M16 3v5M4 10h16',
  warehouse:'M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10',pie:'M12 3v9h9M12 3a9 9 0 1 0 9 9M14.5 3.4A9 9 0 0 1 20.6 9.5'
 };
-const HUE={overview:'#8b7bff',recap:'#ffc857',sales:'#3ddc97',orders:'#ff8fb1',products:'#ffb547',expenses:'#ff7a6b',bank:'#4c9bff',pl:'#5fc8ff',imports:'#2dd4bf',owner:'#c49bff',loan:'#f5a524',optimo:'#a8b8ff',store:'#38d9e8',count:'#9bdc5e',tools:'#94a3b8',worth:'#e879f9',settings:'#94a3b8',more:'#a8b8ff',add:'#6a8bff'};
+const HUE={reminders:'#ff8a5c',costs:'#ffb547',overview:'#8b7bff',recap:'#ffc857',sales:'#3ddc97',orders:'#ff8fb1',products:'#ffb547',expenses:'#ff7a6b',bank:'#4c9bff',pl:'#5fc8ff',imports:'#2dd4bf',owner:'#c49bff',loan:'#f5a524',optimo:'#a8b8ff',store:'#38d9e8',count:'#9bdc5e',tools:'#94a3b8',worth:'#e879f9',settings:'#94a3b8',more:'#a8b8ff',add:'#6a8bff'};
 const ico=(k,s=20)=>svg(ICO[k]||IC[k]||ICO.more,s);
 const tile=(k,s=18,h)=>`<i class="hxTile" style="--h:${h||HUE[k]||HUE.more}" aria-hidden="true">${ico(k,s)}</i>`;
-const NAV_SHORT={recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება',imports:'იმპორტი',owner:'რეზი',loan:'სესხი',optimo:'Optimo',store:'მაღაზია',count:'აღწერა',tools:'ხელსაწყო',worth:'აქტივები',settings:'პარამეტრი',overview:'მთავარი',more:'მენიუ'};
-const NAV_GROUPS=[['',['overview','recap','sales','orders','products','expenses','bank']],['ფინანსები',['pl','imports','owner','loan']],['მაღაზია',['optimo','store','count','tools']],['პირადი',['worth','settings']]];
+const NAV_SHORT={reminders:'საქმეები',costs:'ფასები',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება',imports:'იმპორტი',owner:'რეზი',loan:'სესხი',optimo:'Optimo',store:'მაღაზია',count:'აღწერა',tools:'ხელსაწყოები',worth:'აქტივები',settings:'პარამეტრები',overview:'მთავარი',more:'მენიუ'};
+// Six sections; the pages that belong together are tabs inside their section, in the header.
+const HUBS=[{id:'overview'},{id:'reminders'},{id:'orders'},{id:'sales',sub:['sales','store','recap']},{id:'products',sub:['products','count','imports','costs','optimo','tools']},{id:'pl',t:'ფინანსები',ic:'worth',sub:['pl','expenses','bank','owner','loan','worth']},{id:'settings'}];
+const hubOf=v=>HUBS.find(h=>h.id===v||(h.sub||[]).includes(v));
+const hubName=h=>h.t||sectionKA[h.id];
 function hxShell(){
-  const nb=(id,lab)=>`<button data-go="${id}" title="${esc(sectionKA[id]||lab)}">${tile(id)}<span>${esc(lab)}</span></button>`;
-  $('#menu').innerHTML=NAV_GROUPS.map(([g,ids],i)=>(i?`<div class="sep"></div><div class="grp">${g}</div>`:'')+ids.map(id=>nb(id,sectionKA[id])).join('')).join('');
-  $('#tabbar').innerHTML=['overview','orders','add','expenses','more'].map(id=>id==='add'?`<button data-go="add" aria-label="ახალი ჩანაწერი"><span class="plus">${ico('add',24)}</span></button>`:`<button data-go="${id}" aria-label="${NAV_SHORT[id]}">${ico(id,22)}<span>${NAV_SHORT[id]}</span></button>`).join('');
-  $('#moreInner').innerHTML='<div class="grab"></div>'+NAV_GROUPS.map(([g,ids])=>{const list=ids.filter(id=>!['overview','orders','expenses'].includes(id));return list.length?`<div class="hxGrp">${g||'მთავარი'}</div>`+list.map(id=>nb(id,NAV_SHORT[id])).join(''):''}).join('')+`<div class="hxGrp">აპი</div><button class="hxMx" onclick="document.getElementById('topTheme').click()">${tile('settings')}<span>თემა</span></button><button class="hxMx" onclick="document.getElementById('topSync').click()">${tile('tools')}<span>განახლება</span></button>`;
-  $('#topBack').innerHTML=ico('back',22);$('#topSearch').innerHTML=ico('search',20);$('#topRecap').innerHTML=ico('recap',20);$('#topSync').innerHTML=ico('sync',19);$('#topAdd').innerHTML=ico('add',20)+'<span>ჩანაწერი</span>';
+  const ti=h=>tile(h.ic||h.id);
+  $('#menu').innerHTML=HUBS.map(h=>`<button data-go="${h.id}" title="${esc(hubName(h))}">${ti(h)}<span>${esc(hubName(h))}</span><em class="navN num" data-n="${h.id}" hidden></em></button>`).join('');
+  $('#tabbar').innerHTML=['overview','orders','add','reminders','more'].map(id=>id==='add'?`<button data-go="add" aria-label="დამატება"><span class="plus">${ico('add',24)}</span></button>`:`<button data-go="${id}" aria-label="${NAV_SHORT[id]}">${ico(id,22)}<span>${NAV_SHORT[id]}</span><em class="navN num" data-n="${id}" hidden></em></button>`).join('');
+  $('#moreInner').innerHTML='<div class="grab"></div>'+HUBS.filter(h=>h.sub).map(h=>`<section class="moHub"><h3>${ti(h)}${esc(hubName(h))}</h3><div>${h.sub.map(id=>`<button data-go="${id}">${esc(NAV_SHORT[id])}</button>`).join('')}</div></section>`).join('')+`<div class="moFoot"><button data-go="settings">${ico('settings',18)}${esc(sectionKA.settings)}</button><button onclick="document.getElementById('topTheme').click()">${ico('moon',18)}თემა</button><button onclick="document.getElementById('topSync').click()">${ico('sync',18)}განახლება</button></div>`;
+  $('#topBack').innerHTML=ico('back',22);$('#topSearch').innerHTML=ico('search',20);$('#topBell').innerHTML=ico('reminders',20)+'<em class="navN num" data-n="reminders" hidden></em>';$('#topSync').innerHTML=ico('sync',18);$('#topAdd').innerHTML=ico('add',20)+'<span>დამატება</span>';
   $('#mPrev').innerHTML=ico('back',18);$('#mNext').innerHTML=ico('next',18);
 }
-const DATELESS=new Set(['settings','tools','add','connect','worth','loan','imports','count','store','owner','bank']);
+// counts on the menu: what needs doing, and orders that are late
+function navCounts(){
+  const L=remList(),n={reminders:L.filter(r=>r.lvl!=='info').length,orders:S.pos?[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)&&(o.day||'')<addDay(today(),-2)).length:0};
+  document.querySelectorAll('.navN').forEach(e=>{const v=n[e.dataset.n]||0;e.hidden=!v;e.textContent=v>99?'99+':v});
+  if(S.loaded.pos&&S.loaded.cfg&&navigator.setAppBadge)try{(n.reminders?navigator.setAppBadge(n.reminders):navigator.clearAppBadge()).catch(()=>{})}catch(e){}
+}
+const DATELESS=new Set(['reminders','costs','settings','tools','add','connect','worth','loan','imports','count','store','owner','bank']);
 function ovDay(){const m=S.month;return marsDate&&marsDate.startsWith(m)?marsDate:m===thisMonth()?today():m+'-'+String(daysIn(m)).padStart(2,'0')}
 const kaMs=m=>kaM(m).slice(0,3);
 function hxHead(){
   const v=S.view==='connect'?'overview':S.view;
-  $('#hxPage').innerHTML=tile(v,16)+`<b>${esc(sectionKA[v]||'')}</b>`;
+  const hub=hubOf(v),ht=$('#hubTabs'),multi=!!(hub&&hub.sub);
+  $('#hxPage').innerHTML=tile(multi&&hub.ic||hub&&hub.id||v,16)+`<b>${esc(multi?hubName(hub):sectionKA[v]||'')}</b>`;document.body.classList.toggle('hashub',multi);
+  ht.hidden=!multi;if(multi){ht.innerHTML=hub.sub.map(id=>`<button data-go="${id}" ${id===v?'aria-current="page"':''}>${esc(NAV_SHORT[id])}</button>`).join('');const c=ht.querySelector('[aria-current]');if(c&&ht.scrollWidth>ht.clientWidth)ht.scrollLeft=c.offsetLeft-(ht.clientWidth-c.offsetWidth)/2}
+  navCounts();
   $('#topTheme').innerHTML=ico(document.documentElement.dataset.theme==='light'?'moon':'sun',19);
   const box=$('.hxDate');box.hidden=DATELESS.has(v);if(box.hidden)return;
   const y=S.month.slice(0,4),yr=y===today().slice(0,4)?'':' '+y;let lab,end;
@@ -3831,9 +3905,9 @@ function edgeBack(){let x0=null,y0=0,dx=0,on=false;const m=$('#main');
 
 function render(){
   S.renderedOnce=true;S.mc=new Map();
-  document.querySelectorAll('#menu button,#tabbar button,#moreInner button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===S.view?'page':'false'));
-  if(!['overview','expenses','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
-  const v={owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,costs:vCosts,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
+  document.querySelectorAll('#menu button,#tabbar button,#moreInner button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(b.closest('#menu')?(hubOf(S.view)||{}).id:S.view)?'page':'false'));
+  if(!['overview','reminders','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
+  const v={reminders:vReminders,owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,costs:vCosts,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
   const main=$('#main');const y=window.scrollY;
   document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);document.body.dataset.view=S.view;main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main); emojiHeads(main); hxActions(main); hxHead();
   const anim=S.animate&&!reduced();main.classList.toggle('anim',anim);
@@ -4015,11 +4089,14 @@ function marsDayGross(day,M,virtual){
  if(monthUncovered<=.01)return {};
  return {value:day.a-known.cost-uncovered*Math.max(0,M.cogs-monthKnown.cost)/monthUncovered,estimated:true};
 }
-function marsGrossLine({value,estimated,loading}){
- const n=value==null?null:Math.round(value*100)/100;
- const hint=loading?'იტვირთება…':n==null?'თვითღირებულება აკლია':estimated?'შეფასება · გაყიდვები − საქონლის თვითღირებულება':'გაყიდვები − საქონლის თვითღირებულება';
- const display=loading?'—':n==null?'—':(estimated?'≈ ':'')+marsMoney(n);
- return `<details class="mgProfitBox"><summary class="mgProfit ${n==null||n===0?'neutral':n<0?'loss':''}"><span>მოგება</span><b class="num">${display}</b></summary><div class="mgProfitInfo">${hint}${!loading&&n!=null?'<br>საოპერაციო ხარჯები და გადასახადები არ აკლდება.':''}</div></details>`;
+// Goods margin (sales minus the cost of the goods); with `net` also what is left after running costs and taxes.
+// Estimated figures are rounded to the lari, so an estimate never looks exact to the tetri.
+function marsGrossLine({value,estimated,loading,net}){
+ const show=n=>loading||n==null?'—':(estimated?'≈ ':'')+marsMoney(estimated?Math.round(n):Math.round(n*100)/100);
+ const cls=n=>n==null||n===0?'neutral':n<0?'loss':'';
+ const why=loading?'იტვირთება…':value==null?'თვითღირებულება აკლია':(estimated?'≈ ნაწილი შეფასებულია: ზოგ პროდუქტს თვითღირებულება აკლია. ':'')+(net==null?'გაყიდვები − საქონლის თვითღირებულება. საოპერაციო ხარჯები და გადასახადები არ აკლდება.':'სუფთა = გაყიდვები − საქონელი − ხარჯები − გადასახადები, რაც Mars-ში უკვე ჩაწერილია.');
+ const both=net!=null&&value!=null;
+ return `<details class="mgProfitBox"><summary class="mgProfit ${cls(both?net:value)}"><span>${both?'სუფთა მოგება':'საქონლის მოგება'}</span><b class="num">${show(both?net:value)}</b></summary><div class="mgProfitInfo">${why}</div></details>${both?`<div class="mgGoalLine"><span>საქონლის მოგება</span><b class="num">${show(value)}</b></div>`:''}`;
 }
 function marsHomeOrderScope(X,focus,day){
  const scope=X.orders.filter(o=>!day||X.orderDay(o)===day);
@@ -4048,8 +4125,8 @@ function vOverview(){
  const X=marsModel(), {m,pm,M,P,d}=X, G=marsGlassBuild(X);
  const profitReady=['sales','cfg','pos','catalog','items','itemsYear'].every(k=>S.loaded[k]);
  const dayGross=profitReady?marsDayGross(X.day,M,!!S.sales.get(m)?.virtual):{loading:true};
- const monthGross=!profitReady?{loading:true}:M.missing?{}:{value:M.gross,estimated:M.est};
- const target=DAY_TARGET*daysIn(m), progress=Math.round(M.sales/target*100);
+ const monthGross=!profitReady?{loading:true}:M.missing?{}:{value:M.gross,estimated:M.est,net:M.net};
+ const target=Math.round(DAY_TARGET*daysIn(m)), progress=Math.round(M.sales/target*100);
  const {scope,visible,toPack,needsPay}=marsHomeOrderScope(X,marsOrderFocus,marsOrderDate);
  const countBy=[['all','აქტიური',scope],['late','2+ დღე',scope.filter(X.late)],['pack','შესაფუთი',scope.filter(toPack)],['pay','გადასახდელი',scope.filter(needsPay)]];
  const groups=[['violet','საოპერაციო',M.opex],['blue','მარაგი',M.stock],['gold','გადასახადები',M.tax]];
@@ -4081,13 +4158,7 @@ function vOverview(){
     <div class="mgMonthTop"><div><div class="mgSum num">${marsBig(M.sales)}</div>
     <div class="mgMonthPrev"><small>${X.cmpLab}</small> <b class="num">${marsMoney(X.cmp)}</b> ${marsBadge(M.sales,X.cmp)}</div></div>${marsOrbit(progress)}</div>
     ${marsGrossLine(monthGross)}
-    <div class="mgGoalLine"><span>თვის გეგმა</span><b class="num">${marsMoney(target)}</b></div>${m===thisMonth()&&M.sales>0?`<div class="mgGoalLine"><span>ამ ტემპით თვის ბოლოს</span><b class="num">≈ ${marsMoney(Math.round(M.sales/+today().slice(8)*daysIn(m)))}</b></div>`:''}
-   </article>
-   <article class="marsCard mgImport" data-mars="imports" role="link" tabindex="0">
-    ${section(TRUCK,'იმპორტი','teal')}
-    <div class="mgImportNum"><b class="mgSum num">${loaded('ships')?G.shipments.length:'—'}</b> <small>სატვირთო</small></div>
-    <div class="mgRoute">${['collecting','transit','customs'].map((k,i)=>`<span class="${G.stages[i]?'on':''}"><b class="num">${loaded('ships')?G.stages[i]:'—'}</b>${G.names[k]}</span>`).join('')}</div>
-    ${more('იმპორტი','data-mars="imports"')}
+    <button type="button" class="mgGoalLine mgPlan" data-act="rm_plan"><span>თვის გეგმა ${ico('edit',13)}</span><b class="num">${marsMoney(target)}</b></button>${m===thisMonth()&&M.sales>0?`<div class="mgGoalLine"><span>ამ ტემპით თვის ბოლოს</span><b class="num">≈ ${marsMoney(Math.round(M.sales/+today().slice(8)*daysIn(m)))}</b></div>`:''}
    </article>
   </div>${expCard('side')}
    <article class="marsCard mgTrend">
@@ -4104,6 +4175,7 @@ function vOverview(){
     ${more('სალარო','data-mars="shifts"')}
    </article>
   </aside><div class="mgRight">
+  ${remHome()}
   <article class="marsCard mgOrders" id="marsCurrent">
    <div class="mgSectionHead">${section(IC.orders,'მიმდინარე შეკვეთები','gold')}
     </div>
@@ -4154,7 +4226,7 @@ function bindMars(){
 }
 
 /* ---------- today, pace, calendar ---------- */
-const DAY_TARGET=1000;
+let DAY_TARGET=1000;   // cfg.dayTarget; set from the month plan on the home page
 const KA_DAYS=['კვირა','ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი'];
 const addDay=(d,k)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+k);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const dLong=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
@@ -6486,7 +6558,7 @@ const cpDue=o=>!o.paid&&o.due&&o.due<today();
 function cpRow(o){const M=cpMoney(o);const tags=[[o.paid?'ready':cpDue(o)?'late':'due',o.paid?'გადახდილი':cpDue(o)?'ვადა გავიდა':'გადაუხდელი'+(o.due?' · '+(+o.due.slice(8))+' '+kaMs(o.due.slice(0,7))+'-მდე':'')]];
   return `<button class="mgLi" data-act="cp_open" data-id="${esc(o.id)}">${liIcon('corp')}<span class="mgLiN"><b>${esc(o.client&&o.client.name||'კომპანია')}</b><small>${esc((+String(o.day).slice(8))+' '+kaMs(String(o.day).slice(0,7)))}${o.invoice?' · '+esc(o.invoice):''} · ${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([c,t])=>`<span class="marsOrderTag ${c}">${esc(t)}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}<small class="cpProfit">მოგება ${M.unk?'—':marsMoney(M.profit)}</small></b>${liGo}</button>`}
 function corpCard(m){
-  if(!S.loaded.corp)return '';const L=cpList(m);const sum=k=>L.reduce((a,o)=>a+(k(o)||0),0);
+  if(!S.loaded.corp)return '';const L=cpList(m);if(!L.length)return '';const sum=k=>L.reduce((a,o)=>a+(k(o)||0),0);
   const tot=sum(o=>+o.total),due=sum(o=>o.paid?0:+o.total),prof=sum(o=>cpMoney(o).profit);
   return `<article class="marsCard mgCorp" id="marsCorp">
    <div class="mgSectionHead"><h2>${marsGlassLabel(IC.owner,'კორპორატიული შეკვეთები','teal')}</h2><span class="mgContext">${kaM(m)} · მხოლოდ შენ ხედავ</span></div>
@@ -8240,7 +8312,7 @@ async function act(a,b){
   if(a==='sl_ch'){S.salesCh=S.salesCh===b.dataset.v&&b.classList.contains('slT')?'all':b.dataset.v;render();return}
   if(a==='oo_f'){ooF=b.dataset.v;render();return}
   if(a.startsWith('or_'))return ordersAct(a,b);
-  if(a.startsWith('cp_'))return corpAct(a,b);
+  if(a.startsWith('cp_'))return corpAct(a,b);if(a.startsWith('rm_'))return remAct(a,b);
   if(a==='nw_bank')return nwSaveBank();
   if(a==='nw_add')return nwModal(null,b.dataset.kind);
   if(a.startsWith('wc_'))return wcAct(a,b);
@@ -8304,6 +8376,100 @@ async function act(a,b){
   if(a==='saveFixed'){const f=readFixedForm().filter(x=>x.label);await saveCfg({fixed:f});return toast('Fixed costs saved · '+gel(f.reduce((s,x)=>s+(+x.gel||0),0))+' a month')}
   }catch(e){toast(errMsg(e))}
 }
+/* ============================== reminders ============================== */
+// push/rules.js decides what is due; this shows it, lets the owner tick off or postpone, keeps the owner's own reminders
+// and connects a phone. Records: rem/<id> {kind:'own'}, rem/snooze {map:{key:'YYYY-MM-DD'}}, rem/prefs {off:{group:1}},
+// rem/sub_<hash> {kind:'sub',sub} (a device that gets notifications) and rem/sent (written by the sender).
+const PUSH_URL='https://mars-reminders.vercel.app';
+const PUSH_KEY='BCigylBHYejNLFyMxfH3Yplu2ruqDsE_kbo0_WgGzPBylY_2BcIM_PpmC9vFimKoWqAO6Vup4ppmxzxcslmSPNI';
+const R_ICON={own:'reminders',orders:'orders',shop:'store',money:'coin',import:'truck',stock:'products'};
+const remData=()=>({pos:S.pos,shift:S.shift,catalog:S.catalog,tx:S.tx,corp:S.corp,loan:S.loan,ships:S.ships,nw:S.nw,rem:S.rem,cfg:S.cfg});
+const remReady=()=>!!window.MarsRem&&['pos','shift','catalog','tx','corp','loan','ships','nw','rem','cfg'].every(k=>S.loaded[k]);
+function remList(){if(!remReady())return [];if(S.mc.has('#rem'))return S.mc.get('#rem');const L=MarsRem.due(remData(),Date.now());S.mc.set('#rem',L);return L}
+const remRow=r=>`<div class="rmRow ${r.lvl}"><button class="rmMain" data-act="rm_go" data-k="${esc(r.k)}"><i aria-hidden="true">${ico(R_ICON[r.g],18)}</i><span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span></button><button class="rmBtn" data-act="${r.own||r.done?'rm_done':'rm_later'}" data-k="${esc(r.k)}" aria-label="${r.own||r.done?'შესრულდა':'ხვალ შემახსენე'}" title="${r.own||r.done?'შესრულდა':'ხვალ შემახსენე'}">${ico(r.own||r.done?'tick':'snooze',17)}</button></div>`;
+function remHome(){
+  if(!remReady())return '';const L=remList().filter(r=>r.lvl!=='info'),top=L.slice(0,4);
+  return `<article class="marsCard rmHome"><div class="mgSectionHead"><h2>${marsGlassLabel(ICO.reminders,'გასაკეთებელი','gold')}</h2>${L.length?`<button type="button" class="mgTextBtn" data-go="reminders">ყველა ${L.length} <span aria-hidden="true">›</span></button>`:''}</div>${top.length?`<div class="rmGrid">${top.map(remRow).join('')}</div>`:'<div class="marsEmpty">ყველაფერი რიგზეა</div>'}</article>`}
+function vReminders(){
+  if(!remReady())return loadingOr('<div class="panel empty">იტვირთება…</div>');
+  const L=remList(),own=MarsRem.own(remData()).filter(r=>!L.some(x=>x.own===r.id)),sn=(S.rem.get('snooze')||{}).map||{},hid=MarsRem.auto(remData(),Date.now()).filter(r=>sn[r.k]>today()).length;
+  const rep=Object.fromEntries(MarsRem.REPEAT),off=(S.rem.get('prefs')||{}).off||{};
+  const groups=MarsRem.GROUPS.map(([g,t])=>[t,L.filter(r=>r.g===g)]).filter(x=>x[1].length);
+  return `<div class="rmPage"><div>
+   ${groups.length?groups.map(([t,rows])=>`<section class="panel rmSec"><h2>${esc(t)} <small class="num">${rows.length}</small></h2>${rows.map(remRow).join('')}</section>`).join(''):'<section class="panel empty"><b>ყველაფერი რიგზეა</b>ახალი საქმე აქ გამოჩნდება.</section>'}
+   ${hid?`<button class="btn ghost" data-act="rm_back">გადადებული და შესრულებული: ${hid} · დაბრუნება</button>`:''}
+  </div><div>
+   <section class="panel rmSec"><h2>ჩემი შეხსენებები</h2>${own.length?own.map(r=>`<div class="rmRow"><button class="rmMain" data-act="rm_edit" data-id="${esc(r.id)}"><i aria-hidden="true">${ico('cal2',18)}</i><span><b>${esc(r.t)}</b><small>${MarsRem.dKa(r.at)}, ${esc(r.at.slice(11))}${r.rep?' · '+esc(rep[r.rep]):''}${r.note?' · '+esc(r.note):''}</small></span></button><button class="rmBtn" data-act="rm_donown" data-id="${esc(r.id)}" aria-label="შესრულდა" title="შესრულდა">${ico('tick',17)}</button></div>`).join(''):'<div class="muted">მაგალითად: „ბუღალტერთან დარეკვა“, ყოველთვე 10-ში.</div>'}
+    <button class="btn primary" data-act="rm_new">${ico('add',17)} ახალი შეხსენება</button></section>
+   ${remPhone()}
+   <section class="panel rmSec"><h2>რა შემახსენოს</h2>${MarsRem.GROUPS.filter(g=>g[0]!=='own').concat([['evening','საღამოს შეჯამება, 21:00']]).map(([g,t])=>`<label class="rmTog"><span>${esc(t)}</span><input type="checkbox" role="switch" data-rmoff="${g}" ${off[g]?'':'checked'}></label>`).join('')}</section>
+  </div></div>`}
+// ---- notifications on this device ----
+const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext;
+const subId=u=>'sub_'+hash(u);
+function remPhone(){
+  const n=[...S.rem.values()].filter(r=>r.kind==='sub').length,on=S.pushSub&&S.rem.has(subId(S.pushSub.endpoint));
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  const body=on?`<div class="rmOn">${ico('tick',17)} ამ მოწყობილობაზე ჩართულია</div><div class="row"><button class="btn" data-act="rm_test">სატესტო შეტყობინება</button><button class="btn ghost" data-act="rm_off">გამორთვა</button></div>`
+    :!pushCan()?`<div class="muted">${ios&&!STANDALONE?'iPhone-ზე ჯერ დააყენე Mars: Safari → გაზიარება → „Add to Home Screen“, გახსენი იქიდან და ჩართე აქ.':'ეს ბრაუზერი შეტყობინებებს ვერ იღებს.'}</div>`
+    :Notification.permission==='denied'?'<div class="muted">შეტყობინებები დაბლოკილია. ჩართე ტელეფონის ან ბრაუზერის პარამეტრებში.</div>'
+    :`<button class="btn primary" data-act="rm_on">${ico('reminders',17)} ჩართვა ამ მოწყობილობაზე</button>`;
+  return `<section class="panel rmSec"><h2>შეტყობინებები ტელეფონზე</h2><div class="muted">დილით საქმეების სია, საღამოს დღის შედეგი, სასწრაფო კი მაშინვე, ერთი საათის განმავლობაში. Mars შეიძლება დახურული იყოს.</div>${body}${n>(on?1:0)?`<div class="muted">დაკავშირებულია ${n} მოწყობილობა</div>`:''}</section>`}
+async function pushRead(){if(!pushCan())return;try{const g=await navigator.serviceWorker.ready;S.pushSub=await g.pushManager.getSubscription();if(S.view==='reminders')render()}catch(e){}}
+async function pushTest(){const c=readCreds();const r=await fetch(PUSH_URL+'/api/test',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+c.k},body:JSON.stringify({sub:S.pushSub})});if(!r.ok)throw {message:'შეტყობინება ვერ გაიგზავნა ('+r.status+')'}}
+async function pushOn(b){
+  b.disabled=true;
+  try{if(await Notification.requestPermission()!=='granted'){render();return}
+    const g=await navigator.serviceWorker.ready,raw=atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/'));
+    const s=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))});
+    S.pushSub=s;await S.db.doc('rem/'+subId(s.endpoint)).set({kind:'sub',sub:s.toJSON(),ua:navigator.userAgent.slice(0,120),at:new Date().toISOString()});
+    schedule();await pushTest();toast('ჩართულია')}
+  finally{if(b.isConnected)b.disabled=false}}
+// ---- actions ----
+async function remHide(k,until){const cur=(S.rem.get('snooze')||{}).map||{},t=today(),map={};Object.entries(cur).forEach(([a,d])=>{if(d>t)map[a]=d});map[k]=until;await S.db.doc('rem/snooze').set({map})}
+async function remDone(id){const r=S.rem.get(id);if(!r)return;const {id:_,...d}=r;
+  await S.db.doc('rem/'+id).set(d.rep?{...d,at:MarsRem.nextAt(d.at,d.rep,Date.now())}:{...d,doneAt:new Date().toISOString()});
+  toast(d.rep?'შესრულდა · შემდეგი '+MarsRem.dKa(MarsRem.nextAt(d.at,d.rep,Date.now())):'შესრულდა')}
+function remForm(id){
+  const r=id&&S.rem.get(id)||{},h=new Date().getHours()+1,at=r.at||(h>21?addDay(today(),1)+'T10:00':today()+'T'+String(Math.max(10,h)).padStart(2,'0')+':00');
+  modal(`<h3>${id?'შეხსენების შეცვლა':'ახალი შეხსენება'}</h3><div class="stack rmForm" data-id="${esc(id||'')}">
+   <label class="field"><span>რა შეგახსენო?</span><input class="input" id="rmT" maxlength="120" value="${esc(r.t||'')}"></label>
+   <div class="g3 grid"><label class="field"><span>თარიღი</span><input class="input" type="date" id="rmD" value="${at.slice(0,10)}"></label>
+   <label class="field"><span>საათი</span><select class="input" id="rmH">${Array.from({length:13},(_,i)=>String(i+10)+':00').map(x=>`<option ${x===at.slice(11)?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label class="field"><span>გამეორება</span><select class="input" id="rmR">${MarsRem.REPEAT.map(([k,t])=>`<option value="${k}" ${k===(r.rep||'')?'selected':''}>${t}</option>`).join('')}</select></label></div>
+   <label class="field"><span>შენიშვნა</span><input class="input" id="rmN" maxlength="200" value="${esc(r.note||'')}"></label></div>
+   <div class="foot">${id?'<button class="btn ghost" data-act="rm_del">წაშლა</button>':'<span></span>'}<button class="btn primary" data-act="rm_save">შენახვა</button></div>`);
+  if(!id)$('#rmT').focus()}
+function remStock(r){modal(`<h3>${esc(r.t)}</h3><div class="stack rmSec">${r.list.map(b=>{const x=S.catalog.get(String(b));if(!x)return '';const w=incBy().get(String(b));
+   return `<div class="rmRow"><button class="rmMain" data-act="rm_prod" data-b="${esc(b)}">${thumb(x)}<span><b>${esc(x.n)}</b><small>დარჩა ${fmt(availQ(x))}${w&&w.q?' · გზაში '+fmt(w.q):' · გზაში არ არის'}</small></span></button></div>`}).join('')}</div>`)}
+function remGo(r){
+  if(r.own)return remForm(r.own);
+  if(r.go==='order')return orderView(r.id);if(r.go==='corp')return cpView(r.id);if(r.go==='ship')return openShip(r.id);
+  if(r.list)return remStock(r);
+  if(r.go==='orders'){S.ord.homeFocus={focus:r.f,day:''};S.ord.tab='list';return go('orders','home-orders')}
+  go(r.go)}
+async function remAct(a,b){
+  const r=b.dataset.k&&remList().find(x=>x.k===b.dataset.k),id=b.dataset.id;
+  if(a==='rm_go')return r&&remGo(r);
+  if(a==='rm_prod')return catEditModal(b.dataset.b);
+  if(a==='rm_new')return remForm();if(a==='rm_edit')return remForm(id);
+  if(a==='rm_later'){await remHide(r.k,addDay(today(),1));return toast('ხვალ შეგახსენებ')}
+  if(a==='rm_done'){if(r.own)return remDone(r.own);await remHide(r.k,'9999');return toast('შესრულდა')}
+  if(a==='rm_donown')return remDone(id);
+  if(a==='rm_back')return S.db.doc('rem/snooze').set({map:{}});
+  if(a==='rm_save'||a==='rm_del'){const f=$('.rmForm').dataset.id;if(a==='rm_del'){closeModal();return delDoc('rem/'+f)}
+    const t=$('#rmT').value.trim(),d=$('#rmD').value;if(!t){$('#rmT').focus();return toast('ჩაწერე, რა შეგახსენო')}if(!d)return toast('აირჩიე თარიღი');
+    const rep=$('#rmR').value;await S.db.doc('rem/'+(f||uid('r'))).set({kind:'own',t,note:$('#rmN').value.trim(),at:d+'T'+$('#rmH').value,rep,createdAt:(f&&S.rem.get(f)||{}).createdAt||new Date().toISOString()});closeModal();return toast('შენახულია')}
+  if(a==='rm_on')return pushOn(b);
+  if(a==='rm_test'){b.disabled=true;try{await pushTest();toast('გაიგზავნა')}finally{b.disabled=false}return}
+  if(a==='rm_off'){const e=S.pushSub.endpoint;await S.pushSub.unsubscribe();S.pushSub=null;return delDoc('rem/'+subId(e))}
+  if(a==='rm_plan'){const n=daysIn(S.month);return modal(`<h3>თვის გეგმა</h3><label class="field"><span>გაყიდვები თვეში, ₾</span><input class="input num" id="rmPlan" inputmode="numeric" value="${Math.round(DAY_TARGET*n)}"></label><div class="foot"><span></span><button class="btn primary" data-act="rm_plansave">შენახვა</button></div>`)}
+  if(a==='rm_plansave'){const v=parseNum($('#rmPlan').value);if(!(v>0))return toast('ჩაწერე თანხა');await saveCfg({dayTarget:v/daysIn(S.month)});closeModal();return toast('გეგმა შენახულია')}
+}
+document.addEventListener('change',async e=>{const g=e.target.dataset&&e.target.dataset.rmoff;if(!g)return;const off={...((S.rem.get('prefs')||{}).off||{})};if(e.target.checked)delete off[g];else off[g]=1;await S.db.doc('rem/prefs').set({off})});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go==='reminders'&&S.db)go('reminders','tab')});
+addEventListener('load',()=>pushRead());
+
 /* ============================== search everything ============================== */
 const IC_SEARCH='M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-4.6-4.6';
 const norm=s=>String(s==null?'':s).toLowerCase();
@@ -8358,12 +8524,12 @@ function saleModal(key){const [mk,i]=key.split(':');const r=((S.sales.get(mk)||{
    <div class="foot"><button class="btn" data-close>Close</button><button class="btn primary" id="saleGo">Open ${mShort(mk)} in Sales</button></div>`);
   $('#saleGo').onclick=()=>{closeModal();S.month=mk;lsSet('af.month',mk);go('sales')}}
 /* ============================== + : quick actions ============================== */
-const QA=[['add','Expense',IC.expenses],['product','Product',IC.products],['order','Supplier order',IC.imports],['ship','Shipment','M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01'],['bank','Bank statement',IC.bank],['count','Stock count',IC.count],['search','Search',IC_SEARCH],['recap','Last month',IC.recap]];
+const QA=[['order_new','შეკვეთა',IC.orders],['add','ხარჯი',IC.expenses],['remind','შეხსენება',ICO.reminders],['product','პროდუქტი',IC.products],['order','მომწოდებელი',IC.imports],['ship','ტვირთი','M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01'],['corp','კორპორატიული',IC.owner],['bank','ამონაწერი',IC.bank]];
 function openActions(){closeMore();
-  modal(`<h3>New</h3><div class="qagrid">${QA.map(([k,t,ic])=>`<button class="qa" data-qa="${k}">${svg(ic,22)}<span>${t}</span></button>`).join('')}</div>`);
+  modal(`<h3>დამატება</h3><div class="qagrid">${QA.map(([k,t,ic])=>`<button class="qa" data-qa="${k}">${svg(ic,22)}<span>${t}</span></button>`).join('')}</div>`);
   $('#scrim .modal').classList.add('qam');
   document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{buzz();const k=b.dataset.qa;
-    if(k==='product')return catEditModal(null);if(k==='order')return orderModal(null);if(k==='ship')return shipModal();if(k==='search')return openSearch();
+    if(k==='remind')return remForm();if(k==='corp')return cpForm(null);if(k==='order_new'){closeModal();S.of=ofNew({});S.ord.tab='new';S.ord.homeFocus=null;return S.view==='orders'?render():go('orders')}if(k==='product')return catEditModal(null);if(k==='order')return orderModal(null);if(k==='ship')return shipModal();if(k==='search')return openSearch();
     closeModal();if(k==='recap')return openRecap('month');go(k)})}
 document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'');if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(tag)&&!e.target.isContentEditable)){if($('#srQ'))return;e.preventDefault();openSearch()}});
 /* ============================== fast start + offline ============================== */
@@ -8412,7 +8578,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-28-stock';
+const BUILD='2026-12-29-reminders';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

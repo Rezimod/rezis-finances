@@ -1,10 +1,10 @@
 // Mars: opens without internet. The page itself comes from the network when it answers within a few
 // seconds (so updates show up at once) and from the saved copy otherwise; fonts, libraries and
 // product pictures are kept after the first view. The data copy lives in IndexedDB, not here.
-const V = 'mars-v3';
+const V = 'mars-v4';
 const IMG = 'mars-img-v1';
 const IMG_MAX = 600;
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-180.png', './brand/astro-mark-160.png'];
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-180.png', './brand/astro-mark-160.png', './push/rules.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
@@ -58,3 +58,18 @@ async function trim(c) {
   if (keys.length <= IMG_MAX) return;
   for (const k of keys.slice(0, keys.length - IMG_MAX)) await c.delete(k);
 }
+
+// Reminders sent by push/api. A tap opens Mars on the Reminders page.
+self.addEventListener('push', e => {
+  let m = {}; try { m = e.data.json(); } catch (x) {}
+  if (self.navigator.setAppBadge && m.badge != null) self.navigator.setAppBadge(m.badge).catch(() => {});
+  e.waitUntil(self.registration.showNotification(m.title || 'Mars', { body: m.body || '', tag: m.tag, icon: './icon-192.png', badge: './icon-192.png' }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(all => {
+    const c = all.find(x => x.url.includes('/astroman/') && !x.url.includes('/astroman/store/'));
+    if (c) { c.postMessage({ go: 'reminders' }); return c.focus(); }
+    return self.clients.openWindow('./#reminders');
+  }));
+});

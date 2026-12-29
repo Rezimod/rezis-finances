@@ -31,11 +31,11 @@ const link = Buffer.from(JSON.stringify({ u: 'https://fake.backend.test/exec', k
 await page.goto('file://' + path.join(root, 'index.html') + '#connect=' + link);
 await page.waitForFunction(() => typeof S !== 'undefined' && S.pos && S.pos.size >= 1 && S.loaded.corp && S.sales && S.sales.size, null, { timeout: 30000 });
 const ev = (f, a) => page.evaluate(f, a ?? m);
-await ev(() => { S.animate = false; go('overview'); }); await page.waitForSelector('#marsCorp');
-check('main screen has the corporate orders card', /კორპორატიული შეკვეთები/.test(await page.textContent('#marsCorp')));
+await ev(() => { S.animate = false; go('overview'); }); await page.waitForSelector('.mgDash');
+check('no corporate card while the month has no corporate order', !(await page.$('#marsCorp')));
 
 // new order through the form: 60 bought for the order (typed name, own cost), 10 from the warehouse (catalog item)
-await page.click('#marsCorp [data-act="cp_new"]'); await page.waitForSelector('#cpName');
+await page.click('#topAdd'); await page.click('[data-qa="corp"]'); await page.waitForSelector('#cpName');
 await page.fill('#cpName', 'Test Company'); await page.fill('#cpTin', '123'); await page.fill('#cpInv', 'INV-1'); await page.fill('#cpDue', m + '-28'); await page.fill('#cpSup', 'Supplier X');
 const L = i => `#cpLines .cpLine[data-i="${i}"]`;
 await page.fill(L(0) + ' [data-k="n"]', 'Speaker projector special'); await page.fill(L(0) + ' [data-k="q"]', '60'); await page.fill(L(0) + ' [data-k="p"]', '75'); await page.fill(L(0) + ' [data-k="c"]', '38.3333');
