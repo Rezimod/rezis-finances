@@ -2473,7 +2473,7 @@ html,body,.content,#main{background:var(--bg)!important}
 #rep .rwf u i{position:absolute;top:0;bottom:0;border-radius:6px}
 #rep .alerts{margin-top:12px}
 #rep .rmonths>div{min-width:0;color:var(--ink-2)}#rep .rmonths b{color:var(--ink)}#rep .rcmp i{font-style:normal}#rep .rcmp i.down{color:var(--bad)}
-@media (max-width:560px){#rep .rmonths{gap:4px;margin-top:10px}#rep .alert{grid-template-columns:auto minmax(0,1fr);align-items:start}#rep .alert>div:nth-child(3){grid-column:2}#rep .rcard{padding:14px}#rep .rcmp>div{grid-template-columns:minmax(0,1fr) repeat(var(--n),68px);gap:5px}#rep .rcmp>div.h{font-size:11px}#rep .rcmp b{font-size:14px}}
+@media (max-width:560px){#rep .rmonths{gap:4px;margin-top:10px}#rep .alert{grid-template-columns:auto minmax(0,1fr);align-items:start}#rep .alert>div:nth-child(3){grid-column:2}#rep .rcard{padding:14px}#rep .rcmp>div{grid-template-columns:minmax(0,1fr) repeat(var(--n),68px);gap:5px}#rep .rcmp>div.h span{font-size:10.5px;letter-spacing:-.01em}#rep .rcmp b{font-size:14px}}
 @media (max-width:420px){#rep .rsplit{grid-template-columns:112px minmax(0,1fr)!important;gap:12px}#rep .rdonut{width:112px;height:112px}}
 #rep .rtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
 #rep .rtwo>div{border-radius:18px;padding:13px 14px;background:var(--surface);box-shadow:var(--app-sh);min-width:0}
@@ -4191,7 +4191,7 @@ function marsDayProfit(day,M,virtual,isToday){
  const monthly=M.list.filter(t=>t.auto!=='platform'&&['opex','tax'].includes(CAT[t.cat]?.g)&&fixedList().some(f=>fixedMatches(f,t))).reduce((a,t)=>a+(+t.gel||0),0);
  return {...G,net:G.value-monthly/daysIn(M.m)-(M.sales>0?(M.opex+M.tax-monthly)*day.a/M.sales:0)};
 }
-const DAY_NET_KA='ერთი დღის სუფთა მოგება შეფასებითია: იჯარა, ხელფასი და სხვა ყოველთვიური ხარჯი თვის დღეებზე თანაბრად იყოფა, დანარჩენი ხარჯი და გადასახადი კი გაყიდვების პროპორციულად.';
+const DAY_NET_KA='ერთი დღის სუფთა მოგება შეფასებითია: იჯარა, ხელფასი და სხვა ყოველთვიური ხარჯი დღეებზე თანაბრად იყოფა, დანარჩენი კი გაყიდვების მიხედვით.';
 // Two profits, named the same on every page: საოპერაციო = sales − cost of the goods; სუფთა = what is left after running costs
 // and taxes. Estimated figures are rounded to the lari, so an estimate never looks exact to the tetri.
 function marsProfits({value,estimated,loading,net,day}){
@@ -4253,7 +4253,7 @@ function vOverview(){
     ${MARS_PLANET}<i class="mgStar" aria-hidden="true"></i><div class="mgDayMain"><div class="mgSum mgDaySum num">${marsBig(X.day.a)}</div></div>
     ${marsProfits(dayProfit)}
     ${marsGlassSpark(d)}
-    <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(X.yesterday.a)}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>წინა თვის იგივე დღე <b class="num">${marsMoney(X.last.a)}</b></span></div>
+    <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(X.yesterday.a)}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>${+X.same.slice(8)} ${kaM(pm)} <b class="num">${marsMoney(X.last.a)}</b></span></div>
    </article>
    ${remHome()}
    <article class="marsCard mgSales">
