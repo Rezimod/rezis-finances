@@ -214,7 +214,7 @@ await page.fill('#ofQ', 'Vision'); await page.waitForSelector('#ofSug [data-act=
 await page.fill('[data-ofl="0"][data-k="p"]', '400'); await page.click('[data-act="or_save"]'); await page.waitForTimeout(900);
 const wo = [...store.values()].find(x => x.c === 'pos' && x.d.src === 'mars' && x.d.ch === 'wolt')?.d;
 const pr = await page.evaluate(id => { const o = S.pos.get(id); return { p: orderProfit(o).profit, note: priceNote(o.lines[0]) } }, wo && wo.id);
-check('Wolt sale at 400 for a 238 telescope: profit from 400 minus its cost 66', wo && wo.total === 400 && pr.p === 334 && pr.note.includes('catalog'), pr);
+check('Wolt sale at 400 for a 238 telescope: profit from 400 minus its cost 66', wo && wo.total === 400 && pr.p === 334 && pr.note.includes('კატალოგ'), pr);
 await page.evaluate(() => { S.of = ofNew({ ch: 'wolt' }); render() }); await page.waitForSelector('#ofQ');
 await page.fill('#ofQ', 'Vision'); await page.waitForSelector('#ofSug [data-act="or_add"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
 check('next Wolt order: the telescope comes at the last Wolt price', (await page.inputValue('[data-ofl="0"][data-k="p"]')) === '400');

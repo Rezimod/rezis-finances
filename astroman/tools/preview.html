@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Mars · forms on sample data</title>
+<style>body{margin:0;padding:14px;background:#8d89a3;font:14px/1.4 system-ui,sans-serif}.g{display:flex;flex-wrap:wrap;gap:14px}figure{margin:0}figcaption{color:#fff;font-weight:600;margin-bottom:5px}iframe{border:0;background:#fff;border-radius:14px;display:block}pre{background:#fff;padding:12px;border-radius:10px;white-space:pre-wrap}</style></head>
+<body><script src="preview-data.js"></script><script>
+// Every form and pop-up of Mars on made-up records, for looking at a change before it goes live. It never talks to a backend.
+//   preview.html?w=ship,order            those windows at phone size, side by side (width=, height=, theme=dark, ios=1, scroll=end)
+//   preview.html?check=1&width=390       opens every window and lists boxes that overlap, stick out or lose text
+//   preview.html?w=ship&old=<folder>/    before and after side by side
+//   preview.html?app=store&w=edit,close   the same for the till
+//   preview.html?base=<folder>/          the same with another copy of index.html (an older version, for a before picture)
+// It does not run on the live address: it would share the browser storage with the real app there.
+(() => {
+  const Q = new URLSearchParams(location.search), P = window.MARS_PREVIEW, say = t => { const p = document.createElement('pre'); p.textContent = t; document.body.appendChild(p); return p; };
+  if (/github\.io$/.test(location.hostname)) return say('Open this page from a local copy, not from the live address.');
+  const base = new URL(Q.get('base') || '../', location.href).href, reg = Q.get('app') === 'store', LIST = reg ? P.store : P.mars;
+  if (!Q.get('one') && !Q.get('checkone')) {
+    const W = +Q.get('width') || 390, H = +Q.get('height') || 844, u = new URL(location.href);
+    if (Q.get('check')) { u.searchParams.delete('check'); u.searchParams.set('checkone', '1'); }
+    const box = document.createElement('div'); box.className = 'g'; document.body.appendChild(box);
+    const list = Q.get('check') ? ['check'] : (Q.get('w') || 'ship').split(',').flatMap(k => Q.get('old') ? ['-' + k, k] : [k]);
+    list.forEach(k => { const v = new URL(u), was = k[0] === '-'; if (was) { k = k.slice(1); v.searchParams.set('base', Q.get('old')); } if (k !== 'check') { v.searchParams.set('one', k); v.searchParams.delete('w'); } const f = document.createElement('figure'); const d = LIST.find(x => x[0] === k); f.innerHTML = '<figcaption></figcaption>'; if (!Q.get('bare')) f.firstChild.textContent = (Q.get('old') ? was ? 'ადრე · ' : 'ახლა · ' : '') + (d && k !== 'check' ? d[1] : k); else f.firstChild.remove(); const i = document.createElement('iframe'); i.width = W; i.height = H; i.title = k; i.setAttribute('aria-hidden', 'true'); i.src = v; f.appendChild(i); box.appendChild(f); });
+    if (Q.get('check')) { const out = say('checking…'); out.style.columns = 3; document.body.prepend(out); addEventListener('message', e => { if (e.data && e.data.preview) out.textContent = e.data.preview; }); }
+    return;
+  }
+  const shim = `<base href="${base}${reg ? 'store/' : ''}"><script>(()=>{
+    const mem=new Map(),st={getItem:k=>mem.has(k)?mem.get(k):null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k),clear:()=>mem.clear(),key:i=>[...mem.keys()][i]||null,get length(){return mem.size}};
+    for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{value:st,configurable:true});
+    st.setItem('af.backend',JSON.stringify({u:'https://preview.invalid/exec',k:'k'}));st.setItem('pos.backend',JSON.stringify({u:'https://preview.invalid/exec',k:'k'}));st.setItem('pos.user',JSON.stringify({id:'u2',name:'მენეჯერი',admin:true}));st.setItem('pos.sugDay','x');st.setItem('pos.device','d');st.setItem('af.theme3',${JSON.stringify(Q.get('theme') === 'dark' ? 'dark' : 'light')});
+    const docs=new Map(MARS_DOCS.map(x=>[x.c+'/'+x.id,x]));window.PREVIEW_WRITES=[];
+    const real=window.fetch.bind(window),json=o=>Promise.resolve(new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}}));
+    window.fetch=(u,o)=>{u=String(u&&u.url||u);if(u.includes('preview.invalid')){const q=JSON.parse(o.body);
+      if(q.ops){q.ops.forEach(x=>{PREVIEW_WRITES.push(x);const k=x.c+'/'+x.id;if(x.op==='delete')docs.delete(k);else docs.set(k,{c:x.c,id:x.id,d:x.op==='patch'?{...(docs.get(k)||{}).d,...x.d}:x.d})});return json({ok:true,n:q.ops.length})}
+      if(q.action==='all'||q.action==='since'||q.action==='pos_since')return json({docs:[...docs.values()].filter(x=>q.action!=='pos_since'||['pos','shift','catalog'].includes(x.c)),keys:[...docs.keys()],at:Date.now(),pos:docs.get('cfg/main').d.pos});return json({error:'preview'})}
+      if(/index\\.html/.test(u))return Promise.reject(new Error('preview'));return real(u,o)};
+    if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('preview'));
+    history.replaceState=()=>{};history.pushState=()=>{};
+  })()<\/script>`.replace('MARS_DOCS', () => JSON.stringify(P.docs).replace(/</g, '\\u003c'));
+  // what an iPhone does to a date box that keeps its native look: a content-box as wide as its column, so the padding sticks out
+  const ios = Q.get('ios') ? `<style>input[type=date].iosbox{box-sizing:content-box!important;text-align:center}</style>` : '';
+  const boot = `<script>(${async function (Q, LIST) {
+    const wait = t => new Promise(r => setTimeout(r, t)), ready = async () => { for (let i = 0; i < 200; i++) { try { if (Q.app === 'store' ? P.loaded && P.cat.size : S.db && S.loaded && S.loaded.pos !== undefined && S.catalog.size && S.ships.size) return; } catch (e) { } await wait(60); } };
+    window.actDeep = k => { const b = document.createElement('button'); b.dataset.k = k; act('deeper', b); };
+    await ready(); await wait(500);
+    const open = async w => { try { if (Q.app !== 'store') closePicker(); closeModal(); } catch (e) { } document.querySelectorAll('.scrim.out').forEach(x => x.remove()); (0, eval)(w[2]); await wait(w[3] || w[0] === 'dates' ? 900 : 420); if (Q.ios) document.querySelectorAll('input[type=date].input').forEach(e => { if (getComputedStyle(e).appearance !== 'none') e.classList.add('iosbox'); }); };
+    if (Q.one) { const w = LIST.find(x => x[0] === Q.one); if (w) await open(w); const m = document.querySelector(w && w[3] ? 'html' : '#modalRoot .modal,#pick .pkSheet'); if (m && Q.scroll) { if (w[3]) window.scrollTo(0, Q.scroll === 'end' ? 1e5 : +Q.scroll); else m.scrollTop = Q.scroll === 'end' ? 1e5 : +Q.scroll; } if (document.activeElement) document.activeElement.blur(); return; }
+    const out = [], name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]) + ' "' + (e.closest('.field')?.querySelector('span')?.textContent || e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 28) + '"';
+    for (const w of LIST) {
+      const bad = [];
+      try { await open(w); } catch (e) { out.push(w[0] + ': ERROR ' + e.message); continue; }
+      const root = document.querySelector(w[3] ? '.oForm,#main .grid.g3' : '#modalRoot .modal,#pick .pkSheet'); if (!root) { out.push(w[0] + ': did not open'); continue; }
+      const R = root.getBoundingClientRect(), vis = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden],.srres,.scrollx,.tablewrap,datalist'); };
+      if (root.scrollWidth > root.clientWidth + 1) bad.push('scrolls sideways by ' + (root.scrollWidth - root.clientWidth));
+      const box = [...root.querySelectorAll('input:not([type=hidden]),select,textarea,button,.field>span,.chip,.wLi>b,.wLi>.num,h3,h4')].filter(vis);
+      box.forEach(e => { const r = e.getBoundingClientRect(); if (r.left < R.left - 1 || r.right > R.right + 1) bad.push('sticks out: ' + name(e)); if (e.matches('button,.field>span,h3,h4,.chip') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible') bad.push('text cut: ' + name(e)); });
+      const inp = box.filter(e => e.matches('input,select,textarea,button') && !e.closest('.foot,.ovFt,.oeFt,.mtop,.oeX'));
+      for (let i = 0; i < inp.length; i++) for (let j = i + 1; j < inp.length; j++) { const a = inp[i], b = inp[j]; if (a.contains(b) || b.contains(a)) continue; const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); const ox = Math.min(x.right, y.right) - Math.max(x.left, y.left), oy = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (ox > 1.5 && oy > 1.5) bad.push('overlap: ' + name(a) + ' × ' + name(b)); }
+      root.querySelectorAll('.fg,.formgrid').forEach(g => { const rows = {}; [...g.children].filter(vis).forEach(c => { const f = c.querySelector('.input'); if (!f) return; const r = f.getBoundingClientRect(), k = Math.round(c.getBoundingClientRect().bottom); (rows[k] = rows[k] || []).push([Math.round(r.top), Math.round(r.height), name(f)]); }); Object.values(rows).forEach(a => { if (a.some(z => Math.abs(z[0] - a[0][0]) > 1 || Math.abs(z[1] - a[0][1]) > 1)) bad.push('not level: ' + a.map(z => z[2] + ' ' + z[0] + '/' + z[1]).join(', ')); }); });
+      const small = box.filter(e => e.matches('input,select,textarea') && innerWidth < 861 && !/checkbox|radio/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16); if (small.length) bad.push('field text under 16px: ' + name(small[0]));
+      const fonts = new Set([...root.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => getComputedStyle(e).fontFamily.split(',')[0])); if (fonts.size > 1) bad.push('fonts: ' + [...fonts].join(' | '));
+      const en = [...root.querySelectorAll('h3,h4,.field>span,button,p,small,.hint,option')].filter(e => !e.children.length && /^[A-Za-z][a-z]+( [a-z]+)+/.test(e.textContent.trim())).map(e => e.textContent.trim().slice(0, 40)); if (en.length) bad.push('English: ' + [...new Set(en)].slice(0, 4).join(' | '));
+      out.push((bad.length ? 'FAIL ' : 'ok   ') + w[0] + (bad.length ? '\n       ' + [...new Set(bad)].slice(0, 8).join('\n       ') : ''));
+      parent.postMessage({ preview: out.join('\n') + '\n…' }, '*');
+    }
+    parent.postMessage({ preview: innerWidth + 'px · ' + out.length + ' windows\n' + out.join('\n') + '\nDONE' }, '*');
+  }})(${JSON.stringify(Object.fromEntries(Q))},${JSON.stringify(LIST)})<\/script>`;
+  fetch(base + (reg ? 'store/' : '') + 'index.html').then(r => r.text()).then(t => {
+    t = t.replace('<head>', () => '<head>' + shim).replace(/<\/body>|$/, m => ios + boot + m);
+    document.open(); document.write(t); document.close();
+  }).catch(e => say('Could not load index.html: ' + e.message));
+})();
+</script></body></html>
