@@ -559,6 +559,35 @@ html,body,body *{touch-action:manipulation}
 .omapBig.z{cursor:zoom-out}.omapBig.z img{max-height:none;max-width:none;width:max(100%,900px)}
 .omapCap{text-align:center;margin-top:10px;font-size:15px}
 .omapNav{display:flex;gap:6px;justify-content:center;margin-top:10px}
+/* ================= windows: same clear boxes and one font as in Mars ================= */
+.modal{--f-num:var(--f-ui);--fl:color-mix(in srgb,var(--ink) 34%,var(--surface));border-radius:22px}
+.mh{padding:16px 16px 14px 22px;gap:12px}.mh>span:first-child{display:none}.mh h3{text-align:left;font-size:19px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.mh .x{width:40px;height:40px;border-radius:50%;flex:none;font-size:15px;color:var(--ink-2)}.mh .x:hover{background:var(--line)}
+.mb{padding:20px 22px 22px;gap:16px}.mb p{margin:0;font-size:14.5px;line-height:1.5}
+.modal .field,.dlg .field{gap:6px;min-width:0}.modal .field>span,.dlg .field>span{font-size:13px;line-height:1.3}
+.modal .input,.dlg .input{font-family:var(--f-ui);font-size:16px;font-weight:500;min-height:48px;padding:10px 14px;border-color:var(--fl,color-mix(in srgb,var(--ink) 34%,var(--surface)))}
+.modal .input::placeholder,.dlg .input::placeholder{color:var(--muted);opacity:.85;font-weight:400}
+.modal select.input{-webkit-appearance:none;appearance:none;padding-right:38px;text-overflow:ellipsis;background-repeat:no-repeat;background-position:right 13px center;background-size:15px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7590' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+.modal textarea.input{min-height:96px;line-height:1.45}
+.mg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:end}.mg2>.w2{grid-column:1/-1}
+.modal .row{flex-wrap:wrap}.modal .row .btn{min-height:48px}.modal .row .btn.big{min-height:54px;font-size:16px;padding:12px 20px}.modal .row:has(>.btn.big)>.btn{min-height:54px}.modal .btn.small{min-height:40px;font-size:13.5px}
+.modal .btn.danger:not(.ghost){background:var(--bad-bg)}
+.modal .cashrow{border-width:2px;border-radius:14px}.modal .cashrow input{min-width:0;font-weight:700;font-size:24px;min-height:56px}.modal .cashrow button:disabled{color:var(--ink-2);opacity:1}
+.modal .kv{border-radius:14px}.modal .kv div{padding:11px 14px;font-size:14.5px;line-height:1.4}.modal .kv .num{font-weight:600;white-space:nowrap}.modal .kv div>span:first-child{min-width:0;overflow-wrap:anywhere}.modal .kv div.sum{font-size:16px}
+.modal .orow{padding:12px 14px;border-radius:14px;gap:12px;font-size:14px}.modal .orow .d{font-size:13px;line-height:1.4;margin-top:2px}.modal .orow>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.modal .bye h2{font-size:21px;line-height:1.35}.modal .bye .muted{font-size:14.5px;line-height:1.5}
+.modal .fn button{font-size:13.5px;line-height:1.3}
+.oedit{display:grid;gap:20px}.oedit h4{margin:0 0 10px;font-size:15px}
+.oedit .lns{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.oedit .lnr{grid-template-columns:minmax(0,1fr) 92px 128px;gap:12px;align-items:end;margin:0;padding:14px}.oedit .lnr+.lnr{border-top:1px solid var(--line)}.oedit .lnr>b{align-self:center;font-weight:600;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.oedit .tot{display:flex;align-items:baseline;justify-content:space-between;padding:13px 16px;border-radius:14px;background:#EEF3FF}.oedit .tot b{font-size:20px}
+.oedit .acts{display:flex;gap:10px;justify-content:flex-end}.oedit .acts .btn{min-height:50px}.oedit .dlerr:empty{display:none}
+@media (max-width:600px){
+  .scrim{padding:10px}.modal{max-height:calc(100dvh - 20px)}.mh{padding:14px 12px 12px 18px}.mb{padding:16px 18px 18px}
+  .oedit .mg2{grid-template-columns:minmax(0,1fr)}.modal .row>.btn:not(.small){flex:1 1 auto}.modal .row>.spacer{display:none}
+  .oedit .lnr{grid-template-columns:repeat(2,minmax(0,1fr))}.oedit .lnr>b{grid-column:1/-1}
+  .oedit .acts .btn{flex:1}.modal .orow{grid-template-columns:minmax(0,1fr) auto}.modal .orow .t{grid-column:1/-1;font-size:13px;color:var(--ink-2)}.modal .orow>span:nth-child(2){grid-column:1}
+}
 </style>
 </head>
 <body>
@@ -1233,11 +1262,12 @@ function dlUpdate(id,ch,msg){const o=P.pos.get(id);if(!o)return;const at=new Dat
 function dlEditModal(o){
   const L=o.lines.map(l=>({...l}));
   const draw=()=>{const sub=L.reduce((a,l)=>a+(+l.q||0)*(+l.p||0)-(+l.d||0),0);const fee=Math.max(0,parseFloat($('#deFee')?$('#deFee').value:o.ship)||0);const t=$('#deTot');if(t)t.textContent=gel(r2(sub+fee),2)};
-  modal('შეკვეთის რედაქტირება · №'+(o.no||''),`<div class="oedit"><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>სახელი</span><input class="input" id="deName" value="${esc(o.dl.name||'')}"></label><label class="field"><span>ტელეფონი</span><input class="input num" id="dePh" value="${esc(fmtPhone(o.dl.phone))}"></label></div>
-   <label class="field" style="margin-top:8px"><span>მისამართი</span><input class="input" id="deAddr" value="${esc(o.dl.addr||'')}"></label>
-   <div class="field" style="margin-top:10px"><span>პროდუქტი · რაოდ. · ფასი ₾</span>${L.map((l,i)=>`<div class="lnr"><span>${esc(l.n)}</span><input class="input num" data-de="${i}" data-k="q" value="${l.q}" inputmode="numeric"><input class="input num" data-de="${i}" data-k="p" value="${l.p}" inputmode="decimal"><span></span></div>`).join('')}</div>
-   <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>მიწოდება ₾</span><input class="input num" id="deFee" value="${o.ship||0}" inputmode="decimal"></label><label class="field"><span>გადახდა</span><select class="input" id="dePay">${PAY.map(([k,t])=>`<option value="${k}" ${o.pay===k?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
-   <div class="row" style="margin-top:12px"><b>სულ: <span id="deTot" class="num"></span></b><span class="spacer"></span><button class="btn" data-close>უკან</button><button class="btn primary" id="deGo">შენახვა</button></div><div class="dlerr" id="deErr"></div></div>`);
+  modal('შეკვეთის რედაქტირება · №'+(o.no||''),`<div class="oedit"><section><h4>კლიენტი</h4><div class="mg2"><label class="field"><span>სახელი</span><input class="input" id="deName" value="${esc(o.dl.name||'')}"></label><label class="field"><span>ტელეფონი</span><input class="input num" id="dePh" inputmode="tel" value="${esc(fmtPhone(o.dl.phone))}"></label>
+   <label class="field w2"><span>მისამართი</span><input class="input" id="deAddr" value="${esc(o.dl.addr||'')}"></label></div></section>
+   <section><h4>პროდუქტები</h4><div class="lns">${L.map((l,i)=>`<div class="lnr"><b>${esc(l.n)}</b><label class="field"><span>რაოდენობა</span><input class="input num" data-de="${i}" data-k="q" value="${l.q}" inputmode="numeric"></label><label class="field"><span>ფასი ₾</span><input class="input num" data-de="${i}" data-k="p" value="${l.p}" inputmode="decimal"></label></div>`).join('')}</div></section>
+   <section><h4>თანხა</h4><div class="mg2"><label class="field"><span>მიწოდება ₾</span><input class="input num" id="deFee" value="${o.ship||0}" inputmode="decimal"></label><label class="field"><span>გადახდა</span><select class="input" id="dePay">${PAY.map(([k,t])=>`<option value="${k}" ${o.pay===k?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div></section>
+   <div class="tot"><span>სულ</span><b id="deTot" class="num"></b></div><div class="dlerr" id="deErr"></div>
+   <div class="acts"><button class="btn" data-close>უკან</button><button class="btn primary" id="deGo">შენახვა</button></div></div>`);
   draw();document.querySelectorAll('[data-de]').forEach(el=>el.oninput=()=>{L[+el.dataset.de][el.dataset.k]=el.value.replace(',','.');draw()});$('#deFee').oninput=draw;
   $('#deGo').onclick=()=>{const ph=normPhone($('#dePh').value);if($('#dePh').value.trim()&&!ph){$('#deErr').textContent='ტელეფონი არ არის სწორი';return}
     if(L.some(l=>!(+l.q>0)||!(+l.p>=0))){$('#deErr').textContent='რაოდენობა და ფასი შეამოწმე';return}
@@ -1258,7 +1288,7 @@ async function dlAct(a,b){
   if(a==='dlPic'&&o){if(selecting())return true;prodPicModal(o,+b.dataset.i);return true}
   if(a==='dlPaid'&&o){dlUpdate(id,{paid:true},'გადახდა მონიშნულია');return true}
   if(a==='dlCopy'&&o){const t=courierText(o);try{await navigator.clipboard.writeText(t);toast('დაკოპირდა — ჩასვი კურიერთან')}catch(e){modal('კურიერისთვის',`<textarea class="input" style="min-height:140px">${esc(t)}</textarea>`)}return true}
-  if(a==='dlVoid'&&o){modal('შეკვეთის გაუქმება',`<p>№${o.no||''} · ${esc(o.dl.name)} · ${gel(o.total,2)} გაუქმდება და მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="dvw" placeholder="მაგ. კლიენტმა გააუქმა, ვერ დავუკავშირდით…"></label><div class="row"><button class="btn danger" id="dvwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);$('#dvw').focus();
+  if(a==='dlVoid'&&o){modal('შეკვეთის გაუქმება',`<p>№${o.no||''} · ${esc(o.dl.name)} · ${gel(o.total,2)} გაუქმდება და მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="dvw" placeholder="მაგ. კლიენტმა გააუქმა"></label><div class="row"><button class="btn danger" id="dvwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);$('#dvw').focus();
     $('#dvwGo').onclick=()=>{const w=$('#dvw').value.trim();if(!w){$('#dvw').focus();return}push('pos',o.id,{...o,status:'void',voidAt:new Date().toISOString(),voidBy:P.user,voidWhy:w});closeModal();render();toast('გაუქმებულია')};return true}
   return false;
 }
@@ -1392,7 +1422,7 @@ function shiftCloseModal(force,ordersOk){
   modal('ცვლის დასრულება',`<div class="kv">${kvRows(sh,S)}</div>
    <p style="margin:0">დათვალე ნაღდი ფული სალაროში და ჩაწერე:</p><div class="cashrow"><input id="cc" inputmode="decimal" placeholder="${fmt(S.cashExpected,2)}"><button id="ccExp">მოსალოდნელი</button></div>
    <div id="ccDiff" class="muted small"></div>
-   <div id="ccWarn" class="cashWarn" hidden><b>⚠️ ნაღდი ფული არ ემთხვევა!</b><span>ეს სხვაობა მენეჯერს წითლად გამოუჩნდება. ჩაწერე რატომ:</span><input class="input" id="ccWhy" placeholder="მაგ. ხურდა დავუბრუნე, კურიერს მივეცი…"></div>
+   <div id="ccWarn" class="cashWarn" hidden><b>⚠️ ნაღდი ფული არ ემთხვევა!</b><span>ეს სხვაობა მენეჯერს წითლად გამოუჩნდება. ჩაწერე რატომ:</span><input class="input" id="ccWhy" placeholder="მაგ. კურიერს მივეცი"></div>
    <div class="row"><button class="btn primary big" id="ccGo" style="flex:1">ცვლის დასრულება</button><button class="btn" data-close>უკან</button></div>`,true);
   const inp=$('#cc');inp.focus();const diff=()=>{const v=parseFloat(inp.value),el=$('#ccDiff'),bad=isFinite(v)&&Math.abs(v-S.cashExpected)>=0.005;el.textContent=isFinite(v)?(bad?'სხვაობა: '+(v>S.cashExpected?'+':'−')+gel(Math.abs(v-S.cashExpected),2):'ემთხვევა მოსალოდნელს'):'';el.className=bad?'cashBadTxt':'muted small';if(!bad)$('#ccWarn').hidden=true};inp.oninput=diff;
   $('#ccExp').onclick=()=>{inp.value=fmt(S.cashExpected,2).replace(/,/g,'');diff()};
@@ -1428,7 +1458,7 @@ function orderView(id){
    <div style="margin:6px 0">${chTag(chOf(o))}${o.dl?` <b>${esc(o.dl.name)}</b> · ${esc(fmtPhone(o.dl.phone))} · 📍 ${esc(o.dl.addr)}`:''}</div><div class="muted small">${dtShort(o.at)} · ${esc(o.user.name)}${o.note?' · '+esc(o.note):''}${o.status==='void'?' · <b style="color:var(--bad)">გაუქმებულია</b> '+esc(o.voidWhy||''):''}</div>
    <div class="row"><button class="btn" id="ovPrint">${svg(I.print,18)} ქვითარი</button><button class="btn" data-copy="${esc(orderText(o))}">${svg(CP_I,16)} კოპირება</button><span class="spacer"></span>${o.status!=='void'?`<button class="btn danger" id="ovVoid">გაუქმება</button>`:''}<button class="btn" data-close>დახურვა</button></div>`);
   $('#ovPrint').onclick=()=>printHtml(receiptHtml(o));
-  const v=$('#ovVoid');if(v)v.onclick=()=>{modal('გაყიდვის გაუქმება',`<p>ქვითარი №${o.no||''} · ${gel(o.total,2)} გაუქმდება და მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="vw" placeholder="მაგ. შეცდომით დაირტყა, დაბრუნება…"></label><div class="row"><button class="btn danger" id="vwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);
+  const v=$('#ovVoid');if(v)v.onclick=()=>{modal('გაყიდვის გაუქმება',`<p>ქვითარი №${o.no||''} · ${gel(o.total,2)} გაუქმდება და მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="vw" placeholder="მაგ. შეცდომით დაირტყა"></label><div class="row"><button class="btn danger" id="vwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);
     $('#vwGo').onclick=()=>{const w=$('#vw').value.trim();if(!w){$('#vw').focus();return}push('pos',o.id,{...o,status:'void',voidAt:new Date().toISOString(),voidBy:P.user,voidWhy:w});closeModal();render();toast('გაუქმებულია')}};
 }
 
@@ -1437,7 +1467,7 @@ function adminEdit(b){
   const x=P.cat.get(b);if(!x||!(P.user&&P.user.admin))return;const q=liveQ(x);
   modal('პროდუქტის რედაქტირება',`<div class="row" style="gap:12px">${pic(x)}<div class="muted small">${esc(x.b)} · ცვლილება Mars-ზეც აისახება ერთ წუთში</div></div>
    <label class="field"><span>დასახელება</span><input class="input" id="aeN" value="${esc(x.n)}"></label>
-   <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>მაღაზიაში ახლა (ც)</span><input class="input num" id="aeQ" inputmode="numeric" value="${q}"></label><label class="field"><span>ფასი ₾</span><input class="input num" id="aeP" inputmode="decimal" value="${x.price}"></label></div>
+   <div class="mg2"><label class="field"><span>მაღაზიაში ახლა (ც)</span><input class="input num" id="aeQ" inputmode="numeric" value="${q}"></label><label class="field"><span>ფასი ₾</span><input class="input num" id="aeP" inputmode="decimal" value="${x.price}"></label></div>
    <label class="field"><span>შენიშვნა</span><input class="input" id="aeNote" value="${esc(x.storeNote||'')}"></label>
    <div class="row"><button class="btn primary big" id="aeGo" style="flex:1">შენახვა</button><button class="btn" data-close>გაუქმება</button></div>`);
   $('#aeGo').onclick=()=>{const n=$('#aeN').value.trim();const nq=parseInt($('#aeQ').value,10);const pr=parseFloat($('#aeP').value);if(!n){$('#aeN').focus();return}
@@ -1752,7 +1782,7 @@ function rcvView(id){
    <div class="muted small">${esc(dtShort(r.at))} · ${esc(r.user?r.user.name:'')}${r.status==='void'?' · <b style="color:var(--bad)">გაუქმებულია</b> '+esc(r.voidWhy||''):''}</div>
    <div class="row"><button class="btn" id="rvPrint">${svg(I.print,18)} ბეჭდვა</button><span class="spacer"></span>${r.status!=='void'?`<button class="btn danger" id="rvVoid">გაუქმება</button>`:''}<button class="btn" data-close>დახურვა</button></div>`);
   $('#rvPrint').onclick=()=>printHtml(rcvReceipt(r));
-  const v=$('#rvVoid');if(v)v.onclick=()=>{modal('მიღების გაუქმება',`<p>ეს მიღება (${rPcs(r)} ცალი, ${esc(rFrom(r))}) გაუქმდება: ${r.from==='wh'?'ეს ცალები მაღაზიას მოაკლდება და საწყობში დაბრუნდება':'ეს ცალები მაღაზიას მოაკლდება'}. მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="rvw" placeholder="მაგ. შეცდომით ჩაიწერა, ორჯერ ჩაიწერა…"></label><div class="row"><button class="btn danger" id="rvwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);$('#rvw').focus();
+  const v=$('#rvVoid');if(v)v.onclick=()=>{modal('მიღების გაუქმება',`<p>ეს მიღება (${rPcs(r)} ცალი, ${esc(rFrom(r))}) გაუქმდება: ${r.from==='wh'?'ეს ცალები მაღაზიას მოაკლდება და საწყობში დაბრუნდება':'ეს ცალები მაღაზიას მოაკლდება'}. მფლობელი ამას დაინახავს.</p><label class="field"><span>მიზეზი</span><input class="input" id="rvw" placeholder="მაგ. ორჯერ ჩაიწერა"></label><div class="row"><button class="btn danger" id="rvwGo">გაუქმება</button><button class="btn" data-close>უკან</button></div>`);$('#rvw').focus();
     $('#rvwGo').onclick=()=>{const w=$('#rvw').value.trim();if(!w){$('#rvw').focus();return}push('shift',r.id,{...r,status:'void',voidAt:new Date().toISOString(),voidBy:P.user,voidWhy:w});closeModal();render();toast('მიღება გაუქმდა')}};
 }
 function rcvAct(a,b){
@@ -1784,7 +1814,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-29-star-pictures';
+const BUILD='2026-12-30-clear-forms';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!($('.ords')&&$('.ords').scrollTop)&&!selecting()&&!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

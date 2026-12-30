@@ -44,8 +44,8 @@ await page.evaluate(() => { S.ord.tab = 'new'; S.of = ofNew({ ch: 'wolt', pay: '
 await page.fill('#ofQ', 'foreseen 70'); await page.waitForSelector('#ofSug [data-act="or_add"]');
 await page.click('#ofSug [data-act="or_add"]'); await page.waitForTimeout(150);
 await page.fill('[data-ofl="0"][data-k="q"]', '2'); await page.evaluate(() => ofPaint());
-let t = await page.textContent('.oflines');
-check('form shows the store count going below zero', /store 1 → -1/.test(t) && /below zero/.test(t), t);
+let t = await page.textContent('.oForm .wCards');
+check('form shows the store count going below zero', /მაღაზია 1 → -1/.test(t) && /საწყობიდან უნდა მოვიდეს/.test(t), t);
 // a typed name that matches a product exactly is linked by itself
 await page.fill('#ofQ', '3D ხის პლანეტები'); await page.evaluate(() => act('or_addfree', $('#ofQ'))); await page.waitForTimeout(150);
 check('typed exact name is linked automatically', await page.evaluate(() => S.of.lines[1] && S.of.lines[1].b === '7788371'));
@@ -54,7 +54,7 @@ await page.fill('#ofQ', 'სასაჩუქრე შეფუთვა'); aw
 await page.fill('[data-ofl="2"][data-k="p"]', '5');
 check('typed unknown product shows “not linked to stock · pick”', await page.isVisible('[data-act="or_relink"]'));
 await page.click('[data-act="or_save"]'); await page.waitForTimeout(300);
-check('first Save warns it will not come off stock', /won't come off the store count/.test(await page.textContent('#ofErr')));
+check('first Save warns it will not come off stock', /დაუკავშირებელია/.test(await page.textContent('#ofErr')));
 check('nothing saved yet', [...store.values()].filter(x => x.c === 'pos').length === 1);
 await page.click('[data-act="or_save"]'); await page.waitForTimeout(600);
 const saved = [...store.values()].filter(x => x.c === 'pos' && x.id !== 'old1').map(x => x.d);

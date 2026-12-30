@@ -152,3 +152,9 @@ Company orders, such as an office buying New Year gifts, have their own card on 
 ## Look (Mars v18, December 2026)
 
 Light and dark share one palette, set at the top of the "Mars v18" block in `index.html`. One meaning per colour: violet = pressable or selected, green = money earned, amber = to do, rose = late or unpaid, aqua = moving. The Today card looks the same in both themes. All motion is off under the device's reduce-motion setting.
+
+## Forms and pop-ups (Mars v19)
+
+Every window is built from the same small parts in `index.html`: `wT` title, `wS` section, `wF` field with its label, `wU` amount with its unit, `wChk` switch, `wFoot` the buttons at the bottom. Their styles are in the "Mars v19" block: fields sit in a two-column grid (`.fg`), are 48px high on a phone and 44px on a computer, and use one font. Use these parts for a new window instead of its own layout. The words are Georgian; what is saved (notes, categories, statuses) stays as it was. The till has a matching block at the end of its own styles.
+
+- Look at the windows on made-up records: serve the repo locally and open `astroman/tools/preview.html?w=ship,order` (`theme=dark`, `width=1280`, `app=store` for the till). `?check=1&width=390` opens every window and lists boxes that overlap, stick out or lose text. It refuses to run on the live address.
