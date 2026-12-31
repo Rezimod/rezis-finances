@@ -573,25 +573,19 @@ tr.dayrow td{background:var(--surface-2);font-size:12px;color:var(--ink-2);paddi
 .rep-bar{position:relative;display:flex;gap:5px;padding:4px 18px 0;z-index:2;max-width:960px;width:100%;margin:0 auto;box-sizing:border-box}
 .rep-bar button{flex:1;height:18px;background:none;border:0;padding:7px 0;cursor:pointer}
 .rep-bar button b{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.2);transition:background .3s}
-.rep-bar button.done b{background:rgba(245,166,35,.55)}.rep-bar button.cur b{background:#F5A623}
+.rep-bar button.done b{background:rgba(245,166,35,.55)}
 .rep-bar button:hover b{background:rgba(255,255,255,.4)}
 .rep-top{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:14px 18px 6px;max-width:960px;width:100%;margin:0 auto;box-sizing:border-box;font-size:13px;color:#AFC0EE}
 .rep-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:13px}
 .rep-btn:hover{background:rgba(255,255,255,.2)}
 .rep-stage{position:relative;flex:1;z-index:1}
-.slide{position:absolute;inset:0;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .35s;overscroll-behavior:contain}
-.slide-in{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:16px clamp(18px,6vw,60px) 24px;max-width:900px;margin:0 auto;box-sizing:border-box}
 .rcard{background:rgba(9,15,40,.55);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px;backdrop-filter:blur(6px)}
 .rep .rstory{color:#DCE4FF;font-size:16px}
 .rep-foot{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 18px 16px;max-width:960px;width:100%;margin:0 auto;box-sizing:border-box;border-top:1px solid rgba(255,255,255,.1)}
-.rep-count{flex:1;text-align:center;font-size:13px;color:#AFC0EE;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rep-count b{color:#fff}
-.rep .rep-back{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}.rep .rep-back:disabled{opacity:.35;cursor:default}
+.rep-count{flex:1;text-align:center;font-size:13px;color:#AFC0EE;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rep .rep-back{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
 .rep .rep-next{min-width:130px;justify-content:center;font-size:15px;padding:11px 18px}
-.rmonths b{font-size:10.5px;color:#C8D3F5;font-weight:500}.rmonths i.s{background:#7B9CF5}
-@media (max-width:560px){.rep .rep-next{min-width:0}.rep-count span{display:none}}
-.slide.on{opacity:1;pointer-events:auto}
-.slide .ra{opacity:0}
-.slide.on .ra{opacity:1;animation:rise .7s var(--ease) both;animation-delay:var(--d)}
+.rmonths b{font-size:10.5px;color:#C8D3F5;font-weight:500}
 .rk{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F5A623;font-weight:700;margin-bottom:10px}
 .rh{font-size:clamp(34px,7vw,64px);font-weight:700;margin:0 0 18px;letter-spacing:-.02em;line-height:1.05}
 .rh3{font-size:clamp(20px,3.6vw,28px);font-weight:600;margin:0 0 18px;line-height:1.25}
@@ -612,15 +606,10 @@ tr.dayrow td{background:var(--surface-2);font-size:12px;color:var(--ink-2);paddi
 .rdays{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:18px}
 .rdays i{flex:1;background:#6B8FF0;border-radius:3px 3px 0 0;transform-origin:bottom}
 .rdays i.hi{background:#F5A623}
-.slide.on .rdays i{animation:growy .7s var(--ease) both;animation-delay:calc(600ms + var(--j)*18ms)}
 .rmonths{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:20px}
 .rmonths>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px;color:#AFC0EE}
 .rmonths i{width:100%;max-width:34px;background:#4CC38A;border-radius:4px 4px 0 0;transform-origin:bottom}
 .rmonths i.neg{background:#FF9389}
-.slide.on .rmonths i{animation:growy .8s var(--ease) both;animation-delay:calc(500ms + var(--j)*80ms)}
-.slide.on{z-index:2}
-.slide .btn{position:relative;z-index:3}
-@media (prefers-reduced-motion:reduce){.slide.on .ra,.slide.on .rdays i,.slide.on .rmonths i{animation:none;opacity:1}}
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
   .anim .rise{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
@@ -728,7 +717,7 @@ tr.dayrow td{background:var(--surface-2);font-size:12px;color:var(--ink-2);paddi
 .rnet .big{font-size:clamp(42px,8vw,70px);font-weight:600;line-height:1.02;color:#fff;letter-spacing:-.02em;margin-top:4px}
 .rnet .big.neg{color:#FF9389}.rnet .big small{font-size:.38em;color:var(--night-muted);margin-left:6px;letter-spacing:0}
 .rnetd{font-size:13px;color:var(--night-muted);padding-bottom:8px;line-height:1.6}.rnetd .up{color:#6EE0A6}.rnetd .down{color:#FF9389}
-.rstory{font-size:15px;line-height:1.65;color:var(--night-ink);max-width:76ch;margin:12px 0 0}.rstory b{color:#fff;font-weight:600;font-family:var(--f-num);font-size:14px}
+.rstory{font-size:15px;line-height:1.65;color:var(--night-ink);max-width:76ch;margin:12px 0 0}
 .wfall text.wv{font-family:var(--f-num);font-size:13px;font-weight:600;fill:var(--ink)}
 .wfall text.wk{font-size:12.5px;font-weight:600;fill:var(--ink-2)}
 .wfall text.ws{font-size:11px;fill:var(--muted)}
@@ -740,9 +729,8 @@ tr.dayrow td{background:var(--surface-2);font-size:12px;color:var(--ink-2);paddi
 .stockflow>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--surface-2) 70%,transparent);min-width:0}
 .stockflow>div.pos{border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:color-mix(in srgb,var(--good-bg) 70%,transparent)}
 .stockflow>div.negb{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
-.stockflow .k{font-size:12px;color:var(--muted)}.stockflow .v{font-size:26px;font-weight:600;margin-top:4px}.stockflow .v small{font-size:14px;color:var(--muted)}
+.stockflow .k{font-size:12px;color:var(--muted)}
 .stockflow em{font-style:normal;font-size:12px;color:var(--ink-2)}
-@media (max-width:640px){.stockflow{grid-template-columns:minmax(0,1fr)}}
 .rsub{font-size:14px;margin:18px 0 10px;color:var(--ink-2);font-weight:600}
 .rshelf{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}.rshelf b{font-size:18px;color:var(--ink)}.rshelf em{font-style:normal;color:var(--muted);font-size:12px}
 tr.sum td{border-top:1px solid var(--ink-2)}
@@ -1436,8 +1424,6 @@ nav.menu button[aria-current="page"],#moreInner button[aria-current="page"],#tab
 body.titled .topbar .monthdial{opacity:1;transform:none;pointer-events:auto}
 .rail .brand small{display:none}
 .topbar .btn,.topbar .iconbtn,#main.marsPage .btn:not(.primary,.amber,.danger),#main.marsPage .input,#main.marsPage .seg,#main.marsPage .pill{border-color:var(--mgLine);background:var(--mgPanel);color:var(--mgText)}
-#rep{background:var(--mgBase);color:var(--mgText)}
-#rep .slide-in{background:color-mix(in srgb,var(--mgPanel) 87%,transparent);border-color:var(--mgLine)}
 #repStars{display:none}
 #main.marsPage{--mp-surface:var(--mgPanel);--mp-dim:var(--mgRaised);--mp-border:var(--mgLine);--mp-accent:var(--mgAccent);--mp-radius:var(--mgR)}
 #main.marsPage .pagehead.mgNoTitle{display:none;margin:0;padding:0;background:none;border:0}
@@ -1808,27 +1794,11 @@ nav.menu button[aria-current="page"]{background:linear-gradient(90deg,color-mix(
 /* lists: amounts never break over two lines */
 .erow b.num,.erow .num,.flow .v,.ln .v{white-space:nowrap}
 /* recap: follows the theme, black and white with greys for the series */
-#rep{--ink:inherit;--ink-2:inherit;--muted:inherit;--line:inherit;--line-2:inherit;--surface:inherit;--glass:inherit;--grid:inherit;--good:inherit;--bad:inherit;--warn:inherit;--good-bg:inherit;--bad-bg:inherit;--warn-bg:inherit;color-scheme:normal;--mgBase:var(--bg);--mgPanel:var(--surface);--mgLine:var(--line);--mgText:var(--ink);--surface-2:color-mix(in srgb,var(--ink) 5%,var(--surface));
-  --c1:var(--ink);--c2:#8a8a8a;--c3:#bdbdbd;--c4:#5a5a5a;--c5:#d4d4d4;--c6:#9a9a9a;--c7:#6a6a6a;--c8:#cfcfcf;color:var(--ink);background:var(--bg)}
-:root:not([data-theme="light"]) #rep{--c2:#8a8a8a;--c3:#4f4f4f;--c4:#b5b5b5;--c5:#3a3a3a}
 #repStars{display:none!important}
-#rep .rcard{background:var(--surface);border:1px solid var(--line);backdrop-filter:none}#rep .rep-count b{color:var(--ink)}#rep .rtiles>div{background:var(--surface)}#rep .slide-in{border:0;background:transparent}
-#rep .rep-top{color:var(--ink-2)}#rep .rep-foot{border-top-color:var(--line);background:var(--bg)}#rep .rep-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}#rep .rtog{background:var(--surface);border-color:var(--line)}#rep .rtog button{color:var(--ink-2)}#rep .rep-count{color:var(--muted)}
-#rep .slide-in{background:var(--surface);border:1px solid var(--line)}
-#rep .rk{color:var(--muted);letter-spacing:.12em}#rep .rl,#rep .rs,#rep .rhint{color:var(--ink-2)}#rep .rbig small{color:var(--muted)}
-#rep .rep-bar button b{background:var(--line)}#rep .rep-bar button.done b{background:var(--g3)}#rep .rep-bar button.cur b{background:var(--ink)}
-#rep .rdays i{background:var(--g3)}#rep .rdays i.hi{background:var(--ink)}#rep .rmonths i.s{background:var(--ink)}
-#rep .rtog button[aria-pressed="true"]{background:var(--mono);color:var(--mono-ink);border-color:transparent}
-#rep .rs .up{color:var(--good)}#rep .rs .down{color:var(--bad)}
-.rtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:14px 0 4px}
-.rtiles>div{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.rtiles span{font-size:12px;color:var(--ink-2)}.rtiles b{font-size:clamp(17px,3.4vw,24px);font-weight:600;white-space:nowrap}.rtiles em{font-style:normal;font-size:11px;color:var(--muted)}
-.rsub{font-size:13px;color:var(--ink-2);margin-bottom:10px}.rsub b{color:var(--ink)}
-.rsplit .rbar{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px}.rsplit .rbar i{display:block;height:100%}
+.rsub{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.rsplit .rbar{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px}
 .rsplit-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
-.rsplit-l>div{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:6px;align-items:center}.rsplit-l i{width:10px;height:10px;border-radius:3px}.rsplit-l span{font-size:12px;color:var(--ink-2)}.rsplit-l b{grid-column:2;font-size:15px;white-space:nowrap}.rsplit-l em{grid-column:2;font-style:normal;font-size:11px;color:var(--muted)}
-#rep .bars .bar.hi .name{color:var(--ink);font-weight:700}
-#rep .btn:not(.amber):not(.primary){background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.rsplit-l>div{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:6px;align-items:center}
 /* ===== Mars v11: brand header, icon navigation, date sheet, motion ===== */
 .hxTile{--h:#a8b8ff;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;flex:none;font-style:normal;color:var(--h);background:color-mix(in srgb,var(--h) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--h) 30%,transparent)}
 :root[data-theme="light"] .hxTile{color:color-mix(in srgb,var(--h) 62%,#101828);background:color-mix(in srgb,var(--h) 16%,#fff)}
@@ -1968,12 +1938,12 @@ h2 .emh.hxTile,h3 .emh.hxTile{display:inline-grid}
 @keyframes hxFadeK{from{opacity:0}}
 @keyframes hxPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 @keyframes hxDot{from{opacity:0;transform:scale(0)}}
-#main.anim .mgBar i,#main.anim .lbar i,#main.anim .bar2 i,#main.anim .eb .fill,#main.anim .track .fill,#main.anim .lband,#rep .slide.on .rbar i,#rep .slide.on .track .fill,#rep .slide.on .bar .fill{transform-origin:left center;animation:hxGrow .95s cubic-bezier(.2,.8,.2,1) both}
+#main.anim .mgBar i,#main.anim .lbar i,#main.anim .bar2 i,#main.anim .eb .fill,#main.anim .track .fill,#main.anim .lband{transform-origin:left center;animation:hxGrow .95s cubic-bezier(.2,.8,.2,1) both}
 #main.anim .mgSpark i{transform-origin:bottom;animation:hxGrowY .7s cubic-bezier(.2,.8,.2,1) both}
 #main.anim .mgSpark i:nth-child(2){animation-delay:.05s}#main.anim .mgSpark i:nth-child(3){animation-delay:.1s}#main.anim .mgSpark i:nth-child(4){animation-delay:.15s}#main.anim .mgSpark i:nth-child(5){animation-delay:.2s}#main.anim .mgSpark i:nth-child(6){animation-delay:.25s}#main.anim .mgSpark i:nth-child(7){animation-delay:.3s}
-#main.anim path.hxDraw,#rep .slide.on path.hxDraw{stroke-dasharray:1;animation:hxDash 1.2s cubic-bezier(.4,0,.2,1) var(--d,0s) both}
-#main.anim path.hxFade,#rep .slide.on path.hxFade,#main.anim svg rect{animation:hxFadeK .9s .2s both}
-#main.anim svg circle,#rep .slide.on svg circle{transform-box:fill-box;transform-origin:center;animation:hxDot .35s .9s both}
+#main.anim path.hxDraw{stroke-dasharray:1;animation:hxDash 1.2s cubic-bezier(.4,0,.2,1) var(--d,0s) both}
+#main.anim path.hxFade,#main.anim svg rect{animation:hxFadeK .9s .2s both}
+#main.anim svg circle{transform-box:fill-box;transform-origin:center;animation:hxDot .35s .9s both}
 #main.anim .pkMonths i{animation:hxGrow .6s both}
 .pick .pkMonths i{transform-origin:left;animation:hxGrow .6s .1s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.pick,.pkSheet,.pick .pkMonths i{animation:none!important}}
@@ -2058,7 +2028,6 @@ nav.menu button[aria-current="page"]{background:color-mix(in srgb,var(--h,#3a5cf
 /* charts and bars: one blue series, greys for the rest */
 .mgBar i,.mgBar i.violet{background:var(--acc)!important}.mgSpark i.on{background:var(--acc)!important}
 svg[aria-label="გაყიდვების დინამიკა"] path[stroke="#b48bff"]{stroke:var(--acc)}svg[aria-label="გაყიდვების დინამიკა"] stop{stop-color:var(--acc)}svg[aria-label="გაყიდვების დინამიკა"] circle{fill:var(--acc)}
-#rep{--c1:var(--acc)}#rep .rep-bar button.cur b,#rep .rdays i.hi,#rep .rmonths i.s{background:var(--acc)}
 /* status and payment pills */
 .opill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}
 .opill i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
@@ -2406,79 +2375,10 @@ html,body,.content,#main{background:var(--bg)!important}
 @keyframes v17in{from{opacity:0;transform:translateY(10px)}}
 
 /* ===== recap: one colour per slide, hero numbers, donut, motion ===== */
-#rep{--rh:#7c5cff;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--rh) 22%,var(--bg)),var(--bg) 60%)!important;transition:background .6s}
-#rep .slide-in{background:transparent!important;border:0!important;justify-content:flex-start;padding-top:18px}
-#rep .slide{transform:translateX(28px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-#rep .slide.past{transform:translateX(-28px)}#rep .slide.on{transform:none}
-#rep .rk{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--rh) 16%,var(--surface));color:var(--rh)!important;letter-spacing:.02em!important;text-transform:none;font-size:13px}
-#rep .rh{font-size:clamp(30px,8vw,56px)}
-#rep .rbig:not(.rdown){-webkit-text-fill-color:transparent}#rep .rbig .cu{-webkit-text-fill-color:transparent}#rep .rbig{font-weight:800;background:linear-gradient(100deg,color-mix(in srgb,var(--rh) 70%,var(--ink)),var(--rh) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-#rep .rbig small{-webkit-text-fill-color:var(--muted)}
-#rep .rbig.rdown{background:none;color:var(--bad)}
-#rep .rcard{border:0!important;border-radius:20px!important;box-shadow:var(--app-sh);background:var(--surface)!important;margin-top:12px}
-#rep .rtiles>div{border:0!important;border-radius:16px;background:var(--surface)!important;box-shadow:var(--app-sh);position:relative;overflow:hidden}
-#rep .rtiles>div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rh)}
-#rep .rep-bar button.cur b{background:var(--rh)!important}#rep .rep-bar button.done b{background:color-mix(in srgb,var(--rh) 45%,var(--line))!important}
-#rep .rep-next{background:var(--rh)!important;color:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 8px 20px -8px var(--rh)}
-#rep .rep-back{border-radius:14px!important}
-#rep .rep-foot{background:transparent!important}
-#rep .rdays i{background:color-mix(in srgb,var(--rh) 35%,var(--surface-2))!important;border-radius:4px 4px 1px 1px}
-#rep .rdays i.hi{background:var(--rh)!important}
-#rep .rmonths i.s{background:linear-gradient(var(--rh),color-mix(in srgb,var(--rh) 40%,transparent))!important;border-radius:6px 6px 2px 2px}
-#rep .bars .fill{background:linear-gradient(90deg,color-mix(in srgb,var(--rh) 55%,transparent),var(--rh))!important;border-radius:6px!important}
-#rep .bars .track{border-radius:6px;background:var(--surface-2)}
-#rep .stockflow>div{border:0!important;border-radius:16px;background:var(--surface);box-shadow:var(--app-sh)}
 /* donut */
-#rep .rsplit{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
-#rep .rdonut{width:150px;height:150px;transform:rotate(-90deg)}
-#rep .rdonut circle{fill:none;stroke-width:16;stroke-linecap:butt}
-#rep .rdonut .rdt{stroke:var(--surface-2)}
-#rep .rdonut text{transform:rotate(90deg);transform-origin:70px 70px}
-#rep .rdv{font-size:26px;font-weight:800;fill:var(--ink)}#rep .rdl{font-size:11px;fill:var(--muted)}
-#rep .slide.on .rdonut circle:not(.rdt){animation:v17ring 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(450ms + var(--j)*160ms)}
 @keyframes v17ring{from{stroke-dasharray:0 400}}
-#rep .rsplit-l{grid-template-columns:1fr 1fr;margin-top:0}
-@media (max-width:420px){#rep .rsplit{grid-template-columns:1fr;justify-items:center}#rep .rsplit-l{width:100%}}
-@media (prefers-reduced-motion:reduce){#rep .slide{transform:none!important}#main.anim .panel,#main.anim .marsCard,#rep .rdonut circle{animation:none!important}}
-#rep{--c1:#2f80ff;--c2:#10b981;--c3:#f43f5e;--c4:#0ea5e9}
-#rep .wfall .wv{font-weight:800}#rep .legend i{border-radius:4px}
-#rep .rsplit-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
-@media (max-width:560px){#rep .wfall{min-width:520px!important}}
+@media (prefers-reduced-motion:reduce){#main.anim .panel,#main.anim .marsCard{animation:none!important}}
 /* recap up to today: period line, comparison table, day axis, profit steps as rows on a phone */
-#rep .rh{font-size:clamp(26px,6.6vw,46px);margin-bottom:4px}
-#rep .rper{font-size:13px;color:var(--ink-2);margin-bottom:16px}
-#rep .rs .up,#rep .rs .down{font-weight:700;margin-right:4px}
-#rep .rcard>.rsub:first-child{margin-top:0}
-#rep .rtog button{padding:8px 12px;white-space:nowrap}
-#rep .rcmp{display:flex;flex-direction:column}
-#rep .rcmp>div{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(var(--n),minmax(0,1fr));gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-#rep .rcmp>div.h{border-top:0;padding:0 0 6px;font-size:11.5px;color:var(--muted)}
-#rep .rcmp>div.h span:not(:first-child),#rep .rcmp b{text-align:right}
-#rep .rcmp span{font-size:13px;color:var(--ink-2);min-width:0}#rep .rcmp span strong{color:var(--ink)}
-#rep .rcmp span em{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
-#rep .rcmp b{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
-#rep .rcmp b span{display:block;font-size:12px;font-weight:700}#rep .rcmp b .up{color:var(--good)}#rep .rcmp b .down{color:var(--bad)}
-#rep .rdays{margin-top:6px}#rep .rdays i.fut{opacity:.35}
-#rep .rdaysx{display:flex;gap:3px;margin-top:4px}#rep .rdaysx span{flex:1;min-width:0;overflow:visible;font-size:11px;color:var(--muted);display:flex;justify-content:center}
-#rep .rwf{display:flex;flex-direction:column;gap:12px}
-#rep .rwf>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:baseline;font-size:14px}
-#rep .rwf span{color:var(--ink-2)}#rep .rwf em{font-style:normal;font-size:12px;color:var(--muted)}
-#rep .rwf b{white-space:nowrap}#rep .rwf .in span,#rep .rwf .tot span,#rep .rwf .net span{color:var(--ink);font-weight:700}
-#rep .rwf u{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:var(--surface-2);text-decoration:none;overflow:hidden}
-#rep .rwf u i{position:absolute;top:0;bottom:0;border-radius:6px}
-#rep .alerts{margin-top:12px}
-#rep .rmonths>div{min-width:0;color:var(--ink-2)}#rep .rmonths b{color:var(--ink)}#rep .rcmp i{font-style:normal}#rep .rcmp i.down{color:var(--bad)}
-@media (max-width:560px){#rep .rmonths{gap:4px;margin-top:10px}#rep .alert{grid-template-columns:auto minmax(0,1fr);align-items:start}#rep .alert>div:nth-child(3){grid-column:2}#rep .rcard{padding:14px}#rep .rcmp>div{grid-template-columns:minmax(0,1fr) repeat(var(--n),68px);gap:5px}#rep .rcmp>div.h span{font-size:10.5px;letter-spacing:-.01em}#rep .rcmp b{font-size:14px}}
-@media (max-width:420px){#rep .rsplit{grid-template-columns:112px minmax(0,1fr)!important;gap:12px}#rep .rdonut{width:112px;height:112px}}
-#rep .rtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
-#rep .rtwo>div{border-radius:18px;padding:13px 14px;background:var(--surface);box-shadow:var(--app-sh);min-width:0}
-#rep .rtwo>div:last-child{background:var(--rh);color:#fff}
-#rep .rtwo span{display:block;font-size:13px;font-weight:700}#rep .rtwo b{display:block;font-size:clamp(22px,6.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}#rep .rtwo b span{display:inline;font:inherit}
-#rep .rtwo small{font-size:.5em;font-weight:600;opacity:.75;letter-spacing:0}#rep .rtwo em{display:block;font-style:normal;font-size:11.5px;line-height:1.3;opacity:.8}
-#rep .rtwo p{margin:7px 0 0;font-size:12px;line-height:1.35}#rep .rtwo p span{display:inline-block;font-size:13px;margin-right:4px}
-#rep .rtwo>div:first-child p .up{color:var(--good)}#rep .rtwo>div:first-child p .down{color:var(--bad)}
-#rep .rtwo>div:last-child p span{color:#fff}
-#rep .rtwo>div.neg b{color:var(--bad)}#rep .rtwo>div.neg:last-child{background:var(--bad)}#rep .rtwo>div.neg:last-child b{color:#fff}
 /* ===== imports: like products · compact numbers, one panel, slim rows ===== */
 #main .kpis.impkpis{gap:8px!important;border:0!important;background:none!important;box-shadow:none!important;margin-bottom:14px!important}
 #main .impkpis .impk{border:0!important;border-radius:16px!important;background:var(--surface)!important;box-shadow:var(--app-sh)!important;padding:12px 14px!important}#main .impkpis .impk .hxTile,#main .impkpis .impk .emh{display:none!important}
@@ -3085,6 +2985,42 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 #main b.num,.modal b.num{white-space:nowrap}
 /* phone: one solid colour from the clock down to the date row */
 @media (max-width:860px){body::before{background:var(--surface)!important}}
+/* ===== summary: one page to read from top to bottom, a year or a month at a time ===== */
+.sm{--smS:#6741e8;--smP:#0f9d68;--smG:#c98500;--smE:#d6457a;--smT:#2a78d6;position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);animation:fade .2s both}
+:root:not([data-theme="light"]) .sm{--smS:#8f7bff;--smP:#199e70;--smG:#c98500;--smE:#d55181;--smT:#3987e5}
+.sm>header{flex:none;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) 0 0}
+.smBar{display:flex;align-items:center;gap:8px;max-width:1080px;margin:0 auto;padding:0 14px}.smBar>b{font-size:17px;font-weight:800;margin-right:auto}
+.smYear{display:flex;align-items:center;gap:2px;background:var(--surface-2);border-radius:14px}.smYear b{min-width:44px;text-align:center;font-size:15.5px;font-weight:800}
+.smBtn{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:none;color:var(--ink);cursor:pointer}.smBtn:disabled{opacity:.28;cursor:default}.smBar>.smBtn{background:var(--surface-2)}
+.smTabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1080px;margin:0 auto;padding:9px 14px 10px}.smTabs::-webkit-scrollbar{display:none}
+.smTabs button{flex:none;height:38px;padding:0 14px;border:0;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer}.smTabs button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.smBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 14px calc(28px + env(safe-area-inset-bottom,0px));outline:0}.smBody>*{max-width:1080px;margin-inline:auto}
+.smHero{position:relative;padding:18px 16px 16px;border-radius:24px;color:#fff;background:radial-gradient(300px 200px at 100% 0,#8a5cff,transparent 72%),radial-gradient(300px 190px at -6% 108%,#0e8ea4,transparent 70%),linear-gradient(150deg,#251463,#3a1c94);box-shadow:var(--lift)}
+.smHero h1{margin:0;font-size:22px;font-weight:800;line-height:1.25}.smHero p{margin:2px 0 12px;font-size:12.5px;line-height:1.4;color:#d6cdff}.smHero small{display:block;font-size:12px;font-weight:600;line-height:1.35;color:#d6cdff}
+.smBig{font-size:min(44px,11.4vw);font-weight:800;line-height:1.12;letter-spacing:-.03em;white-space:nowrap}.smBig .dec{display:inline;font-size:.5em;letter-spacing:0;color:inherit;opacity:.75}
+.smVs{margin-top:5px;font-size:12.5px;line-height:1.75;color:#e6e0ff}.smChg{font-style:normal;font-weight:800;white-space:nowrap}.smHero .smChg{display:inline-block;padding:0 8px;margin-right:4px;border-radius:99px;background:rgba(8,4,34,.4);line-height:1.6}.smHero .up{color:#86f3c8}.smHero .dn{color:#ffb3c4}
+.smTwo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.smTwo>div{min-width:0;padding:10px 12px;border-radius:15px;background:rgba(8,4,34,.42)}.smTwo b{display:block;font-size:min(20px,5.3vw);font-weight:800;color:#86f3c8;white-space:nowrap}.smTwo .neg b{color:#ffb3c4}.smTwo em{display:block;font-style:normal;font-size:11.5px;line-height:1.35;color:#cfc6f5}
+.smThree{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin-top:12px}.smThree>div{min-width:0}.smThree b{font-size:16px;font-weight:800;white-space:nowrap}
+.smGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.smCard{min-width:0;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sheen),var(--lift)}.smCard h2{margin:0 0 12px;font-size:16.5px;font-weight:800;line-height:1.3}.smCard h3{margin:18px 0 9px;font-size:13.5px;font-weight:700;color:var(--ink-2)}.smCard h2+h3{margin-top:0}
+.smNone{text-align:center;padding:44px 18px}.smNone p{margin:6px 0 0;color:var(--muted)}
+.smHint{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.smPts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}.smPts li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;align-items:start}.smPts li>i{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;font-style:normal;font-size:16px;background:var(--c-done-bg)}.smPts b{display:block;font-size:14.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.smPts span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere}
+.smCard.ok h2{color:var(--c-done)}.smCard.no h2{color:var(--c-no)}.smCard.no .smPts li>i{background:var(--c-no-bg)}
+.smLeg{display:flex;gap:16px;margin-bottom:8px;font-size:12.5px;color:var(--ink-2)}.smLeg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.sm .a{background:var(--smS)}.sm .b{background:var(--smP)}
+.smMon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:190px;padding-top:18px}.smMon button{position:relative;display:flex;flex-direction:column;min-width:0;height:100%;padding:0;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}.smMon span{position:relative;flex:1;border-bottom:0}.smMon span::after{content:"";position:absolute;left:0;right:0;bottom:var(--z);height:1px;background:var(--line-2)}.smMon span i{position:absolute;bottom:var(--z);width:9px;border-radius:4px 4px 0 0}.smMon .a{left:calc(50% - 10px)}.smMon .b{left:calc(50% + 1px)}.smMon .b.neg{bottom:auto;top:calc(100% - var(--z));border-radius:0 0 4px 4px;background:var(--c-no)}
+.smMon small{padding-top:5px;font-size:11px;text-align:center;color:var(--muted)}.smMon em{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}.smMon button:last-child em{left:auto;right:0;transform:none}
+.smTab{margin-top:14px}.smTab>*{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:right}.smTab>* span:first-child{text-align:left;min-width:0}.smTab button{cursor:pointer;min-height:44px}.smTab .h{border-top:0;font-size:12px;color:var(--muted);padding-block:4px}.smTab small{display:block;font-size:11.5px;color:var(--muted)}.smTab b{font-weight:600;white-space:nowrap}.smTab .f{font-weight:800}.smTab .f b{font-weight:800}.sm b.neg,.sm .smRows .neg{color:var(--c-no)}.sm b.pos{color:var(--c-done)}
+.smDays{display:flex;align-items:flex-end;gap:2px;height:140px}.smDays span{flex:1;height:100%;display:flex;align-items:flex-end}.smDays i{width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--smS) 55%,var(--surface-3))}.smDays .top i{background:var(--smS)}.smDays .fut i{background:var(--surface-3)}.smAx{position:relative;height:18px;margin-top:4px;font-size:11.5px;color:var(--muted)}.smAx span{position:absolute;transform:translateX(-50%)}
+.smSplit{display:flex;gap:2px;height:22px;border-radius:8px;overflow:hidden}.smSplit i{min-width:3px}.smSplit .g,.smRows .g{background:var(--smG)}.smSplit .e,.smRows .e{background:var(--smE)}.smSplit .t,.smRows .t{background:var(--smT)}.smSplit .p,.smRows .p{background:var(--smP)}
+.smRows{margin-top:10px}.smRows>div{display:grid;grid-template-columns:10px minmax(0,1fr) auto 92px;gap:9px;align-items:center;padding:6px 0;font-size:13.5px}.smRows i{width:10px;height:10px;border-radius:3px}.smRows em{font-style:normal;color:var(--muted);white-space:nowrap}.smRows b{text-align:right;white-space:nowrap;font-weight:700}
+.smLine{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}.smLine b{font-size:23px;font-weight:800;white-space:nowrap}.smLine span{font-size:13px;color:var(--ink-2)}
+.smBars{display:flex;flex-direction:column;gap:11px}.smBars>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}.smBars span{font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}.smBars small{display:block;font-size:12px;color:var(--muted)}.smBars b{font-size:13.5px;font-weight:700;white-space:nowrap}.smBars u{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden;text-decoration:none}.smBars u i{display:block;height:100%;border-radius:4px;background:var(--smS)}.smBars .smChg{font-size:11.5px}.smCard .smChg.up{color:var(--c-done)}.smCard .smChg.dn{color:var(--c-no)}
+.smTop{list-style:none;margin:0;padding:0}.smTop li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}.smTop li:first-child{border-top:0}.smTop span{min-width:0;overflow-wrap:anywhere}.smTop small{display:block;font-size:12px;color:var(--muted)}.smTop b{flex:none;font-weight:700;white-space:nowrap}
+.smEx{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink-2)}.smEx li+li{margin-top:7px}.smEx b{color:var(--ink)}
+.sm :is(button):focus-visible{outline:2px solid var(--iris);outline-offset:-2px}
+@media (min-width:860px){.smBody{padding:22px 24px 40px}.smHero{padding:26px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:34px}.smHero>*{grid-column:1}.smHero .smTwo,.smHero .smThree{grid-column:2}.smHero .smTwo{grid-row:1/span 4;margin:0;align-self:center}.smHero .smThree{grid-row:5/span 2}.smTwo b{font-size:26px}.smBig{font-size:50px}.smGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.smCard{padding:20px 22px}.smCard.wide{grid-column:1/-1}.smMon{height:240px}.smMon span i{width:18px}.smMon .a{left:calc(50% - 19px)}}
+@media (prefers-reduced-motion:reduce){.sm{animation:none}}
 /* no double-tap zoom anywhere; pinch still works */
 html,body,body *{touch-action:manipulation}
 /* order picture (star map etc.) */
@@ -3415,7 +3351,7 @@ input[type="date"].input{position:relative}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2026-12-31-home"></script>
+<script src="push/rules.js?v=2026-12-31-summary"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -4140,7 +4076,7 @@ function hxActions(main){main.querySelectorAll('.pagehead .actions button,.pageh
 function hxMotion(root){
   if(reduced())return;
   const nums=[];const re=/^(\D{0,2}?)([−-]?)(\d{1,3}(?:,\d{3})*|\d+)(\.\d+)?(\s?[₾%$€]?)$/;
-  root.querySelectorAll('.num,.mgSum,.val,.rbig,.rtiles b,.mgStat b,.mgImportNum b').forEach(el=>{if(nums.length>=40||el.closest('.mgLi,table,.erow,.pkDays'))return;
+  root.querySelectorAll('.num,.mgSum,.val,.mgStat b,.mgImportNum b').forEach(el=>{if(nums.length>=40||el.closest('.mgLi,table,.erow,.pkDays'))return;
     const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const t=tn.textContent.trim(),m=t.match(re);if(!m)return;
     const v=+(m[3].replace(/,/g,'')+(m[4]||''));if(!v||v<10&&!m[4])return;if(parseFloat(getComputedStyle(el).fontSize)<15)return;
     nums.push({tn,pre:m[1]+m[2],v,dec:m[4]?m[4].length-1:0,suf:m[5]||'',orig:tn.textContent})});
@@ -4159,7 +4095,7 @@ function fillMonthSel(){
 }
 function route(){const h=(location.hash||'').slice(1);if(PAGES.some(p=>p.id===h)||h==='add'){S.view=h}try{if(!(history.state&&history.state.mars))history.replaceState({mars:1,n:0,v:S.view},'')}catch(e){}S.animate=true;render();if(h==='search'&&S.view!=='connect')setTimeout(()=>openSearch(),300)}
 // how: 'tab' (tab bar, More, sidebar: starts fresh), 'back', or nothing (a link inside a page: Back returns here).
-function go(v,how){const pop=how==='pop';if(!pop&&v==='orders'&&how!=='home-orders')S.ord.homeFocus=null;if(REP)closeRecap();if(v==='recap'){closeMore();return openRecap('month')}fillMonthSel();(S.scrollMem||(S.scrollMem={}))[S.view]=scrollY;
+function go(v,how){const pop=how==='pop';if(!pop&&v==='orders'&&how!=='home-orders')S.ord.homeFocus=null;if(REP)closeRecap();if(v==='recap'){closeMore();return openRecap('year')}fillMonthSel();(S.scrollMem||(S.scrollMem={}))[S.view]=scrollY;
   const st=S.stack||(S.stack=[]),at=st.indexOf(v);
   if(how==='tab')st.length=0;else if(at>=0){st.length=at;how='back'}else if(v!==S.view&&S.view!=='add'&&S.view!=='connect')st.push(S.view);
   S.navAnim=how==='back'?'back':how==='tab'?'fade':'push';const keep=how==='tab'||how==='back';if(pop&&navDepth()===0)st.length=0;S.view=v;if(!pop)navPush({v});if(v==='add'&&how!=='owner')S.draft=null;S.animate=true;render();$('#main').focus({preventScroll:true});window.scrollTo({top:keep&&S.scrollMem[v]||0});topState()}
@@ -4210,30 +4146,12 @@ function render(){
   main.querySelectorAll('.tabs').forEach(t=>{const b=t.querySelector('[aria-selected="true"]');if(b&&t.scrollWidth>t.clientWidth)t.scrollLeft+=b.getBoundingClientRect().left-t.getBoundingClientRect().left-(t.clientWidth-b.offsetWidth)/2});
   topState();
 }
-function countUp(root){
-  const els=root.querySelectorAll('.cu');if(!els.length)return;const t0=performance.now(),D=900;
-  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,3);els.forEach(el=>{el.textContent=fmt(+el.dataset.v*e)});if(k<1)requestAnimationFrame(step)};
-  els.forEach(el=>el.textContent='0');requestAnimationFrame(step);
-}
 function banner(){
   if(S.loaded.none&&!S.db)return `<div class="banner">This page saves to your Claude account. Open it inside Claude while signed in to load Astroman's numbers.</div>`;
   if(!S.canWrite)return `<div class="banner">You have view-only access. Ask Rezi for edit access to add records.</div>`;
   return '';
 }
 function loadingOr(html){if(S.hosted&&!S.db)return vConnect();return (S.db&&!(S.loaded.tx&&S.loaded.sales))?`<div class="panel empty"><b>Loading Astroman's books…</b>Pulling sales, expenses and products from storage.</div>`:html}
-
-/* ============================== starfield ============================== */
-let starRAF=0;
-function starfield(cv){
-  cancelAnimationFrame(starRAF);if(!cv)return;const ctx=cv.getContext('2d');const dpr=Math.min(2,devicePixelRatio||1);
-  const W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
-  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-  const stars=Array.from({length:Math.round(W*H/2600)},()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.2+.25,p:rnd()*6.28,s:.4+rnd()*1.4}));
-  const draw=t=>{ctx.clearRect(0,0,W,H);for(const s of stars){const a=.35+.45*Math.sin(s.p+t*.0012*s.s);ctx.globalAlpha=Math.max(.08,a);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill()}
-    ctx.globalAlpha=1;};
-  if(reduced()){draw(0);return}
-  const loop=t=>{if(!document.body.contains(cv))return;if(!document.hidden)draw(t);starRAF=requestAnimationFrame(loop)};starRAF=requestAnimationFrame(loop);
-}
 
 function skyfield(){}
 function applyTheme(t){document.documentElement.dataset.theme=t==='light'?'light':'dark';document.querySelector('meta[name=theme-color]').content=t==='light'?'#FFFFFF':'#161330'}
@@ -5376,158 +5294,174 @@ function recapPeriod(mode,m){
     if(!live)return {ms:[m],live,label:kaM(m)+' '+m.slice(0,4),eyebrow:'თვის შეჯამება',sub:recapDays(m,daysIn(m)),cur:[[m]],curLbl:kaM(m)+' '+m.slice(0,4),cmp:[[pm]],cmpLbl:kaM(pm)+(pm.slice(0,4)===m.slice(0,4)?'':' '+pm.slice(0,4)),ly:[[ly]],lyLbl:kaM(ly)+' '+ly.slice(0,4)};
     const n=Math.min(fin,daysIn(pm)),L=Math.min(fin,daysIn(ly));
     return {ms:[m],live,label:recapDays(m,td),eyebrow:'მიმდინარე თვე · დღემდე',sub:m.slice(0,4)+' · დღევანდელი დღის ჩათვლით',cur:n?[[m,n]]:[],curLbl:n?recapDays(m,n):'',cmp:n?[[pm,n]]:[],cmpLbl:n?recapDays(pm,n)+(pm.slice(0,4)===m.slice(0,4)?'':' '+pm.slice(0,4)):'',ly:n?[[ly,Math.min(n,L)]]:[],lyLbl:n?recapDays(ly,Math.min(n,L))+' '+ly.slice(0,4):''}}
-  let y=now.slice(0,4);const done=yearMonths(y).filter(x=>x<now);
-  if(!done.length){y=String(+y-1);const ms=yearMonths(y);return {ms,live:false,label:y,eyebrow:'წლის შეჯამება',sub:kaM(ms[0])+' – '+kaM(ms[ms.length-1])+' '+y,cur:ms.map(x=>[x]),curLbl:y,cmp:ms.map(x=>[ago(x)]),cmpLbl:String(+y-1),ly:[],lyLbl:''}}
-  const cur=done.map(x=>[x]).concat(fin?[[now,fin]]:[]),cmp=done.map(x=>[ago(x)]).concat(fin?[[ago(now),Math.min(fin,daysIn(ago(now)))]]:[]);const end=cmp[cmp.length-1];
-  return {ms:done.concat(now),live:true,label:y+' · დღემდე',eyebrow:'წლის შეჯამება',sub:'1 '+kaM(done[0])+' – '+td+' '+kaM(now)+' '+y+', დღევანდელი დღის ჩათვლით',cur,curLbl:'',cmp,cmpLbl:'1 '+kaMs(cmp[0][0])+' – '+(end[1]||daysIn(end[0]))+' '+kaMs(end[0])+' '+end[0].slice(0,4),ly:[],lyLbl:''}
-}
-function waterfall(A){
-  const st=[];let run=0;
-  const add=(k,v,t,sub)=>{const y0=t==='in'||t==='out'?run:0,y1=y0+v;run=y1;st.push({k,v,t,y0,y1,sub})};
-  add('გაყიდვები',A.sales,'in',fmt(A.orders)+' შეკვეთა');
-  add('საქონელი',-A.cogs,'out',A.sales?pct(A.cogs,A.sales)+'%':'');
-  add('საოპერაციო მოგება',A.gross,'tot',A.sales?pct(A.gross,A.sales)+'% მარჟა':'');
-  if(A.otherInc)add('სხვა შემოსავალი',A.otherInc,'in','');
-  add('ხარჯები',-A.opex,'out',A.sales?pct(A.opex,A.sales)+'%':'');
-  add('გადასახადები',-A.tax,'out',A.sales?pct(A.tax,A.sales)+'%':'');
-  add('სუფთა მოგება',A.net,'net',A.sales?pct(A.net,A.sales)+'%':'');
-  const vs=st.flatMap(s=>[s.y0,s.y1]);const top=Math.max(1,...vs),bot=Math.min(0,...vs);
-  // a phone gets one row per step, so nothing has to be scrolled sideways
-  if(innerWidth<700){const X=v=>(v-bot)/(top-bot)*100;
-    return `<div class="rwf">${st.map((s,i)=>`<div class="${s.t}"><span>${esc(s.k)}${s.sub?` <em>${esc(s.sub)}</em>`:''}</span><b class="num">${s.t==='out'||s.v<0?'−':''}${gel(Math.abs(s.v))}</b><u><i style="--j:${i};left:${X(Math.min(s.y0,s.y1))}%;width:${Math.max(.8,Math.abs(X(s.y1)-X(s.y0)))}%;background:${s.t==='in'?'var(--c1)':s.t==='out'?'var(--c3)':s.v<0?'var(--bad)':'var(--c2)'}"></i></u></div>`).join('')}</div>`}
-  const W=720,H=330,pl=8,pr=8,pt=30,pb=54,iw=W-pl-pr,ih=H-pt-pb;const sy=v=>pt+(top-v)/(top-bot)*ih;
-  const gw=iw/st.length,bw=Math.min(66,gw*.62);let g=`<line x1="${pl}" x2="${W-pr}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--line)"/>`;
-  st.forEach((s,i)=>{const x=pl+gw*i+(gw-bw)/2;const a=sy(Math.max(s.y0,s.y1)),b=sy(Math.min(s.y0,s.y1));const h=Math.max(2,b-a);
-    const c=s.t==='in'?'var(--c1)':s.t==='out'?'var(--c3)':s.v<0?'var(--bad)':'var(--c2)';
-    if(i<st.length-1)g+=`<line x1="${x+bw}" x2="${x+gw}" y1="${sy(s.y1)}" y2="${sy(s.y1)}" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>`;
-    g+=`<g class="wf" style="--j:${i}"><rect x="${x}" y="${a}" width="${bw}" height="${h}" rx="5" fill="${c}" ${s.t==='out'?'opacity=".85"':''}/>
-     <text x="${x+bw/2}" y="${s.v<0&&s.t!=='out'?b+15:a-8}" text-anchor="middle" class="wv">${s.t==='out'||s.v<0?'−':''}${fmt(Math.abs(s.v))}</text></g>
-     <text x="${x+bw/2}" y="${H-pb+20}" text-anchor="middle" class="wk">${esc(s.k)}</text><text x="${x+bw/2}" y="${H-pb+36}" text-anchor="middle" class="ws">${esc(s.sub)}</text>`});
-  return `<div class="legend"><span><i style="background:var(--c1)"></i>შემოსავალი</span><span><i style="background:var(--c3)"></i>ხარჯი</span><span><i style="background:var(--c2)"></i>მოგება</span></div><div class="scrollx"><svg viewBox="0 0 ${W} ${H}" class="wfall" role="img" aria-label="გაყიდვებიდან სუფთა მოგებამდე" style="min-width:${innerWidth<700?560:0}px">${g}</svg></div>`;
+  // a year: the one asked for, or this one (in January the one that has just ended, whole)
+  const cy=now.slice(0,4),y=(m||'').slice(0,4)||(yearMonths(cy).some(x=>x<now)?cy:String(+cy-1)),done=yearMonths(y).filter(x=>x<now);
+  if(y<cy)return {ms:done,live:false,label:y+' წელი',eyebrow:'წლის შეჯამება',sub:'1 იანვარი – 31 დეკემბერი '+y,cur:done.map(x=>[x]),curLbl:y,cmp:done.map(x=>[ago(x)]),cmpLbl:String(+y-1),ly:[],lyLbl:''};
+  const cur=done.map(x=>[x]).concat(fin?[[now,fin]]:[]),cmp=done.map(x=>[ago(x)]).concat(fin?[[ago(now),Math.min(fin,daysIn(ago(now)))]]:[]);
+  return {ms:done.concat(now),live:true,label:y+' წელი',eyebrow:'წლის შეჯამება',sub:(done.length||td>1?'1 '+kaM(done[0]||now)+' – ':'')+td+' '+kaM(now)+' '+y+', დღევანდელი დღის ჩათვლით',cur,curLbl:'',cmp,cmpLbl:String(+y-1),ly:[],lyLbl:''}
 }
 const PAY_KA={pos:'ბარათი (ტერმინალი)',bog:'BOG გადარიცხვა',tbc:'TBC გადარიცხვა',wolt:'Wolt',glovo:'Glovo',cash:'ნაღდი',personal:'რეზის პირადი ანგ.',extra:'Extra.ge',cod:'ნაღდი მიტანისას',pending:'მოლოდინში',installment:'განვადება',other:'სხვა',split:'ნაღდი + ბარათი/გადარიცხვა',unknown:'არ არის მითითებული'};
 // how a sales row or an order was paid, each part under its own method: a split sale gives two lines, any other one.
 // Every total by payment method goes through rowPays, so the sale itself is still counted once in revenue.
 const rowPays=r=>r&&r.pay==='split'&&r.parts?payParts(r):[[r.pay,+r.a||0]];
 const payText=(r,N,alt)=>r&&r.pay==='split'&&r.parts?payParts(r).map(([k,v])=>(N[k]||PAYS[k]||k)+' '+gel(v,v%1?2:0)).join(' + '):N[r.pay]||alt||'';
-// The best products of register months: every line sold with a known cost, order discounts spread over the lines.
-function registerItems(rows){
-  const out=new Map();const put=(b,n,q,r,p)=>{const k=(b||'')+'|'+n.toLowerCase();const o=out.get(k)||{c:b||'',n,q:0,r:0,p:0};o.q+=q;o.r+=r;o.p+=p;out.set(k,o)};
-  rows.forEach(r=>{if(r.corp){const c=S.corp.get(r.corp);if(cpLive(c))c.lines.forEach(l=>{const u=cpUnit(l);if(u==null)return;const q=+l.q||0,v=q*(+l.p||0);put(l.b,String(l.n||''),q,v,v-u*q)});return}
-    const o=r.reg&&S.pos.get(r.reg);if(!o||o.status==='void'||!o.lines)return;const gross=o.lines.reduce((a,l)=>a+lineRev(l),0);const k=gross>0?Math.max(0,gross-Math.max(0,(+o.disc||0)-o.lines.reduce((a,l)=>a+(+l.d||0),0)))/gross:1;
-    o.lines.forEach(l=>{const c=costOf(l.b);if(c==null)return;const q=+l.q||0,v=lineRev(l)*k;put(l.b,String(S.catalog.get(l.b)?.n||l.n||''),q,v,v-c*q)})});
-  return [...out.values()]}
 // One period for the recap window: real profit (sales − cost of the items sold − running costs − taxes),
 // how sales were paid, costs, stock as an asset and the best products.
 function recapModel(mode,m){
-  const R=recapPeriod(mode,m);const D=R.ms.map(x=>metrics(x));const A=aggregate(D);A.rows=D.flatMap(d=>d.rows);
+  const R=recapPeriod(mode,m);const D=R.ms.map(x=>metrics(x));const A=aggregate(D);A.rows=D.flatMap(d=>d.rows);A.est=D.some(d=>d.est&&d.sales>0);
+  const lyThin=mode==='month'&&R.ly.length>0&&recapThin(R.ly[0][0]),gap=mode==='month'&&recapThin(R.ms[0]),skipped=[];
+  if(gap||mode==='month'&&R.cmp.length&&recapThin(R.cmp[0][0]))R.cmp=[];if(gap)R.ly=[];
+  // years are compared month by month, and only months both years have on record
+  if(mode==='year'){const ok=R.cmp.map(([x],i)=>{const good=metrics(x).sales>0&&!recapThin(x)&&metrics(R.cur[i][0]).sales>0&&!recapThin(R.cur[i][0]);if(!good&&(metrics(x).sales>0||recapThin(R.cur[i][0])))skipped.push(recapThin(R.cur[i][0])?R.cur[i][0]:x);return good});R.cur=R.cur.filter((_,i)=>ok[i]);R.cmp=R.cmp.filter((_,i)=>ok[i]);R.pairs=R.cur.length}
   const sum=L=>{const X=L.map(([x,n])=>n?metricsTo(x,n):metrics(x));return Object.assign(aggregate(X),{shared:X.some(d=>d.shared)})};
   // CA is the shown period cut to finished days; PA the period before it; LA the same days a year earlier
-  const CA=sum(R.cur),PA=sum(R.cmp),LA=sum(R.ly);const inR=d=>d&&d.slice(0,7)>=R.ms[0]&&d.slice(0,7)<=R.ms[R.ms.length-1];
-  const delta=(a,b,inv)=>{if(!b||a*b<0)return '';const c=Math.round((a-b)/Math.abs(b)*100);const good=inv?c<=0:c>=0;return `<span class="${good?'up':'down'}">${c>=0?'▲':'▼'} ${fmt(Math.abs(c))}%</span>`};
-  const ch=(f,inv)=>{if(!(PA.sales>0))return '';return `${delta(f(CA),f(PA),inv)} ${esc(R.cmpLbl)}: ${gel(f(PA))}`};
+  const CA=sum(R.cur),PA=sum(R.cmp),LA=sum(R.ly);
   const pays={};A.rows.forEach(r=>rowPays(r).forEach(([p,v])=>{const k=p||'unknown';const o=pays[k]||(pays[k]={v:0,n:0});o.v+=v;o.n++}));
-  const payRows=Object.entries(pays).filter(([,o])=>o.v>0).sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>({k:PAY_KA[k]||k,v:o.v,n:o.n,hi:k==='personal'||k==='cash'||k==='cod'}));
-  const loanTot=[...S.loan.values()].filter(e=>e.kind==='spend'&&inR(e.date)).reduce((a,e)=>a+(+e.gel||0),0);
-  const goods=allTx().filter(t=>inR(t.date)&&CAT[t.cat]?.g==='goods');const sup={};goods.forEach(t=>{const k=(t.vendor||'').trim()||catLabel(t.cat);sup[k]=(sup[k]||0)+(+t.gel||0)});
-  const sups=Object.entries(sup).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  let op=null;try{op=opModel()}catch(e){}
-  const cats=CATS.filter(c=>['opex','tax'].includes(c.g)&&A.by[c.id]>0).map(c=>({c,v:A.by[c.id],now:CA.by[c.id]||0,p:PA.by[c.id]||0})).sort((a,b)=>b.v-a.v);
-  // a sale history covering the period beats single monthly reports; register months know their own items
-  const yd=mode==='year'?[...S.itemsYear.values()].find(d=>d.hasCost&&d.from>=R.ms[0]&&d.to<=R.ms[R.ms.length-1]):null;
-  const it=new Map();const addRows=rows=>(rows||[]).forEach(r=>{const k=(r.c||'')+'|'+r.n.toLowerCase();const o=it.get(k)||{n:r.n,q:0,r:0,p:0};o.q+=+r.q||0;o.r+=+r.r||0;o.p+=+r.p||0;it.set(k,o)});
-  if(yd)addRows(yd.rows);const itMs=[],regMs=[];
-  R.ms.forEach((x,i)=>{if(yd&&x>=yd.from&&x<=yd.to)return;const d=S.items.get(x);if(d&&d.hasCost){addRows(d.rows);itMs.push(x)}else if(S.sales.get(x)?.virtual&&D[i].rows.length){addRows(registerItems(D[i].rows));regMs.push(x)}});
-  const best=[...it.values()].filter(r=>r.p>0).sort((a,b)=>b.p-a.p).slice(0,6);
-  const est=D.filter(d=>d.est&&d.sales>0);const unpaid=A.rows.filter(r=>r.paid===false);
-  const lastTx=D.flatMap(d=>d.list).filter(t=>!t.virtual&&t.date&&t.date<=today()&&['opex','tax','goods'].includes(CAT[t.cat]?.g)).reduce((x,t)=>t.date>x?t.date:x,'');
-  return {mode,R,D,A,CA,PA,LA,year:R.ms[0].slice(0,4)<thisMonth().slice(0,4)&&mode==='year'?R.ms[0].slice(0,4):recapYear(),delta,ch,payRows,loanTot,sups,op,cats,best,yd,itMs,regMs,est,unpaid,lastTx,neg:A.net<0};
+  const payRows=Object.entries(pays).filter(([,o])=>o.v>0).sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>({k:PAY_KA[k]||k,v:o.v,n:o.n}));
+  const y=R.ms[0].slice(0,4),now=mode==='year'?y===recapYear():R.live;
+  return {mode,R,D,A,CA,PA,LA,gap,lyThin,skipped,year:y,payRows,items:recapItems(R.ms),still:now?recapStill():null,unpaid:A.rows.filter(r=>r.paid===false)};
 }
 // the year behind the year button: this one, or in January the one that just ended
 function recapYear(){const y=thisMonth().slice(0,4);return thisMonth().slice(5)==='01'?String(+y-1):y}
 const dayKa=d=>(+d.slice(8))+' '+kaM(d.slice(0,7));
-function recapSlides(X){
-  const {mode,R,D,A,CA,PA,LA,delta,ch,payRows,loanTot,sups,op,cats,best,yd,itMs,regMs,est,unpaid,lastTx,neg}=X;
-  const a=(i,h)=>`<div class="ra" style="--d:${i*110}ms">${h}</div>`;const n=v=>`<span class="cu" data-v="${+v||0}">0</span>`;
-  const bars=(rows,color)=>{const mx=Math.max(1,...rows.map(r=>Math.abs(r.v)));return `<div class="bars">${rows.map(r=>`<div class="bar${r.hi?' hi':''}"><div class="name" title="${esc(r.k)}">${esc(r.k)}</div><div class="track"><div class="fill" style="width:${Math.max(2,Math.abs(r.v)/mx*100)}%;background:${r.c||color}"></div></div><div class="amt num">${gel(r.v)}${r.sub?`<small>${r.sub}</small>`:''}</div></div>`).join('')}</div>`};
-  const tiles=L=>`<div class="rtiles">${L.map(([k,v,s])=>`<div><span>${k}</span><b class="num">${v}</b>${s?`<em>${s}</em>`:''}</div>`).join('')}</div>`;
-  const table=(cols,rows)=>`<div class="rcmp" style="--n:${cols.length-1}"><div class="h">${cols.map(c=>`<span>${c}</span>`).join('')}</div>${rows.map(([k,...v])=>`<div><span>${k}</span>${v.map(x=>`<b class="num">${x}</b>`).join('')}</div>`).join('')}</div>`;
-  const month=mode==='month',live=month&&R.live,ap=est.length?'≈ ':'';
-  const out=[];const add=(t,h)=>out.push([t,h]);
-  // 1 · the result, today next to yesterday, and where every lari of sales went
-  const base=A.sales+A.otherInc;const parts=[['საქონელი',A.cogs,'#f59e0b'],['ხარჯები',A.opex,'#ec4899'],['გადასახადები',A.tax,'#0ea5e9']];if(!neg)parts.push(['მოგება',A.net,'#10b981']);
-  const tot=parts.reduce((s,p)=>s+p[1],0)||1;
-  const C2=2*Math.PI*52;let acc=0;const ring=`<svg class="rdonut" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" class="rdt"/>${parts.map(([,v,c],j)=>{const L=Math.max(0,v)/tot*C2;const o=acc;acc+=L;return `<circle cx="70" cy="70" r="52" stroke="${c}" stroke-dasharray="${Math.max(0,L-2)} ${C2}" stroke-dashoffset="${-o}" style="--j:${j};--L:${L}"/>`}).join('')}<text x="70" y="66" text-anchor="middle" class="rdv">${base?pct(neg?0:A.net,base):0}%</text><text x="70" y="86" text-anchor="middle" class="rdl">${neg?'ზარალი':'მოგება'}</text></svg>`;
-  const split=`<div class="rsplit">${ring}<div class="rsplit-l">${parts.map(([k,v,c])=>`<div><i style="background:${c}"></i><span>${k}</span><b class="num">${gel(v)}</b><em>${base?pct(v,base):0}%</em></div>`).join('')}</div></div>`;
-  const two=(k,sub,v,c)=>`<div class="${v<0?'neg':''}"><span>${k}</span><b class="num">${ap}${n(v)}<small> ₾</small></b><em>${sub}</em>${c?`<p>${c}</p>`:''}</div>`;
-  let day='';if(live){const row=(t,d)=>{const o=dayOf(d),M=metrics(d.slice(0,7)),G=marsDayProfit(o,M,!!S.sales.get(d.slice(0,7))?.virtual,d===today());return [`${t}<em>${+d.slice(8)} ${kaMs(d.slice(0,7))} · ${o.n} შეკვ.</em>`,fmt(o.a),G.value==null?'—':fmt(G.value),G.net==null?'—':fmt(G.net)]};
-    day=`<div class="rcard">${table(['₾','გაყიდვები','საოპერაციო','სუფთა'],[row('დღეს',today()),row('გუშინ',addDay(today(),-1))])}<div class="rhint">${dayOf(today()).n?'':'დღეს გაყიდვა ჯერ არ არის. '}${DAY_NET_KA}</div></div>`}
-  add('შედეგი',a(0,`<div class="rk">${esc(R.eyebrow)}</div>`)+a(1,`<h2 class="rh">${esc(R.label)}</h2><div class="rper">${esc(R.sub)}</div>`)+a(2,`<div class="rtwo">${two('საოპერაციო მოგება','გაყიდვები − საქონელი',A.gross,ch(x=>x.gross))}${two('სუფთა მოგება','ხარჯებისა და გადასახადების შემდეგ',A.net,ch(x=>x.net))}</div>`)+a(3,tiles([['გაყიდვები',gel(A.sales)],['შეკვეთები',fmt(A.orders)],['საშუალო ჩეკი',gel(A.aov)]]))+(day?a(4,day):'')+a(5,`<div class="rcard"><div class="rsub">ყოველი 100 ₾ გაყიდვიდან ${neg?'':`<b>${base?pct(A.net,base):0} ₾</b> დარჩა მოგებად`}</div>${split}</div>`));
-  // 2 · sales: against other periods, the trend and how customers paid
+// A month with far fewer sales written down than the rest of its year (September 2025 has 7) is a gap in the records, not a
+// bad month: it is never used for comparisons.
+function recapThin(m){if(m>=thisMonth())return false;const L=yearMonths(m.slice(0,4)).filter(x=>x<thisMonth()).map(x=>metrics(x).orders).filter(n=>n>0).sort((a,b)=>a-b);
+  return L.length>3&&metrics(m).orders<L[L.length>>1]*.35}
+// What was sold in these months, product by product: a yearly or monthly Optimo report, or Mars's own orders. Products are
+// matched by code, so one product sold through both is one line. Profit stays empty where the cost is not known.
+function recapItems(ms){
+  const out=new Map(),ins=new Set(ms),miss=[],src=[];
+  const put=(c,n,q,r,p)=>{const b=c?wayProduct(c)||String(c):'';const k=b||norm(n);let o=out.get(k);if(!o)out.set(k,o={b,n:(b&&S.catalog.get(b)||{}).n||n,q:0,r:0,p:0,unk:0});o.q+=q;o.r+=r;if(p==null)o.unk+=r;else o.p+=p};
+  const rep=d=>(d.rows||[]).forEach(r=>put(r.c,r.n,+r.q||0,+r.r||0,d.hasCost?+r.p||0:null));
+  const cov=new Set();for(const d of S.itemsYear.values()){if(!d.from||!d.to||!(d.rows||[]).length)continue;const span=monthsBetween(d.from,d.to);if(span.length>1&&span.every(x=>ins.has(x)&&!cov.has(x))){rep(d);span.forEach(x=>cov.add(x));src.push('Optimo '+kaMs(d.from)+'–'+kaMs(d.to))}}
+  ms.forEach(m=>{if(cov.has(m))return;const s=S.sales.get(m),d=S.items.get(m);
+    if(s&&s.virtual){s.rows.forEach(r=>{
+        if(r.corp){const c=S.corp.get(r.corp);if(cpLive(c))c.lines.forEach(l=>{const q=+l.q||0,v=q*(+l.p||0),u=cpUnit(l);put(l.b,String(l.n||''),q,v,u==null?null:v-u*q)});return}
+        const o=r.reg&&S.pos.get(r.reg);if(!o||o.status==='void'||!o.lines)return;const g=o.lines.reduce((a,l)=>a+lineRev(l),0),k=g>0?Math.max(0,g-Math.max(0,(+o.disc||0)-o.lines.reduce((a,l)=>a+(+l.d||0),0)))/g:1;
+        o.lines.forEach(l=>{const q=+l.q||0,v=lineRev(l)*k,c=costOf(l.b);put(l.b,String(l.n||''),q,v,c==null?null:v-c*q)})});if(s.rows.length)src.push('Mars '+kaMs(m))}
+    else if(d&&(d.rows||[]).length){rep(d);src.push('Optimo '+kaMs(m))}
+    else if(metrics(m).sales>0)miss.push(m)});
+  return {rows:[...out.values()].filter(o=>o.q>0||o.r>0),miss,src}}
+// Months with no product report still have the name typed in the order sheet: sums by that name, without profit.
+function recapWritten(ms){const m=new Map();ms.forEach(x=>(S.sales.get(x)?.rows||[]).forEach(r=>{const n=String(r.p||'').trim();if(!n)return;const k=norm(n).replace(/\s+/g,' ');const o=m.get(k)||{n,q:0,r:0};o.q++;o.r+=+r.a||0;m.set(k,o)}));return [...m.values()].sort((a,b)=>b.r-a.r)}
+// Money standing still: in stock, with a known cost, and not one sold in 60 days. Goods that arrived in the last 45 days
+// are left out. Only once Mars has 60 days of its own orders.
+function recapStill(){
+  const from=addDay(today(),-60);if(from<regFrom()+'-01')return null;const sold=new Set(),add=l=>{if(l.b)sold.add(wayProduct(l.b)||String(l.b))};
+  S.pos.forEach(o=>{if(o&&o.lines&&o.status!=='void'&&(o.day||'')>=from)o.lines.forEach(add)});S.corp.forEach(c=>{if(cpLive(c)&&(c.day||'')>=from)c.lines.forEach(add)});
+  shipList().forEach(s=>{if(s.arrivedAt&&s.arrivedAt>=addDay(today(),-45))shipCalc(s).lines.forEach(l=>add({b:l.sku}))});
+  const gone=goneSet(),L=[];S.catalog.forEach(x=>{if(!x||!x.b||x.mto||gone.has(String(x.b))||sold.has(String(x.b)))return;const q=availQ(x);if(q>0&&+x.cost>0)L.push({n:x.n,q,v:q*x.cost})});
+  return L.sort((a,b)=>b.v-a.v)}
+// What went well and what did not. Every point is one recorded figure next to the figure it is measured against.
+function recapPoints(X){
+  const {mode,R,D,A,CA,PA,LA,items,lyThin}=X,good=[],bad=[],up=(L,ic,t,s)=>L.push({ic,t,s}),share=M=>M.sales>0?(M.opex+M.tax)/M.sales:0,ap=A.est?'≈ ':'';
+  const p=(a,b)=>Math.round((a-b)/Math.abs(b)*100),n1=n=>gel(Math.round(n)),mk=m=>kaM(m);
+  const sold=items.rows.slice(),withP=sold.filter(r=>!r.unk&&r.r>0),top=withP.slice().sort((a,b)=>b.p-a.p)[0];
+  const am=withP.reduce((a,r)=>a+r.p,0)/Math.max(1,withP.reduce((a,r)=>a+r.r,0)),thin=withP.filter(r=>r.r>=Math.max(300,A.sales*.008)&&r.p/r.r<.35).sort((a,b)=>(am*b.r-b.p)-(am*a.r-a.p))[0];
+  const grew=(cur,base,k,min)=>CATS.filter(c=>['opex','tax'].includes(c.g)).map(c=>({c,v:cur.by[c.id]||0,b:(base.by[c.id]||0)*k})).filter(o=>o.v-o.b>=min&&o.v>o.b*1.4).sort((a,b)=>(b.v-b.b)-(a.v-a.b));
+  const cat=c=>c.ka||c.en;
+  // what the biggest payment of a category was for, as it was written down
+  const what=(d,c)=>{const t=d.list.filter(t=>t.cat===c.id&&!t.virtual).sort((a,b)=>b.gel-a.gel)[0],n=t&&String(t.note||t.vendor||'').trim();return n&&n.length<=34&&/^[\p{L}\d]/u.test(n)&&!/excel/i.test(n)?`, ${n}`:''};
+  if(mode==='year'){
+    const F=D.filter(d=>d.sales>0&&!recapThin(d.m));if(!F.length)return {good,bad};const best=F.slice().sort((a,b)=>b.sales-a.sales)[0],worst=F.slice().sort((a,b)=>a.sales-b.sales)[0],ly=String(+R.ms[0].slice(0,4)-1);
+    if(PA.sales>0&&CA.sales>0){const c=p(CA.sales,PA.sales);up(c>=0?good:bad,'📈',c>=0?`გაყიდვები ${c}%-ით გაიზარდა`:`გაყიდვები ${-c}%-ით შემცირდა`,`${n1(PA.sales)} → ${n1(CA.sales)}, ${ly} წელთან იგივე ${R.pairs} თვის შედარებით`)}
+    let rec=true;S.sales.forEach((s,m)=>{if(m<best.m&&metrics(m).sales>=best.sales)rec=false});
+    if(F.length>1)up(good,'🏆',`საუკეთესო თვე: ${mk(best.m)}`,`${n1(best.sales)} გაყიდვა, ≈ ${n1(best.net)} სუფთა მოგება${rec&&firstMonth()<best.m?`. ეს რეკორდია ${firstMonth().slice(0,4)} წლიდან`:''}`);
+    const loss=F.filter(d=>d.net<0),win=F.length-loss.length;if(win>loss.length)up(good,'✅',`${F.length} თვიდან ${win} მოგებით დაიხურა`,`წლის სუფთა მოგება ${ap}${n1(A.net)}, ყოველი 100 ₾ გაყიდვიდან ${pct(A.net,A.sales)} ₾`);
+    if(PA.sales>0&&CA.sales>0){const a=share(CA)*100,b=share(PA)*100;if(Math.abs(a-b)>=2)up(a<b?good:bad,'💸',a<b?'ხარჯების წილი შემცირდა':'ხარჯების წილი გაიზარდა',`ყოველი 100 ₾ გაყიდვიდან ${Math.round(a)} ₾ წავიდა ხარჯებსა და გადასახადებში, ${ly} წელს კი ${Math.round(b)} ₾`)}
+    if(top)up(good,'⭐',`ყველაზე მომგებიანი: ${top.n}`,`${fmt(top.q)} ცალი, ${n1(top.r)} გაყიდვა, ${n1(top.p)} საოპერაციო მოგება`);
+    if(loss.length){const avg={by:{}};CATS.forEach(c=>avg.by[c.id]=F.reduce((a,d)=>a+(d.by[c.id]||0),0)/F.length);
+      up(bad,'🔻',`ზარალიანი თვე: ${loss.map(d=>mk(d.m)).join(', ')}`,loss.map(d=>{const g=grew(d,avg,1,200)[0];return `${mk(d.m)} ${n1(d.net)}${g?` (${cat(g.c)}${what(d,g.c)} ${n1(g.v)}, საშუალოდ ${n1(g.b)})`:''}`}).join('; '))}
+    const sh=pct(best.sales,A.sales),rest=F.filter(d=>d!==best);if(rest.length>4&&sh>=25)up(bad,'⚖️',`წლის გაყიდვების ${sh}% ერთ თვეზე მოდის`,`დანარჩენ ${rest.length} თვეში საშუალოდ ${n1(rest.reduce((a,d)=>a+d.sales,0)/rest.length)} გაიყიდა და თვეში ${n1(rest.reduce((a,d)=>a+d.net,0)/rest.length)} სუფთა მოგება დარჩა`);
+    if(rest.length>4)up(bad,'📉',`ყველაზე სუსტი გაყიდვები: ${mk(worst.m)}`,`${n1(worst.sales)}, დანარჩენ თვეებში საშუალოდ ${n1((A.sales-worst.sales-best.sales)/Math.max(1,F.length-2))} (${mk(best.m)} არ ითვლება)`);
+    if(PA.sales>0&&CA.sales>0){const g=grew(CA,PA,CA.sales/PA.sales,500)[0];if(g){const was=PA.by[g.c.id]||0;up(bad,'🧾',`გაყიდვებზე სწრაფად იზრდება: ${cat(g.c)}`,`${n1(was)} → ${n1(g.v)}, ${ly} წელთან იგივე თვეებით`)}}
+  }else{
+    const M=D[0],m=M.m,ys=yearMonths(m.slice(0,4)).filter(x=>x!==m&&x<=thisMonth()&&metrics(x).sales>0&&!recapThin(x)).map(metrics);if(!M.sales||X.gap)return {good,bad};
+    const cmp=(P,l,ic)=>{if(!(P.sales>0&&CA.sales>0))return;const c=p(CA.sales,P.sales);if(Math.abs(c)<3)return;up(c>0?good:bad,ic,c>0?`გაყიდვები ${c}%-ით მეტია`:`გაყიდვები ${-c}%-ით ნაკლებია`,`${l}: ${n1(P.sales)}, ${R.live?R.curLbl:mk(m)}: ${n1(CA.sales)}`)};
+    if(LA.sales>0&&!lyThin)cmp(LA,R.lyLbl,'📈');cmp(PA,R.cmpLbl,'📊');
+    if(M.net<0){const avg={by:{}};CATS.forEach(c=>avg.by[c.id]=ys.reduce((a,d)=>a+(d.by[c.id]||0),0)/Math.max(1,ys.length));up(bad,'🔻','თვე ზარალით დაიხურა',`სუფთა შედეგი ${ap}${n1(M.net)}`)}
+    if(ys.length>3){const av=ys.reduce((a,d)=>a+d.sales,0)/ys.length,all=ys.concat(M),rank=all.filter(d=>d.net>M.net).length+1;
+      if(rank<=3&&M.net>0)up(good,'🏆',rank===1?'წლის საუკეთესო თვე სუფთა მოგებით':`სუფთა მოგებით წლის მე-${rank} თვე`,`${ap}${n1(M.net)}, ყოველი 100 ₾ გაყიდვიდან ${pct(M.net,M.sales)} ₾`);
+      const a=Math.round(share(M)*100),b=Math.round(ys.reduce((x,d)=>x+d.opex+d.tax,0)/ys.reduce((x,d)=>x+d.sales,0)*100);if(Math.abs(a-b)>=4)up(a<b?good:bad,'💸',a<b?'ხარჯებმა მცირე წილი წაიღო':'ხარჯებმა დიდი წილი წაიღო',`ყოველი 100 ₾ გაყიდვიდან ${a} ₾, წლის სხვა თვეებში ${b} ₾`);
+      const avg={by:{}};CATS.forEach(c=>avg.by[c.id]=ys.reduce((x,d)=>x+(d.by[c.id]||0),0)/ys.length);const g=grew(M,avg,Math.max(1,M.sales/av),250)[0];if(g)up(bad,'🧾',`დიდი ხარჯი: ${cat(g.c)}${what(M,g.c)}`,`${n1(g.v)}, წლის სხვა თვეებში საშუალოდ ${n1(avg.by[g.c.id])}`)}
+    const days=[];for(let i=1;i<=(R.live?+today().slice(8):daysIn(m));i++){const d=m+'-'+String(i).padStart(2,'0');days.push({d,...dayOf(d)})}
+    const bd=days.slice().sort((a,b)=>b.a-a.a)[0],zero=days.filter(d=>!d.n&&!(R.live&&d.d===today()));if(bd&&bd.a>0)up(good,'☀️',`საუკეთესო დღე: ${dayKa(bd.d)}`,`${n1(bd.a)}, ${bd.n} შეკვეთა`);
+    if(zero.length>=3)up(bad,'🌙',`${zero.length} დღე გაყიდვის გარეშე`,`${days.length} დღიდან ${days.length-zero.length} დღეს იყო ჩაწერილი გაყიდვა`);
+    if(top)up(good,'⭐',`ყველაზე მომგებიანი: ${top.n}`,`${fmt(top.q)} ცალი, ${n1(top.r)} გაყიდვა, ${n1(top.p)} საოპერაციო მოგება`);
+  }
+  if(thin)up(bad,'🏷️',`მცირე მოგება: ${thin.n}`,`${n1(thin.r)} გაყიდვიდან მხოლოდ ${n1(thin.p)} დარჩა (${pct(thin.p,thin.r)}%), საშუალოდ კი ${Math.round(am*100)}% რჩება`);
+  if(X.still&&X.still.length){const v=X.still.reduce((a,x)=>a+x.v,0);if(v>=1000)up(bad,'📦',`${n1(v)} დგას მარაგში გაუყიდავად`,`${X.still.length} პროდუქტი 60 დღეა არ გაყიდულა. ყველაზე ძვირი: ${X.still.slice(0,2).map(x=>x.n).join(', ')}`)}
+  if(X.unpaid.length)up(bad,'⏳',`${n1(X.unpaid.reduce((a,r)=>a+(+r.a||0),0))} ჯერ აუღებელია`,`${X.unpaid.length} გაყიდვა ჩაწერილია, მაგრამ ფული არ შემოსულა`);
+  return {good:good.slice(0,6),bad:bad.slice(0,6)}}
+// How a month's cost of goods is known, in a word or two, for the month table
+const recapHow=d=>!d.sales?'':recapThin(d.m)?'ნაკლული':d.src==='items'?(pct(Math.min(d.known,d.sales),d.sales))+'%':d.src==='sheet'?'შეკვეთებით':d.src==='optimo'?'Optimo':d.missing?'აკლია':'საშუალო';
+function recapPage(X){
+  const {mode,R,D,A,CA,PA,LA,items,gap,lyThin}=X,year=mode==='year',ap=A.est?'≈ ':'',neg=A.net<0,n1=n=>gel(Math.round(n)),y=R.ms[0].slice(0,4);
+  const card=(t,h,cls='')=>`<section class="smCard ${cls}">${t?`<h2>${t}</h2>`:''}${h}</section>`,hint=t=>t?`<p class="smHint">${t}</p>`:'';
+  const chip=(a,b,inv)=>{if(!b||a*b<0)return '';const c=Math.round((a-b)/Math.abs(b)*100),ok=inv?c<=0:c>=0;return `<i class="smChg ${ok?'up':'dn'}">${c>=0?'▲':'▼'} ${fmt(Math.abs(c))}%</i>`};
+  const bars=(L,mx)=>{mx=mx||Math.max(1,...L.map(r=>Math.abs(r.v)));return `<div class="smBars">${L.map(r=>`<div><span>${esc(r.k)}${r.s?`<small>${r.s}</small>`:''}</span><b class="num">${r.t||n1(r.v)}</b><u><i style="width:${Math.max(1.5,Math.abs(r.v)/mx*100)}%${r.c?`;background:${r.c}`:''}"></i></u></div>`).join('')}</div>`};
+  if(!A.sales&&!D.some(d=>d.list.length))return `<div class="smCard smNone"><b>${esc(R.label)}</b><p>ამ პერიოდში ჩანაწერი ჯერ არ არის.</p></div>`;
+  // 1 · the result
+  const vs=year?(PA.sales>0?`${chip(CA.sales,PA.sales)} ${+y-1} წელთან, იგივე ${R.pairs} თვე`:''):[LA.sales>0&&!lyThin?`${chip(CA.sales,LA.sales)} ${esc(R.lyLbl)}`:'',PA.sales>0?`${chip(CA.sales,PA.sales)} ${esc(R.cmpLbl)}`:''].filter(Boolean).join('<br>');
+  const hero=`<section class="smHero"><h1>${esc(R.label)}</h1><p>${esc(R.sub)}</p><small>გაყიდვები</small><div class="smBig num">${marsBig(Math.round(A.sales*100)/100)}</div>${vs?`<div class="smVs">${vs}</div>`:''}
+   <div class="smTwo"><div><small>საოპერაციო მოგება</small><b class="num">${ap}${n1(A.gross)}</b><em>გაყიდვები − საქონელი</em></div><div class="${neg?'neg':''}"><small>სუფთა მოგება</small><b class="num">${ap}${n1(A.net)}</b><em>ხარჯებისა და გადასახადების შემდეგ</em></div></div>
+   <div class="smThree"><div><b class="num">${n1(A.opex+A.tax)}</b><small>ხარჯი და გადასახადი</small></div><div><b class="num">${fmt(A.orders)}</b><small>შეკვეთა</small></div><div><b class="num">${n1(A.aov)}</b><small>საშუალო ჩეკი</small></div></div></section>`;
+  // 2 · what went well, what did not
+  const P=recapPoints(X),pts=(L,cls,t)=>L.length?card(t,`<ul class="smPts">${L.map(x=>`<li><i aria-hidden="true">${x.ic}</i><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div></li>`).join('')}</ul>`,cls):'';
+  const goodC=pts(P.good,'ok','რა გამოვიდა კარგად'),badC=pts(P.bad,'no','სად დააკლდა');
+  // 3 · months of the year, or days of the month
   let chart='';
-  if(month){const m=R.ms[0];const days=daysIn(m),dv=Array(days).fill(0);A.rows.forEach(r=>{if(r.d&&r.d.startsWith(m))dv[+r.d.slice(8)-1]+=+r.a||0});const dmx=Math.max(1,...dv);const bd=dv.indexOf(Math.max(...dv)),td=live?+today().slice(8):0;
-    chart=`<div class="rsub">დღეების მიხედვით</div><div class="rdays">${dv.map((v,i)=>`<i style="height:${Math.max(2,v/dmx*100)}%;--j:${i}" class="${v>=DAY_TARGET?'hi':''}${td&&i>=td?' fut':''}" title="${i+1} ${kaM(m)}: ${gel(v)}"></i>`).join('')}</div><div class="rdaysx">${dv.map((v,i)=>`<span>${i%7===0?i+1:''}</span>`).join('')}</div><div class="rhint">საუკეთესო დღე: ${bd+1} ${kaM(m)} · ${gel(dv[bd])} · მუქი ზოლი = ${fmt(DAY_TARGET)} ₾ ან მეტი</div>`}
-  else{const smx=Math.max(1,...D.map(d=>d.sales));chart=`<div class="rsub">თვეების მიხედვით</div><div class="rmonths">${D.map((d,i)=>`<div><b class="num">${d.sales?fmt(d.sales/1000,innerWidth<700?0:1)+'k':''}</b><i class="s" style="height:${Math.max(2,d.sales/smx*100)}%;--j:${i}"></i><span>${kaM(d.m).slice(0,3)}</span></div>`).join('')}</div>`}
-  // an unfinished month counts as the part of it that has passed
-  const td=+today().slice(8),dim=daysIn(thisMonth());const per=month?(live?td:daysIn(R.ms[0])):R.live?R.ms.length-1+td/dim:R.ms.length;
-  const cmpRows=[];if(month&&(PA.sales>0||LA.sales>0)&&CA.sales>0){const short=l=>esc(l).replace(/[ა-ჰ]{4,}/,x=>x.slice(0,3)).replace(/ (\d{4})$/,'<em>$1</em>');const line=(l,P)=>[short(l),`${fmt(P.sales)}${delta(CA.sales,P.sales)}`,`${fmt(P.gross)}${delta(CA.gross,P.gross)}`,`${fmt(P.net)}${delta(CA.net,P.net)}`];
-    cmpRows.push([`<strong>${short(R.curLbl)}</strong>`,fmt(CA.sales),fmt(CA.gross),fmt(CA.net)]);if(PA.sales>0)cmpRows.push(line(R.cmpLbl,PA));if(LA.sales>0)cmpRows.push(line(R.lyLbl,LA))}
-  add('გაყიდვები',a(0,`<div class="rk">🛒 გაყიდვები</div>`)+a(1,`<div class="rbig num">${n(A.sales)}<small> ₾</small></div><div class="rs">${ch(x=>x.sales)||'&nbsp;'}</div>`)+a(2,tiles([['შეკვეთა',fmt(A.orders)],[month?'დღეში':'თვეში',gel(A.sales/Math.max(.03,per))],live&&td<dim?['ამ ტემპით თვის ბოლოს','≈ '+gel(A.sales/td*dim)]:['საშუალო ჩეკი',gel(A.aov)]]))+(cmpRows.length?a(3,`<div class="rcard"><div class="rsub">${live?'შედარება ერთი და იმავე დღეებით':'შედარება'}</div>${table(['₾','გაყიდვები','საოპერაციო','სუფთა'],cmpRows)}<div class="rhint">მოგება შეფასებითია.${live?' დღევანდელი დღე შედარებაში არ შედის, რადგან ჯერ არ დასრულებულა.':''}${LA.shared?' '+R.ly[0][0].slice(0,4)+' წლის ხარჯი მხოლოდ თვის ჯამით არის ცნობილი, ამიტომ დღეებზე თანაბრად გადანაწილდა.':''}</div></div>`):'')+a(4,`<div class="rcard">${chart}</div>`)+(payRows.length?a(5,`<div class="rcard"><div class="rsub">💳 როგორ გადაიხადეს</div>${bars(payRows.map(r=>({...r,sub:r.n+' შეკვ. · '+pct(r.v,A.sales)+'%'})),'var(--c1)')}</div>`):''));
-  // 3 · from sales to profit
-  add('მოგების გზა',a(0,`<div class="rk">📊 გაყიდვებიდან მოგებამდე</div>`)+a(1,`<h3 class="rh3">${gel(base)} შემოსავლიდან ${neg?'ზარალი '+gel(-A.net):'სუფთა მოგება '+gel(A.net)}</h3>`)+a(2,`<div class="rcard">${waterfall(A)}</div>`)+a(3,`<div class="rhint">${A.allAccurate?'საქონლის ღირებულება ზუსტია.':est.length?'≈ საქონლის ღირებულება შეფასებულია: '+est.map(d=>kaM(d.m)).join(', ')+'.':''}</div>`));
-  // 4 · costs
-  const ct=cats.slice(0,7);const rest=cats.slice(7).reduce((s,r)=>s+r.v,0);
-  add('ხარჯები',a(0,`<div class="rk">💸 ხარჯები და გადასახადები</div>`)+a(1,`<div class="rbig num">${n(A.opex+A.tax)}<small> ₾</small></div><div class="rs">${ch(x=>x.opex+x.tax,true)||'&nbsp;'}</div>`)+a(2,`<div class="rcard">${A.sales?`<div class="rsub">გაყიდვების <b>${pct(A.opex+A.tax,A.sales)}%</b></div>`:''}${ct.length?bars(ct.map(r=>({k:r.c.ka||r.c.en,v:r.v,c:r.c.g==='tax'?'var(--c4)':'var(--c1)',sub:r.p&&Math.abs(r.now-r.p)>=1?(r.now>=r.p?'▲ ':'▼ ')+gel(Math.abs(r.now-r.p)):''})),'var(--c1)'):'<div class="rs">ხარჯი არ არის.</div>'}${rest?`<div class="rhint">+ ${gel(rest)} სხვა ${cats.length-7} კატეგორიაში</div>`:''}${PA.sales>0&&ct.some(r=>r.p)?`<div class="rhint">▲▼ შედარება: ${esc(R.cmpLbl)}${PA.shared?' (≈, ძველი თვის ხარჯი დღეებზე გადანაწილებულია)':''}</div>`:''}${R.live&&lastTx?`<div class="rhint">ბოლო შეტანილი ხარჯი: ${dayKa(lastTx)}</div>`:''}</div>`));
-  // 5 · stock
-  const grew=A.stock-A.cogs;const stockAt=op&&op.D&&op.D.stock&&op.D.stock.at?dayKa(String(op.D.stock.at).slice(0,10)):'';
-  add('მარაგი',a(0,`<div class="rk">📦 მარაგი · აქტივი, არა ზარალი</div>`)+a(1,`<h3 class="rh3">თაროზე ${grew>=0?'დაემატა '+gel(grew):'შემცირდა '+gel(-grew)}</h3>`)+a(2,`<div class="stockflow"><div><div class="k">⬇️ ნაყიდი</div><div class="v num">${n(A.stock)}<small> ₾</small></div><em>იმპორტი, ადგილზე, ტრანსპორტი</em></div><div><div class="k">⬆️ გაყიდული (თვითღირ.)</div><div class="v num">${n(A.cogs)}<small> ₾</small></div><em>${est.length?'შეფასებით':'ზუსტი'}</em></div><div class="${grew>=0?'pos':'negb'}"><div class="k">${grew>=0?'➕ დაემატა':'➖ შემცირდა'}</div><div class="v num">${n(Math.abs(grew))}<small> ₾</small></div><em>${grew>=0?'მეტი ვიყიდეთ, ვიდრე გავყიდეთ':'მეტი გავყიდეთ, ვიდრე ვიყიდეთ'}</em></div></div>`)+(sups.length?a(3,`<div class="rcard"><div class="rsub">🚢 უდიდესი მომწოდებლები</div>${bars(sups.map(([k,v])=>({k,v})),'var(--c3)')}</div>`):'')+(op&&op.value?a(4,`<div class="rhint">Optimo-ს ბოლო მარაგი${stockAt?' ('+stockAt+')':''}: <b class="num">${gel(op.value)}</b> თვითღირებულებით · ${gel(op.retail)} გასაყიდი ფასით</div>`):''));
-  // 6 · best products
-  const src=[yd?'Optimo-ს გაყიდვების ისტორია':'',itMs.length?'Optimo-ს რეპორტი: '+itMs.map(kaM).join(', '):'',regMs.length?'Mars-ის შეკვეთები: '+regMs.map(kaM).join(', '):''].filter(Boolean).join(' · ');
-  if(best.length)add('პროდუქცია',a(0,`<div class="rk">⭐ ყველაზე მომგებიანი</div>`)+a(1,`<h3 class="rh3">${esc(best[0].n)} · ${gel(best[0].p)} მოგება</h3>`)+a(2,`<div class="rcard">${bars(best.map(r=>({k:r.n,v:r.p,sub:fmt(r.q)+' ც · '+pct(r.p,r.r)+'%'})),'var(--c2)')}</div>`)+a(3,`<div class="rhint">მოგება = გაყიდვა − საქონლის თვითღირებულება. ${src}</div>`));
-  // 7 · the last confirmed balances, or the year month by month
-  // Balances between statements are only a running estimate (every sale is booked to one account, costs leave another),
-  // so this page shows what a statement or Rezi last confirmed, with its date, never the estimate.
-  if(month){const L=loanInfo(),bal=S.cfg.balances||{};const known=BAL_ACC.filter(([k])=>bal[k]&&bal[k].asOf&&bal[k].gel!=null&&bal[k].gel!=='');const old=known.filter(([k])=>bal[k].asOf<addDay(today(),-7)).map(([k])=>bal[k].asOf).sort()[0];
-    add('ფული',a(0,`<div class="rk">🏦 ფული ანგარიშებზე</div>`)+a(1,`<h3 class="rh3">${known.length?'ბოლო დადასტურებული ნაშთი':'ნაშთი შეტანილი არ არის'}</h3>`)+a(2,tiles([...known.map(([k,t])=>[k==='personal'?'👤 პირადი ანგ.':k==='cash'?'სალარო':esc(t),gel(bal[k].gel),dayKa(bal[k].asOf)]),...(L?[['🏗️ პროექტს დარჩა',gel(L.left),fmt(L.received)+'-დან']]:[]),...(op&&op.value?[['📦 მარაგი (თვითღირ.)',gel(op.value),stockAt]]:[])]))+(old||!known.length?a(3,`<div class="alerts"><div class="alert warn"><span class="ic">!</span><div><b>დღევანდელი ნაშთი აქ არ ჩანს</b><div class="muted">${old?'ბოლო მონაცემი: '+dayKa(old)+'. ':''}ახალი ამონაწერის შეტანის შემდეგ ნაშთიც განახლდება.</div></div><div><button class="btn sm amber" data-go="bank">ამონაწერი</button></div></div></div>`):''))}
-  else{const b=D.slice().sort((x,y)=>y.net-x.net)[0];add('თვეები',a(0,`<div class="rk">📅 თვეების მიხედვით</div>`)+a(1,`<h3 class="rh3">საუკეთესო: ${esc(kaM(b.m))} · ${gel(b.net)} სუფთა მოგება</h3>`)+a(2,innerWidth<700?`<div class="rcard">${table(['₾','გაყიდვები','საოპერაციო','სუფთა'],D.map(d=>[kaM(d.m),fmt(d.sales),fmt(d.gross),`<i class="${d.net<0?'down':''}">${fmt(d.net)}</i>`]))}</div>`:`<div class="rcard chart">${trendChart(R.ms,null)}</div>`)+(R.live?a(3,`<div class="rhint">${kaM(thisMonth())}: ${td} დღის მონაცემი, თვე ჯერ არ დასრულებულა.</div>`):''))}
+  if(year){const mx=Math.max(1,...D.map(d=>Math.max(d.sales,d.net))),mn=Math.min(0,...D.map(d=>d.net)),H=v=>Math.abs(v)/(mx-mn)*100;const b=D.slice().sort((p,q)=>q.sales-p.sales)[0];
+    chart=card('თვეების მიხედვით',`<div class="smLeg"><span><i class="a"></i>გაყიდვები</span><span><i class="b"></i>სუფთა მოგება</span></div><div class="smMon" style="--z:${H(mn)}%">${D.map(d=>`<button type="button" data-act="recapMode" data-v="month" data-m="${d.m}" aria-label="${kaM(d.m)}: გაყიდვები ${n1(d.sales)}, სუფთა მოგება ${n1(d.net)}" title="${kaM(d.m)}: ${n1(d.sales)}">${d===b&&d.sales>=1000?`<em class="num">${fmt(d.sales/1000)}k</em>`:''}<span><i class="a" style="height:${H(d.sales)}%"></i><i class="b ${d.net<0?'neg':''}" style="height:${H(d.net)}%"></i></span><small>${kaMs(d.m)}</small></button>`).join('')}</div>
+     <div class="smTab"><div class="h"><span>თვე</span><span>გაყიდვები</span><span>ხარჯი</span><span>სუფთა</span></div>${D.slice().reverse().map(d=>`<button type="button" data-act="recapMode" data-v="month" data-m="${d.m}"><span>${kaM(d.m)}<small>${recapHow(d)}</small></span><b class="num">${d.sales?fmt(d.sales):'—'}</b><b class="num">${fmt(d.opex+d.tax)}</b><b class="num ${d.net<0?'neg':'pos'}">${d.sales?fmt(d.net):'—'}</b></button>`).join('')}<div class="f"><span>სულ</span><b class="num">${fmt(A.sales)}</b><b class="num">${fmt(A.opex+A.tax)}</b><b class="num">${fmt(A.net)}</b></div></div>
+     ${hint('შეეხე თვეს და გაიხსნება მისი შეჯამება. თვის ქვეშ წერია, გაყიდული საქონლის თვითღირებულების რა ნაწილია ცნობილი; „საშუალო“ ნიშნავს წლის საშუალო პროცენტს.')}`,'wide')}
+  else{const m=R.ms[0],n=daysIn(m),dv=Array.from({length:n},(_,i)=>dayOf(m+'-'+String(i+1).padStart(2,'0')).a),mx=Math.max(1,...dv),k=dv.indexOf(mx),td=R.live?+today().slice(8):n;
+    chart=card('დღეების მიხედვით',`<div class="smDays">${dv.map((v,i)=>`<span class="${i===k?'top':''}${i>=td?' fut':''}" title="${i+1} ${kaM(m)}: ${n1(v)}"><i style="height:${Math.max(v>0?3:1,v/mx*100)}%"></i></span>`).join('')}</div><div class="smAx">${[1,8,15,22,n].map(i=>`<span style="left:${(i-.5)/n*100}%">${i}</span>`).join('')}</div>${hint(`დღეში საშუალოდ ${n1(A.sales/Math.max(1,td))}. ყველაზე მაღალი სვეტი: ${k+1} ${kaM(m)}, ${n1(mx)}.`)}`,'wide')}
+  // 4 · from sales to profit
+  const base=A.sales+A.otherInc,parts=[['საქონლის თვითღირებულება',A.cogs,'g'],['ხარჯები',A.opex,'e'],['გადასახადები',A.tax,'t'],...(neg?[]:[['სუფთა მოგება',A.net,'p']])],tot=parts.reduce((a,q)=>a+Math.max(0,q[1]),0)||1;
+  const money=card(gap||!base?'სად წავიდა ფული':'სად წავიდა ყოველი 100 ₾',`<div class="smSplit" aria-hidden="true">${parts.map(([,v,c])=>v>0?`<i class="${c}" style="flex:${v/tot}"></i>`:'').join('')}</div><div class="smRows">${parts.map(([k,v,c])=>`<div><i class="${c}"></i><span>${k}</span><em>${gap||!base?'':pct(v,base)+' ₾'}</em><b class="num">${n1(v)}</b></div>`).join('')}${A.otherInc?`<div><i></i><span>სხვა შემოსავალი (დამატებულია)</span><em></em><b class="num">+${n1(A.otherInc)}</b></div>`:''}${neg?`<div class="neg"><i></i><span>ზარალი</span><em></em><b class="num">${n1(A.net)}</b></div>`:''}</div>${A.below?hint(`მოგებაში არ ითვლება: ${CATS.filter(c=>c.g==='below'&&A.by[c.id]>0).map(c=>`${c.ka||c.en} ${n1(A.by[c.id])}`).join(', ')}.`):''}`);
+  // 5 · costs
+  const pm=year?PA:LA.sales>0&&!lyThin?LA:PA,cl=pm.sales>0?(year?`${+y-1} წლის იგივე თვეები`:pm===LA?R.lyLbl:R.cmpLbl):'';
+  const cats=CATS.filter(c=>['opex','tax'].includes(c.g)&&A.by[c.id]>0).map(c=>({k:c.ka||c.en,v:A.by[c.id],s:cl?`${pm.by[c.id]?chip(CA.by[c.id]||0,pm.by[c.id],true):''}`:'' ,g:c.g})).sort((a,b)=>b.v-a.v);const c8=cats.slice(0,8),cr=cats.slice(8);
+  const costs=card('ხარჯები და გადასახადები',`<div class="smLine"><b class="num">${n1(A.opex+A.tax)}</b>${A.sales&&!gap?`<span>გაყიდვების ${pct(A.opex+A.tax,A.sales)}%</span>`:''}</div>${bars(c8)}${cr.length?hint(`კიდევ ${cr.length} მცირე კატეგორია: ${n1(cr.reduce((a,r)=>a+r.v,0))}.`):''}${cl&&cats.some(r=>r.s)?hint(`▲▼ შედარება: ${esc(cl)}.`):''}`);
+  // 6 · products
+  const it=items.rows,byP=it.filter(r=>!r.unk&&r.p>0).sort((a,b)=>b.p-a.p).slice(0,6),byQ=it.slice().sort((a,b)=>b.q-a.q).slice(0,5),low=it.filter(r=>!r.unk&&r.r>=Math.max(150,A.sales*.003)&&r.p/r.r<.4).sort((a,b)=>a.p/a.r-b.p/b.r).slice(0,4);
+  const wr=items.miss.length&&!it.length?recapWritten(items.miss).slice(0,8):[];
+  const prod=it.length?card('პროდუქცია',`<h3>ყველაზე მეტი მოგება</h3>${bars(byP.map(r=>({k:r.n,v:r.p,s:`${fmt(r.q)} ც · გაყიდვა ${n1(r.r)}`,c:'var(--smP)'})))}<h3>ყველაზე ბევრი ცალი</h3><ol class="smTop">${byQ.map(r=>`<li><span>${esc(r.n)}</span><b class="num">${fmt(r.q)} ც</b></li>`).join('')}</ol>${low.length?`<h3>ყველაზე მცირე მოგება გაყიდვიდან</h3><ol class="smTop">${low.map(r=>`<li><span>${esc(r.n)}<small>გაყიდვა ${n1(r.r)}</small></span><b class="num ${r.p<0?'neg':''}">${pct(r.p,r.r)}%</b></li>`).join('')}</ol>`:''}${hint(`მოგება აქ არის გაყიდვა − თვითღირებულება. წყარო: ${esc(items.src.join(', '))}.${items.miss.length?` პროდუქტები აკლია: ${items.miss.map(kaM).join(', ')}.`:''}`)}`)
+   :wr.length?card('პროდუქცია',`<h3>შეკვეთების ცხრილში ჩაწერილი სახელებით</h3>${bars(wr.map(r=>({k:r.n,v:r.r,s:r.q+' შეკვეთა'})))}${hint('ამ თვეზე პროდუქტების ცალკე რეპორტი არ არის, ამიტომ მოგება თითო პროდუქტზე არ ჩანს. ზუსტი სია მთელი წლის გვერდზეა.')}`):'';
+  // 7 · how customers paid, and stock
+  const pays=X.payRows.length?card('როგორ გადაიხადეს',bars(X.payRows.slice(0,8).map(r=>({k:r.k,v:r.v,s:`${r.n} შეკვეთა · ${pct(r.v,A.sales)}%`})))):'';
+  const gr=A.stock-A.cogs,stock=A.stock>0?card('მარაგი: ნაყიდი და გაყიდული',`${bars([{k:'ნაყიდი საქონელი და ტრანსპორტი',v:A.stock},{k:'გაყიდული საქონელი, თვითღირებულებით',v:A.cogs,s:A.est?'შეფასებით':''}])}${hint(gr>=0?`${n1(gr)}-ით მეტი იყიდე, ვიდრე გაყიდე. ეს მარაგშია და ზარალი არ არის.`:`${n1(-gr)}-ით მეტი გაყიდე, ვიდრე იყიდე, ანუ მარაგი შემცირდა.`)}`):'';
   // 8 · how exact
-  const todo=[];
-  if(R.live){const now=new Date();todo.push(['info','⏱',`<b>მონაცემები: ${dayKa(today())}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}</b><div class="muted">${kaM(thisMonth())} ჯერ არ დასრულებულა, ციფრები კიდევ შეიცვლება.${lastTx?' ბოლო შეტანილი ხარჯი: '+dayKa(lastTx)+'.':''}</div>`,''])}
-  if(est.length){const reg=est.filter(d=>d.known!=null),opt=est.filter(d=>d.known==null);
-    if(reg.length){const S1=reg.reduce((s,d)=>s+d.sales,0),K=reg.reduce((s,d)=>s+Math.min(d.sales,d.known),0);todo.push(['warn','≈',`<b>საქონლის ღირებულება ნაწილობრივ შეფასებულია: ${reg.map(d=>kaM(d.m)).join(', ')}</b><div class="muted">გაყიდვების ${Math.floor(K/S1*100)}%-ის თვითღირებულება ცნობილია. დანარჩენი ${gel(S1-K)} (მიტანის საფასურის ჩათვლით) საშუალო პროცენტით ითვლება.</div>`,'<button class="btn sm amber" data-go="costs">ფასები</button>'])}
-    if(opt.length)todo.push(['warn','≈',`<b>საქონლის ღირებულება შეფასებულია: ${opt.map(d=>kaM(d.m)).join(', ')}</b><div class="muted">ზუსტი მოგებისთვის ატვირთე Optimo-ს რეპორტი.</div>`,`<button class="btn sm amber" data-act="optFor" data-m="${opt[opt.length-1].m}">ატვირთვა</button>`])}
-  else if(A.sales)todo.push(['good','✓','<b>საქონლის ღირებულება ზუსტია</b><div class="muted">ყველა გაყიდული ნივთის თვითღირებულება ცნობილია.</div>','']);
-  if(unpaid.length)todo.push(['warn','₾',`<b>${unpaid.length} შეკვეთა ჯერ გადაუხდელია: ${gel(unpaid.reduce((s,r)=>s+(+r.a||0),0))}</b><div class="muted">გაყიდვებში უკვე ითვლება.</div>`,'<button class="btn sm" data-go="orders">შეკვეთები</button>']);
-  if(A.fixed)todo.push(['info','↻',`<b>${gel(A.fixed)} ფიქსირებული ხარჯი დაგეგმილი თანხაა</b><div class="muted">ბანკის ამონაწერის შეტანამდე.</div>`,'']);
-  if(loanTot)todo.push(['info','🏗️',`<b>${gel(loanTot)} სესხიდან გადახდილი მოგებაში არ ითვლება</b>`,'<button class="btn sm" data-go="loan">სესხი</button>']);
-  const noSales=D.filter(d=>!d.hasSales&&d.list.length);if(noSales.length)todo.push(['bad','!',`<b>გაყიდვები არ არის: ${noSales.map(d=>kaM(d.m)).join(', ')}</b>`,'<button class="btn sm" data-go="sales">გაყიდვები</button>']);
-  add('სიზუსტე',a(0,`<div class="rk">✅ რამდენად ზუსტია</div>`)+a(1,`<div class="alerts">${todo.map(([c,i,t,b])=>`<div class="alert ${c}"><span class="ic">${i}</span><div>${t}</div>${b?`<div>${b}</div>`:''}</div>`).join('')}</div>`)+a(2,`<div class="row" style="margin-top:22px;gap:10px;flex-wrap:wrap"><button class="btn amber" data-act="recapClose">დახურვა</button>${month?'<button class="btn" data-act="recapMode" data-v="year">მთელი წელი →</button>':''}</div>`));
-  return out;
-}
+  const T=[],est=D.filter(d=>d.est&&d.sales>0),av=est.filter(d=>d.src==='year'||d.src==='est'),op=D.filter(d=>d.src==='optimo'&&d.sales>0),reg=D.filter(d=>d.src==='items'&&d.sales>0),L=a=>a.map(d=>kaM(d.m)).join(', ');
+  if(R.live)T.push(`${dayKa(today())} ჯერ არ დასრულებულა. მოგვიანებით შეტანილი გაყიდვა და ხარჯი აქ თავისით დაემატება.`);
+  if(av.length)T.push(`<b>${L(av)}:</b> თვითღირებულება თვეებად ცალკე არ არის ჩაწერილი, ამიტომ წლის საშუალო (${pct(av.reduce((a,d)=>a+d.cogs,0),av.reduce((a,d)=>a+d.sales,0))}%) ითვლება. ${year?'წლის ჯამი უფრო ზუსტია, ვიდრე ცალკეული თვის მოგება.':'ამ თვის მოგება შეფასებაა.'}`);
+  if(op.length)T.push(`<b>${L(op)}:</b> თვითღირებულება Optimo-ს თვის რეპორტიდანაა.`);
+  reg.forEach(d=>T.push(`<b>${kaM(d.m)}:</b> გაყიდვების ${pct(Math.min(d.known,d.sales),d.sales)}%-ის თვითღირებულება ზუსტადაა ცნობილი${d.sales-d.known>1?`, დანარჩენი ${n1(d.sales-d.known)} შეფასებულია`:''}.`));
+  if(year)[...S.itemsYear.values()].forEach(d=>{if(!d.from||d.from<R.ms[0]||d.to>R.ms[R.ms.length-1])return;const s=monthsBetween(d.from,d.to).reduce((a,x)=>a+metrics(x).sales,0),g=s-d.revenue;if(s>0&&Math.abs(g)>s*.005)T.push(`<b>${kaM(d.from)}–${kaM(d.to)}:</b> შეკვეთების ცხრილში ${n1(s)} წერია, Optimo-ში ${n1(d.revenue)}. სხვაობა ${n1(Math.abs(g))}; აქ შეკვეთების ცხრილი ითვლება.`)});
+  const tot1=D.filter(d=>d.list.filter(t=>!t.virtual).length>1&&new Set(d.list.filter(t=>!t.virtual).map(t=>t.date)).size===1);if(tot1.length)T.push(`<b>ხარჯები, ${L(tot1)}:</b> მხოლოდ თვის ჯამებითაა ჩაწერილი.`);
+  if(A.fixed)T.push(`<b>${n1(A.fixed)}</b> ყოველთვიური ხარჯი გეგმითაა ჩათვლილი, ბანკის ამონაწერით ჯერ არ დადასტურებულა.`);
+  if(X.unpaid.length)T.push(`გაყიდვებში შედის <b>${n1(X.unpaid.reduce((a,r)=>a+(+r.a||0),0))}</b>, რომელიც ჯერ არ აგიღია.`);
+  if(year&&X.skipped.length)T.push(`შედარებაში არ შედის ${X.skipped.map(x=>kaM(x)+' '+x.slice(0,4)).join(', ')}: ჩანაწერი აკლია.`);
+  if(!year&&lyThin&&!gap)T.push(`${esc(R.lyLbl)} შედარებაში არ შედის: იმ თვეში სულ ${metrics(R.ly[0][0]).orders} გაყიდვაა ჩაწერილი.`);
+  if(gap)T.unshift(`<b>ამ თვის გაყიდვების ჩანაწერი ნაკლულია</b> (სულ ${A.orders}), ამიტომ შედარება და დასკვნა აქ არ კეთდება.`);
+  const no=D.filter(d=>!d.sales&&d.list.length&&d.m<thisMonth());if(no.length)T.push(`<b>გაყიდვები არ არის ჩაწერილი:</b> ${L(no)}.`);
+  const exact=card('რამდენად ზუსტია',`<ul class="smEx">${T.map(t=>`<li>${t}</li>`).join('')}</ul>`,'wide');
+  return hero+`<div class="smGrid">${goodC}${badC}${chart}${money}${costs}${prod}${stock}${pays}${exact}</div>`}
 let REP=null;
-const REP_HUES=['#7c5cff','#2f80ff','#10b981','#f97316','#f59e0b','#ec4899','#0ea5e9','#22c55e'];
 function openRecap(mode,m){
-  const now=thisMonth(),last=addMonth(now,-1);mode=mode||'month';m=m||(metrics(now).orders?now:last);const X=recapModel(mode,m);const slides=recapSlides(X);const done=m===now?REP?.done||last:m;const tab=(v,k,t,on)=>`<button data-act="recapMode" data-v="${v}" ${k?`data-m="${k}"`:''} aria-pressed="${on}">${esc(t)}</button>`;
-  $('#modalRoot').innerHTML=`<div class="rep" id="rep" role="dialog" aria-modal="true" aria-label="შეჯამება ${esc(X.R.label)}"><canvas id="repStars" aria-hidden="true"></canvas>
-   <div class="rep-top"><div class="rtog" role="group" aria-label="Period">${tab('month',now,'დღემდე',mode==='month'&&m===now)}${tab('month',done,kaM(done),mode==='month'&&m!==now)}${tab('year','',X.year+' წელი',mode==='year')}</div><span class="spacer"></span><button class="rep-btn" data-act="recapClose" aria-label="Close">✕</button></div>
-   <div class="rep-bar">${slides.map(([t],i)=>`<button data-rep="${i}" aria-label="${i+1}: ${esc(t)}"><b></b></button>`).join('')}</div>
-   <div class="rep-stage" id="repStage">${slides.map(([,h],i)=>`<section class="slide" data-i="${i}" style="--rh:${REP_HUES[i%REP_HUES.length]}"><div class="slide-in">${h}</div></section>`).join('')}</div>
-   <div class="rep-foot"><button class="btn rep-back" id="repPrev">← უკან</button><span class="rep-count"><b id="repN">1</b> / ${slides.length} · <span id="repT"></span></span><button class="btn amber rep-next" id="repNext">შემდეგი →</button></div></div>`;
-  REP={mode,m,done,i:-1,n:slides.length,titles:slides.map(s=>s[0])};starfield($('#repStars'));
-  document.querySelectorAll('#rep [data-act]').forEach(b=>b.onclick=e=>act(b.dataset.act,b,e));
-  $('#repNext').onclick=()=>repGo(REP.i+1);$('#repPrev').onclick=()=>repGo(REP.i-1);
-  document.querySelectorAll('#rep [data-rep]').forEach(b=>b.onclick=()=>repGo(+b.dataset.rep));
-  let sx=null,sy=0;const st=$('#repStage');
-  st.addEventListener('pointerdown',e=>{sx=e.target.closest('.scrollx,.bar,button')?null:e.clientX;sy=e.clientY});
-  st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)repGo(REP.i+(dx<0?1:-1))});
-  document.removeEventListener('keydown',repKey);document.addEventListener('keydown',repKey);repGo(0);
-}
-function repGo(i){if(!REP)return;if(i>=REP.n){closeRecap();return}i=Math.max(0,i);if(i===REP.i)return;REP.i=i;
-  const rp=$('#rep');if(rp)rp.style.setProperty('--rh',REP_HUES[i%REP_HUES.length]);document.querySelectorAll('#rep .slide').forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('past',k<i);if(k===i)s.scrollTop=0});
-  document.querySelectorAll('#rep .rep-bar button').forEach((b,k)=>b.className=k<i?'done':k===i?'cur':'');
-  $('#repN').textContent=i+1;$('#repT').textContent=REP.titles[i];$('#repPrev').disabled=i===0;$('#repNext').textContent=i===REP.n-1?'დასრულება':'შემდეგი →';
-  const cur=document.querySelector(`#rep .slide[data-i="${i}"]`);if(cur&&!reduced()){countUp(cur);hxMotion(cur)}else if(cur)cur.querySelectorAll('.cu').forEach(c=>c.textContent=fmt(+c.dataset.v))}
-function repKey(e){if(!REP)return;if(e.key==='ArrowRight'){e.preventDefault();repGo(REP.i+1)}else if(e.key==='ArrowLeft')repGo(REP.i-1);else if(e.key==='Escape')closeRecap()}
+  mode=mode||'year';const now=thisMonth();if(mode==='month'&&!m)m=metrics(now).orders?now:addMonth(now,-1);
+  const X=recapModel(mode,m),y=X.R.ms[0].slice(0,4),ys=dataYears().filter(k=>k<=now.slice(0,4)),i=ys.indexOf(y),ms=yearMonths(y).filter(k=>k<=now&&(metrics(k).sales>0||realTxOf(k).length)).reverse();
+  const was=REP&&$('#smTabs')?$('#smTabs').scrollLeft:0,step=(k,t,ic)=>`<button class="smBtn" data-act="recapMode" data-v="year" data-m="${k||''}" aria-label="${t}" ${k?'':'disabled'}>${ico(ic,20)}</button>`;
+  const tab=(v,k,t,on)=>`<button type="button" data-act="recapMode" data-v="${v}" data-m="${k}" aria-pressed="${on}">${esc(t)}</button>`;
+  $('#modalRoot').innerHTML=`<div class="sm" id="rep" role="dialog" aria-modal="true" aria-label="შეჯამება: ${esc(X.R.label)}"><header><div class="smBar"><b>შეჯამება</b><div class="smYear">${step(ys[i+1],'წინა წელი','back')}<b class="num">${y}</b>${step(ys[i-1],'შემდეგი წელი','next')}</div><button class="smBtn" data-act="recapClose" aria-label="დახურვა">${ico('close',20)}</button></div>
+   <div class="smTabs" id="smTabs" role="group" aria-label="პერიოდი">${tab('year',y,'მთელი წელი',mode==='year')}${ms.map(k=>tab('month',k,kaM(k),mode==='month'&&k===m)).join('')}</div></header>
+   <div class="smBody" id="smBody" tabindex="-1">${recapPage(X)}</div></div>`;
+  REP={mode,m,y};document.querySelectorAll('#rep [data-act]').forEach(b=>b.onclick=e=>act(b.dataset.act,b,e));
+  const T=$('#smTabs'),on=T&&T.querySelector('[aria-pressed="true"]');if(T&&on){T.scrollLeft=was;const a=on.offsetLeft-12,z=on.offsetLeft+on.offsetWidth+12-T.clientWidth;if(T.scrollLeft>a)T.scrollLeft=a;if(T.scrollLeft<z)T.scrollLeft=z}
+  document.removeEventListener('keydown',repKey);document.addEventListener('keydown',repKey)}
+function repKey(e){if(REP&&e.key==='Escape')closeRecap()}
 function closeRecap(){REP=null;document.removeEventListener('keydown',repKey);$('#modalRoot').innerHTML=''}
 
 /* ============================== imports ============================== */
@@ -8730,7 +8664,7 @@ async function act(a,b){
     modal(`<div class="deepm">${html}</div>${wFoot('','<button class="btn" data-close>დახურვა</button>')}`);
     document.querySelectorAll('#modalRoot [data-day]').forEach(x=>x.onclick=()=>{S.day=x.dataset.day;closeModal();render();const T=$('#today');if(T)T.scrollIntoView({block:'start'})});return}
   if(a==='report')return openRecap('month',S.month);
-  if(a==='recap')return openRecap('month');
+  if(a==='recap')return openRecap('year');
   if(a==='recapClose')return closeRecap();
   if(a==='plMode'){S.plMode=b.dataset.v;S.animate=true;return render()}
   if(a==='plYtd'||a==='plRange'){S.plMode='range';return go('pl')}
@@ -8924,7 +8858,7 @@ function openActions(){closeMore();
   $('#scrim .modal').classList.add('qam');
   document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{buzz();const k=b.dataset.qa;
     if(k==='remind')return remForm();if(k==='corp')return cpForm(null);if(k==='order_new'){closeModal();S.of=ofNew({});S.ord.tab='new';S.ord.homeFocus=null;return S.view==='orders'?render():go('orders')}if(k==='product')return catEditModal(null);if(k==='order')return orderModal(null);if(k==='ship')return shipModal();if(k==='search')return openSearch();
-    closeModal();if(k==='recap')return openRecap('month');go(k)})}
+    closeModal();if(k==='recap')return openRecap('year');go(k)})}
 document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'');if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(tag)&&!e.target.isContentEditable)){if($('#srQ'))return;e.preventDefault();openSearch()}});
 /* ============================== fast start + offline ============================== */
 // The saved copy of the data lives in IndexedDB: it is ~3 MB, too big for localStorage on an iPhone.
@@ -8972,7 +8906,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-31-home';
+const BUILD='2026-12-31-summary';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
