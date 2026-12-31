@@ -33,16 +33,39 @@ check('compares finished days with the same days', X.ca === 1900 && X.pa === 190
 check('rent paid later still counts in the compared days, a later ad does not', near(X.paOpex, 350), X.paOpex);
 check('a month kept as one total is shared over its days', X.la === 190 && near(X.laOpex, 62 * 19 / 31), X);
 check('month list helpers still get whole months', T(`['2030-04','2030-05'].map(x=>metrics(x)).map(d=>d.sales).join()`) === '3000,2000' && T(`rangeAgg(['2030-04','2030-05']).A.sales`) === 5000 && T(`['2030-04','2030-05'].map(metrics).map(d=>d.sales).join()`) === '3000,2000');
-const slides = T(`recapSlides(X).map(s=>s[1]).join('')`);
-check('both profits are named', slides.includes('საოპერაციო მოგება') && slides.includes('სუფთა მოგება') && !slides.includes('წმინდა მოგება'));
-check('the bank page shows the confirmed amount, never the running estimate', slides.includes('1,234 ₾') && !/NaN|undefined/.test(slides));
+const page = (mode, m) => T(`recapPage(recapModel('${mode}'${m ? `,'${m}'` : ''}))`), text = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), clean = h => !/NaN|undefined|Infinity/.test(h);
+const may = page('month');
+check('both profits are named, with the month\'s own figures', may.includes('საოპერაციო მოგება') && may.includes('სუფთა მოგება') && text(may).includes('2,000 ₾') && text(may).includes('900 ₾') && clean(may));
+check('bank balances are not shown', !may.includes('1,234'));
 const days = T(`(()=>{const M=metrics('2030-04');let g=0,n=0;for(let i=1;i<=30;i++){const r=marsDayProfit(dayOf('2030-04-'+String(i).padStart(2,'0')),M,true);g+=r.value;n+=r.net}return {g,n,G:M.gross,N:M.net}})()`);
 check('the days of a full month add up to the month', near(days.g, days.G) && near(days.n, days.N), days);
-X = T(`globalThis.X=recapModel('year');({ms:X.R.ms.length,sales:X.A.sales,lbl:X.R.sub})`);
-check('the year runs up to today', X.ms === 5 && X.sales === 5000 && X.lbl.includes('20'), X);
+X = T(`globalThis.X=recapModel('year');({ms:X.R.ms.length,sales:X.A.sales,lbl:X.R.sub,rows:X.D.reduce((a,d)=>a+d.sales,0),net:X.A.net,netRows:X.D.reduce((a,d)=>a+d.net,0)})`);
+check('the year runs up to today and equals its months', X.ms === 5 && X.sales === 5000 && X.lbl.includes('20') && near(X.sales, X.rows) && near(X.net, X.netRows), X);
 check('a finished month is compared whole', T(`recapModel('month','2030-04').A.sales`) === 3000);
+X = T(`recapModel('year').items`);
+check('products of register months: pieces, sales and profit', X.rows.length === 1 && X.rows[0].q === 50 && near(X.rows[0].r, 5000) && near(X.rows[0].p, 3000), X);
+T(`S.itemsYear.set('2030',{id:'2030',from:'2030-01',to:'2030-03',hasCost:true,revenue:100,cost:40,rows:[{c:'1',n:'Lamp, old name',q:1,r:100,k:40,p:60}]});S.mc=new Map()`);
+X = T(`recapModel('year').items`); check('one product from two sources is one line', X.rows.length === 1 && X.rows[0].q === 51 && near(X.rows[0].p, 3060) && !X.miss.length, X);
+T(`S.itemsYear.clear();S.mc=new Map()`);
+// a loss, a product without a cost, and an unpaid sale are all said out loud
+T(`tx('big','2030-04-10','rent',2500);S.tx.get('big').vendor='Big rent';S.pos.set('u',{id:'u',day:'2030-05-20',at:'2030-05-20T11:00:00Z',ch:'shop',pay:'pending',paid:false,total:70,status:'ok',lines:[{b:'',n:'Unknown',q:1,p:70,d:0}]});mergeRegisterSales();S.mc=new Map()`);
+let P2 = T(`recapPoints(recapModel('month','2030-04'))`); check('a month with a loss says so', P2.bad.some(x => x.t.includes('ზარალით')), P2);
+P2 = T(`recapPoints(recapModel('month'))`); check('money not received yet is a weak point', P2.bad.some(x => x.t.includes('70 ₾')), P2);
+check('a product with no cost shows no profit', T(`recapModel('month').items.rows.find(r=>r.n==='Unknown').unk`) === 70 && clean(page('month')));
+P2 = T(`recapPoints(recapModel('year'))`); check('the year names its best month and its loss', P2.good.some(x => x.t.includes('მაისი')||x.t.includes('აპრილი')) && P2.bad.some(x => x.t.includes('აპრილი')), P2);
+// a month with hardly any records is a gap, not a bad month
+T(`for(let k=1;k<=12;k++){const m='2028-'+String(k).padStart(2,'0');S.sales.set(m,{id:m,rows:Array.from({length:k===9?2:20},(_,i)=>({d:m+'-'+String(i+1).padStart(2,'0'),a:10,k:4,pay:'pos',p:'Lamp'}))})}
+for(let k=1;k<=12;k++){const m='2029-'+String(k).padStart(2,'0');S.sales.set(m,{id:m,rows:Array.from({length:20},(_,i)=>({d:m+'-'+String(i+1).padStart(2,'0'),a:20,k:4,pay:'pos',p:'Lamp'}))})}S.mc=new Map()`);
+X = T(`globalThis.X=recapModel('year','2029');({pairs:X.R.pairs,ca:X.CA.sales,pa:X.PA.sales,all:X.A.sales,skip:X.skipped})`);
+check('a year is compared only over months both years have', X.pairs === 11 && X.ca === 4400 && X.pa === 2200 && X.all === 4800 && X.skip.join() === '2028-09', X);
+check('a month with missing records draws no conclusions', T(`(()=>{const p=recapPoints(recapModel('month','2028-09'));return p.good.length+p.bad.length})()`) === 0 && page('month', '2028-09').includes('ნაკლულია'));
+check('names typed in the order sheet stand in where there is no report', page('month', '2029-03').includes('Lamp') && page('month', '2029-03').includes('შეკვეთების ცხრილში'));
+check('every month and year opens without an empty value', T(`dataYears().flatMap(y=>[recapPage(recapModel('year',y)),...yearMonths(y).map(m=>recapPage(recapModel('month',m)))]).every(h=>!/NaN|undefined|Infinity/.test(h))`));
 now = '2030-05-01T09:00:00'; T(`S.mc=new Map()`);
-check('on the 1st there is no comparison and nothing breaks', !/NaN|undefined/.test(T(`recapSlides(recapModel('month','2030-05')).map(s=>s[1]).join('')`)));
+check('on the 1st there is no comparison and nothing breaks', clean(page('month', '2030-05')) && clean(page('year')));
 now = '2031-01-03T09:00:00'; T(`S.mc=new Map()`);
-check('in January the year button is the year that ended', T(`recapModel('year').year`) === '2030');
+check('in January the year button is the year that ended', T(`recapModel('year').year`) === '2030' && T(`recapModel('year').R.live`) === false && T(`recapModel('year').R.ms.length`) === 12);
+T(`S.pos.set('late',{id:'late',day:'2030-12-31',at:'2030-12-31T20:00:00Z',ch:'shop',pay:'pos',total:500,status:'ok',lines:[{b:'1',n:'Test lamp',q:5,p:100,d:0}]});mergeRegisterSales();S.mc=new Map()`);
+check('a sale added after New Year still counts in the old year', T(`recapModel('year').D[11].sales`) === 500 && T(`recapModel('year').A.sales`) === T(`recapModel('year','2030').A.sales`));
+check('the new year can be opened from its first day', T(`recapModel('year','2031').R.ms.join()`) === '2031-01' && clean(page('year', '2031')));
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);
