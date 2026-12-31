@@ -3055,7 +3055,7 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 .stNum{white-space:nowrap;font-weight:800;line-height:1.08;letter-spacing:-.02em;font-size:min(84px,calc((var(--w,390px) - 52px)/var(--n)/.6));text-shadow:0 4px 34px #00000059}.stNum i{font-style:normal;font-size:.56em;font-weight:700;opacity:.8;margin-left:.14em}
 .stYear{display:flex;font-size:min(118px,calc(var(--w,390px)*.29));line-height:1;font-weight:900;letter-spacing:-.04em}.stYear span{background:linear-gradient(180deg,#fff 20%,#b79bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stMonth{font-size:min(62px,calc(var(--w,390px)*.135));line-height:1.12;font-weight:900}
-.stBigPl{width:min(290px,calc(var(--w,390px)*.74));height:auto;display:block;filter:drop-shadow(0 18px 44px #0009)}.stBigPl.lil{width:min(190px,calc(var(--w,390px)*.48))}.stBigPl:not([style]){filter:drop-shadow(0 18px 44px #0009)}
+.stBigPl{width:min(290px,calc(var(--w,390px)*.74));height:auto;display:block;filter:drop-shadow(0 18px 44px #0009)}.stBigPl.lil{width:min(190px,calc(var(--w,390px)*.48),23vh)}.stBigPl:not([style]){filter:drop-shadow(0 18px 44px #0009)}
 .stRise{animation:stRise 1.5s cubic-bezier(.16,.9,.25,1) var(--d,0ms) both}.stRise>svg,.stPop>svg{animation:stFloat 5s ease-in-out 1.4s infinite alternate}
 .stDig{display:inline-block;animation:stDig .7s cubic-bezier(.2,1.3,.4,1) var(--d) both}
 .stUp{animation:stUp .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms) both}.stPop{animation:stPop .65s cubic-bezier(.2,1.5,.4,1) var(--d,0ms) both}.stSlide{animation:stSlide .6s cubic-bezier(.2,.9,.25,1) var(--d,0ms) both}
@@ -3084,7 +3084,8 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 .calm *{animation:none!important;transition:none!important}
 @keyframes stFade{from{opacity:0}}@keyframes stOut{to{opacity:0;transform:scale(1.06)}}@keyframes stUp{from{opacity:0;transform:translateY(22px)}}@keyframes stPop{from{opacity:0;transform:scale(.4)}}@keyframes stSlide{from{opacity:0;transform:translateX(56px)}}@keyframes stRise{from{opacity:0;transform:translateY(46vh) scale(.35) rotate(-24deg)}}@keyframes stDig{from{opacity:0;transform:translateY(70px) rotate(14deg)}}
 @keyframes stFloat{to{transform:translateY(-12px) rotate(3deg)}}@keyframes stDrift{to{transform:translate(9%,-8%) scale(1.16)}}@keyframes stNudge{50%{transform:translateY(-4px)}}@keyframes stDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes stGrow{from{transform:scaleY(0)}}@keyframes stGrowX{from{transform:scaleX(0)}}@keyframes stStar{from{opacity:0;transform:scale(0)}}@keyframes stGlow{to{box-shadow:0 0 0 7px #ffd97838,0 0 34px #ffd978}}@keyframes stDash{from{stroke-dasharray:0 100;opacity:0}5%{opacity:1}}@keyframes stDrop{from{opacity:0;transform:translateY(-60px) rotate(30deg)}}@keyframes stPulse{40%{transform:scale(1.09)}}@keyframes stShake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
-@media (max-height:640px){.stSl{gap:7px;padding-top:calc(env(safe-area-inset-top,0px) + 66px)}.stT{font-size:20px}.stNm{height:112px}.stCards>div{padding:11px 13px}.stOrbs{gap:8px 6px}.stBigPl{width:calc(var(--w,390px)*.56)}}
+@media (max-height:700px){.stCards{gap:8px}.stCards>div{padding:10px 13px}.stSteps{gap:6px;margin:6px 0}.stSteps>div{padding:7px 14px;font-size:16px}.stBtns{margin-top:8px}.stBtns button{min-height:44px}.k-end .stBigPl{width:16vh}.k-end .stMonth{font-size:44px}}
+@media (max-height:640px){.k-end .stBigPl{display:none}.stSl{gap:7px;padding-top:calc(env(safe-area-inset-top,0px) + 66px)}.stT{font-size:20px}.stNm{height:112px}.stCards>div{padding:11px 13px}.stOrbs{gap:8px 6px}.stBigPl{width:calc(var(--w,390px)*.56)}}
 @media (min-width:700px){.stBox{width:min(430px,calc(94vh*.5625));height:min(94vh,860px);border-radius:26px}.stSide{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;cursor:pointer}.stRow{gap:16px}}
 /* the circles take their height from the day card and the to-do strip, so the month card still ends on the first screen */
 @media (max-width:699px){
@@ -5662,19 +5663,20 @@ function openStory(mode,m,from){
   if(from&&!calm){const r=from.getBoundingClientRect(),b=box.getBoundingClientRect();box.style.transformOrigin=`${r.left+r.width/2-b.left}px ${r.top+r.height/2-b.top}px`;box.animate([{transform:'scale(.12)',opacity:.2,borderRadius:'50%'},{transform:'none',opacity:1,borderRadius:getComputedStyle(box).borderRadius}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}
   root.onclick=e=>{const b=e.target.closest('[data-st]');if(!b||!STY)return;const k=b.dataset.st;
     if(k==='x')closeRecap();if(k==='ns')stStory(STY.i+1,1);if(k==='ps')stStory(STY.i-1,-1);if(k==='again')stStory(STY.i,0);
-    if(k==='pause'){const on=!STY.h.has('user');stHold('user',on);b.innerHTML=ico(on?'play':'pause',20);b.setAttribute('aria-label',on?'გაგრძელება':'გაჩერება')}
+    if(k==='pause')stPause(!STY.h.has('user'));
     if(k==='more'){const s=STY.L[STY.i];openRecap(s.mode,s.m)}};
   stTouch(box);document.addEventListener('keydown',stKey);document.addEventListener('visibilitychange',stHide);
   stStory(i,0);STY.raf=requestAnimationFrame(stTick)}
 const stHide=()=>stHold('hidden',document.hidden);
 function stHold(why,on){if(!STY)return;on?STY.h.add(why):STY.h.delete(why);STY.root.classList.toggle('hold',STY.h.size>0)}
-function stKey(e){if(!STY)return;const k=e.key;if(k==='Escape')return closeRecap();if(k==='ArrowRight')stNext();else if(k==='ArrowLeft')stPrev();else if(k===' '){const b=STY.root.querySelector('.stPane:last-child [data-st="pause"]');if(b&&document.activeElement!==b)b.click()}else return;e.preventDefault()}
+function stPause(on){stHold('user',on);const b=STY.pane.querySelector('[data-st="pause"]');b.innerHTML=ico(on?'play':'pause',20);b.setAttribute('aria-label',on?'გაგრძელება':'გაჩერება')}
+function stKey(e){if(!STY)return;const k=e.key;if(k==='Escape')return closeRecap();if(k==='ArrowRight')stNext();else if(k==='ArrowLeft')stPrev();else if(k===' '&&!(document.activeElement&&document.activeElement.closest('#rep button')))stPause(!STY.h.has('user'));else return;e.preventDefault()}
 function stDeck(i){if(!STY.deck[i]){const s=STY.L[i];STY.deck[i]=storyDeck(recapModel(s.mode,s.m),s)}return STY.deck[i]}
 function stStory(i,dir){
   if(!STY||STY.busy)return;if(i>=STY.L.length)return closeRecap();if(i<0){i=0;dir=0}
   const s=STY.L[i],D=stDeck(i),old=STY.pane,p=document.createElement('div');p.className='stPane';
   p.innerHTML=`<div class="stBgs"></div><canvas aria-hidden="true"></canvas><div class="stSlides" aria-live="polite"></div>
-   <header><div class="stProg">${D.map(()=>'<i><b></b></i>').join('')}</div><div class="stHead"><span class="stAv">${stPlanet('stMini',stHue(s))}</span><b>${esc(s.t)}${s.mode==='month'?` <small>${s.m.slice(0,4)}</small>`:' <small>შეჯამება</small>'}</b><button type="button" data-st="pause" aria-label="გაჩერება">${ico(STY.h.has('user')?'play':'pause',20)}</button><button type="button" data-st="x" aria-label="დახურვა">${ico('close',22)}</button></div></header>
+   <header><div class="stProg">${D.map(()=>'<i><b></b></i>').join('')}</div><div class="stHead"><span class="stAv">${stPlanet('stMini',stHue(s))}</span><b>${esc(s.t)}${s.mode==='month'?` <small>${s.m.slice(0,4)}</small>`:' <small>შეჯამება</small>'}</b><button type="button" data-st="pause" aria-label="გაჩერება">${ico('pause',20)}</button><button type="button" data-st="x" aria-label="დახურვა">${ico('close',22)}</button></div></header>
    <button type="button" class="stMore" data-st="more">${ico('up',18)}<span>დეტალურად</span></button>`;
   STY.box.appendChild(p);STY.pane=p;STY.i=i;STY.sky=stSky(p.querySelector('canvas'),STY.calm);STY.bars=[...p.querySelectorAll('.stProg b')];
   const seen=stSeen();seen[stId(s)]=today();lsSet('af.seen',JSON.stringify(seen));
@@ -5682,7 +5684,7 @@ function stStory(i,dir){
   if(old){if(dir&&!STY.calm&&old.animate){const w=STY.box.clientWidth/2,T=g=>`translateZ(${-w}px) rotateY(${g}deg) translateZ(${w}px)`,o={duration:420,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'};STY.busy=true;old.animate([{transform:T(0),filter:'brightness(1)'},{transform:T(-90*dir),filter:'brightness(.4)'}],o);const z=p.animate([{transform:T(90*dir)},{transform:T(0)}],o);z.onfinish=()=>{z.cancel();old.remove();if(STY)STY.busy=false}}else old.remove()}
   setTimeout(()=>{if(STY&&STY.i===i&&i+1<STY.L.length)stDeck(i+1)},1200)}
 function stShow(j){
-  const D=stDeck(STY.i),s=D[j];STY.j=j;STY.e=0;STY.fx=(s.fx||[]).slice();const box=STY.pane.querySelector('.stSlides'),bgs=STY.pane.querySelector('.stBgs'),gone=[...box.children,...bgs.children];
+  const D=stDeck(STY.i),s=D[j];STY.j=j;if(STY.h.has('user'))stPause(false);STY.e=0;STY.fx=(s.fx||[]).slice();const box=STY.pane.querySelector('.stSlides'),bgs=STY.pane.querySelector('.stBgs'),gone=[...box.children,...bgs.children];
   const b=document.createElement('div');b.className='stBg';b.style.cssText=`--h1:${s.hue[0]};--h2:${s.hue[1]}`;b.innerHTML='<i></i><i></i>';bgs.appendChild(b);
   const el=document.createElement('div');el.className='stSl k-'+s.k;el.innerHTML=s.html;box.appendChild(el);STY.el=el;STY.ct=[...el.querySelectorAll('.ct')].map(x=>({x,s:JSON.parse(x.dataset.s),v:null}));
   gone.forEach(x=>{x.classList.add('out');setTimeout(()=>x.remove(),STY&&STY.calm?0:320)});

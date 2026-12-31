@@ -68,4 +68,12 @@ check('in January the year button is the year that ended', T(`recapModel('year')
 T(`S.pos.set('late',{id:'late',day:'2030-12-31',at:'2030-12-31T20:00:00Z',ch:'shop',pay:'pos',total:500,status:'ok',lines:[{b:'1',n:'Test lamp',q:5,p:100,d:0}]});mergeRegisterSales();S.mc=new Map()`);
 check('a sale added after New Year still counts in the old year', T(`recapModel('year').D[11].sales`) === 500 && T(`recapModel('year').A.sales`) === T(`recapModel('year','2030').A.sales`));
 check('the new year can be opened from its first day', T(`recapModel('year','2031').R.ms.join()`) === '2031-01' && clean(page('year', '2031')));
+// ---- the stories: every screen of every year and month is written, and says the same figures as the summary ----
+const last = "k=>JSON.parse(k.html.match(/stLast[^]*?data-s=\"([^\"]*)\"/)[1].replace(/&quot;/g,'\"')).pop()[2]";
+const S1 = JSON.parse(T(`JSON.stringify(storyList().map(s=>{const X=recapModel(s.mode,s.m),D=storyDeck(X,s),l=D.find(d=>d.k==='profit'),f=${last};return {id:stId(s),k:D.map(d=>d.k),dur:D.every(d=>d.dur>3000&&d.dur<11000),bad:D.filter(d=>/NaN|undefined|Infinity|null/.test(d.html)).map(d=>d.k),gap:X.gap,end:l?f(l):null,net:Math.round(X.A.net),btn:D[D.length-1].html.includes('data-st="more"')}}))`));
+check('there is a story for the year, for its months and for older years', S1[0].id === 'y2030' && S1.some(s => s.id === 'm2030-05') && S1.some(s => s.id === 'm2030-04') && S1.some(s => s.id === 'y2029'), S1.map(s => s.id));
+check('every screen has its text and a sensible time', S1.every(s => s.dur && !s.bad.length), S1.filter(s => !s.dur || s.bad.length));
+check('the last count ends on the pure profit', S1.every(s => s.gap || s.end === s.net), S1.filter(s => s.end !== s.net));
+check('every story ends with the way to all figures', S1.every(s => s.btn && s.k[0] === 'open' && s.k[1] === 'sales'));
+check('the year looks ahead, a month does not', S1[0].k.includes('end') && S1.every(s => s.id[0] === 'y' || !s.k.includes('end')));
 console.log(fails ? fails + ' failed' : 'all passed'); process.exit(fails ? 1 : 0);
