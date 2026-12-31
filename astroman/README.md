@@ -102,10 +102,10 @@ Test: `node astroman/tools/check-platform.mjs`.
 
 ## Part cash, part card
 
-Rare, so it stays out of the way: on the register's pay screen, under the payment methods, there's one dashed link "₾ + 💳 ნაწილი ნაღდით, ნაწილი ბარათით?" (shop sales only).
-The consultant types the cash part; the rest goes to the terminal, BOG or TBC (one tap). Saved as `pay:'split'` with `parts:{cash, pos|bog|tbc}`.
-The drawer expects only the cash part; the receipt prints both lines; Mars counts each part in its own place, and the payment check looks for the card/transfer part in the bank. The manager can change the cash part in the Mars order window.
-Test: `node astroman/tools/check-split.mjs`.
+On the register's pay screen, under the payment methods, there's one button "₾ + 💳 ნაწილი ნაღდით, ნაწილი ტერმინალით ან გადარიცხვით" (shop sales only).
+The consultant types the cash part and must choose how the rest was paid: terminal, BOG, TBC or Rezi's personal account. Saved as `pay:'split'` with `parts:{cash, pos|bog|tbc|personal}`; the parts always add up to the total.
+The drawer expects only the cash part; the receipt prints both lines; Mars counts each part under its own method everywhere (every total by payment method goes through `rowPays`) and the sale once in revenue, and the payment check looks for the card/transfer part in the bank. The manager can make or change a split in the Mars order window: cash part and "დანარჩენი".
+Tests: `node astroman/tools/check-split-node.mjs` (no browser, needs jsdom) and `node astroman/tools/check-split.mjs`.
 
 ## Shipments: delete a product, put arrivals in stock
 

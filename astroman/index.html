@@ -2781,6 +2781,8 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .oeSeg button.no[aria-pressed="true"]{background:var(--bad-bg);color:var(--bad);border-color:currentColor;box-shadow:none}
 .oe3{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;align-items:end}.oe3 .field>span{white-space:nowrap}
 .oeWarn{margin:0;font-size:13px;color:var(--warn)}
+.oeSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 10px;align-items:end;padding:12px;border:1px solid var(--line-2);border-radius:12px}.oeSplit .field>span{white-space:nowrap}
+.oeSplitSum{grid-column:1/-1;margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}.oeSplitSum.neg{color:var(--bad);font-weight:600}
 .oeLog{font-size:13px;color:var(--muted)}.oeLog summary{cursor:pointer;width:fit-content;padding:4px 0}.oeLog div{display:flex;gap:10px;padding:3px 0}.oeLog b{color:var(--ink-2);min-width:96px}
 .oeFt{max-width:none!important;position:sticky;bottom:0;z-index:4;display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 -24px;padding:14px 24px;background:var(--surface);border-top:1px solid var(--line)}
 .oeFt .err{flex:1 0 100%;color:var(--bad);font-weight:600;font-size:13.5px}.oeFt .err:empty{display:none}
@@ -3437,7 +3439,7 @@ const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
 const GROUPS={goods:'Stock & freight',opex:'Running costs',tax:'Taxes',below:'Money out of the business',income:'Other income',inflow:'Money into the business',ignore:'Not counted'};
 const ACCOUNTS=[{id:'bog',en:'BOG'},{id:'tbc',en:'TBC'},{id:'cash',en:'Cash · სალარო'},{id:'personal',en:'Rezi personal'},{id:'unknown',en:'Not set'}];
 const ACC=Object.fromEntries(ACCOUNTS.map(a=>[a.id,a]));
-const PAYS={pos:'Card terminal',bog:'BOG transfer',tbc:'TBC transfer',wolt:'Wolt',glovo:'Glovo',cash:'Cash',personal:'Rezi personal account',extra:'Extra.ge',cod:'Cash on delivery',pending:'Awaiting transfer',installment:'Installments',other:'Other',split:'Cash + card',unknown:'Not recorded'};
+const PAYS={pos:'Card terminal',bog:'BOG transfer',tbc:'TBC transfer',wolt:'Wolt',glovo:'Glovo',cash:'Cash',personal:'Rezi personal account',extra:'Extra.ge',cod:'Cash on delivery',pending:'Awaiting transfer',installment:'Installments',other:'Other',split:'Cash + card/transfer',unknown:'Not recorded'};
 const KA_MONTHS=['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'];
 const EN_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DEFAULT_RULES=[
@@ -3920,7 +3922,7 @@ function bindOwner(){
 const PAYGRP={personal:['personal'],cash:['cash','cod']};
 function payOrders(){const by=new Map();
  for(const [m,s] of S.sales){if(!s||!s.rows||!/^\d{4}-\d\d$/.test(m))continue;const o={m,p:0,pa:0,c:0,ca:0,n:s.rows.length,ta:0};
-  for(const r of s.rows){const a=+r.a||0;o.ta+=a;if(PAYGRP.personal.includes(r.pay)){o.p++;o.pa+=a}else if(PAYGRP.cash.includes(r.pay)){o.c++;o.ca+=a}}by.set(m,o)}
+  for(const r of s.rows){const a=+r.a||0;o.ta+=a;for(const [k,v] of rowPays(r)){if(PAYGRP.personal.includes(k)){o.p++;o.pa+=v}else if(PAYGRP.cash.includes(k)){o.c++;o.ca+=v}}}by.set(m,o)}
  return by}
 let payYear='';
 // Rezi's personal-account and cash orders as plain sums for one year, with this month under them.
@@ -4283,7 +4285,7 @@ const liIcon=k=>{const [i,c]=LI_ST[k]||LI_ST.web;return `<i class="mgLiI" style=
 const liGo='<span class="mgLiC" aria-hidden="true">›</span>';
 // 6,593.40 ₾ with the tetri and the sign set smaller; the text itself stays the same
 const marsBig=n=>marsMoney(n).replace(/^([^.\s]+)(.*)$/,'$1<small class="dec">$2</small>');
-const paidTag=o=>unpaid(o)?[isCod(o)?'cod':'due',isCod(o)?'COD · ასაღები':'გადაუხდელი']:['paid',isCod(o)?'COD · აღებული':'გადახდილი'+(PAY_SHORT[o.pay]?' · '+PAY_SHORT[o.pay]:'')];
+const paidTag=o=>unpaid(o)?[isCod(o)?'cod':'due',isCod(o)?'COD · ასაღები':'გადაუხდელი']:['paid',isCod(o)?'COD · აღებული':'გადახდილი'+(payShort(o)?' · '+payShort(o):'')];
 function marsOrderList(rows,X){
  if(!rows.length)return '<div class="marsEmpty">შეკვეთები არ არის</div>';
  const st=ST_KA;let day='',h='';
@@ -4398,7 +4400,7 @@ function marsDayOrders(X){
  const on=rows.filter(o=>chOf(o)!=='shop'),shop=rows.filter(o=>chOf(o)==='shop'),sum=L=>L.reduce((a,o)=>a+(+o.total||0),0);
  const li=o=>{const c=chOf(o),cu=custOf(o)||{},t=new Date(o.at),tm=isNaN(t)?'':String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
   const who=c==='shop'?'მაღაზია'+(o.user?.name?' · '+o.user.name:''):(cu.name||CHN[c]||c);
-  const chT=c==='shop'?'მაღაზია':o.device==='web'?'საიტი':CHN[c]||c,payT=(unpaid(o)?'გადაუხდელი · ':'')+(PAY_KA[o.pay]||o.pay||''),ref=ordRef(o);
+  const chT=c==='shop'?'მაღაზია':o.device==='web'?'საიტი':CHN[c]||c,payT=(unpaid(o)?'გადაუხდელი · ':'')+payText(o,PAY_KA,o.pay),ref=ordRef(o);
   const tags=[...(c==='shop'?[]:[['web',chT]]),...(payT&&payT!==chT?[[unpaid(o)?'due':'paid',payT]]:[])];
   return `<button class="mgLi" data-act="or_open" data-id="${esc(o.id)}">${liIcon(c==='shop'?'shop':'web')}<span class="mgLiN"><b><span>${esc(who)}</span>${ref?`<span class="mgRef">${esc(ref)}</span>`:''}</b><small>${tm?tm+' · ':''}${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([cls,x])=>`<span class="marsOrderTag ${cls}">${esc(x)}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}</b>${liGo}</button>`};
  const part=(col,label,L)=>`<span><i style="background:${col}"></i>${label} <b class="num">${L.length} · ${marsMoney(sum(L))}</b></span>`;
@@ -4537,9 +4539,9 @@ function todayPanel(){
   const D=dayOf(d),Y=dayOf(addDay(d,-1)),W=dayOf(addDay(d,-7));
   let s30=0,n30=0;for(let i=1;i<=30;i++){const x=dayOf(addDay(d,-i));s30+=x.a;n30+=x.n}const avg=s30/30;
   const wd=new Date(d+'T12:00').getDay();const pc=(a,b)=>isT&&!a?'<em class="flat">no sales yet</em>':pctChip(a,b);
-  const pays={};D.rows.forEach(r=>{const o=pays[r.pay]||(pays[r.pay]={n:0,a:0});o.n++;o.a+=+r.a||0});
+  const pays={};D.rows.forEach(r=>rowPays(r).forEach(([k,v])=>{const o=pays[k]||(pays[k]={n:0,a:0});o.n++;o.a+=v}));
   let last=null;if(!D.n)for(let i=1;i<60;i++){const x=dayOf(addDay(d,-i));if(x.n){last={d:addDay(d,-i),...x};break}}
-  const list=D.n?`<div class="olist">${D.rows.slice().reverse().map(r=>`<div class="orow"><span class="ob"><span class="op">${esc(r.p||'—')}</span><small>${esc(r.c||'—')}</small></span>${payChip(r.pay)}<b class="num">${gel(r.a,r.a%1?2:0)}</b></div>`).join('')}</div>`
+  const list=D.n?`<div class="olist">${D.rows.slice().reverse().map(r=>`<div class="orow"><span class="ob"><span class="op">${esc(r.p||'—')}</span><small>${esc(r.c||'—')}</small></span>${r.pay==='split'&&r.parts?`<span class="chip">${esc(payText(r,PAYS))}</span>`:payChip(r.pay)}<b class="num">${gel(r.a,r.a%1?2:0)}</b></div>`).join('')}</div>`
     :`<div class="oempty"><b>${isT?'No orders in the sheet yet today':'No orders on this day'}</b>${last?`<span>Last orders: ${dShort(last.d)} · ${last.n} order${last.n>1?'s':''} · ${gel(last.a)}</span>`:''}${isT?'<span>New rows show up here within 5 minutes of being typed in the sheet, or press Refresh.</span>':''}</div>`;
   const end=d>=addDay(t,-13)?t:addDay(d,6);const strip=[];for(let i=13;i>=0;i--)strip.push(addDay(end,-i));
   const smax=Math.max(DAY_TARGET,...strip.map(x=>dayOf(x).a));
@@ -4629,7 +4631,7 @@ function liveBalances(){
   const bal=S.cfg.balances||{};const out={};
   BAL_ACC.forEach(([a])=>{const b=bal[a];if(b&&b.asOf&&b.gel!=null&&b.gel!=='')out[a]={base:+b.gel,asOf:b.asOf,at:b.at||'',sales:0,spent:0,inn:0,loan:0,now:0}});
   for(const [mk,s] of S.sales){if(!s||!s.rows)continue;
-    for(const r of s.rows){const o=out[payAcct(r.pay)];if(!o)continue;const d=r.d||mk+'-31';if(d>o.asOf)o.sales+=+r.a||0}}
+    for(const r of s.rows)for(const [k,v] of rowPays(r)){const o=out[payAcct(k)];if(!o)continue;const d=r.d||mk+'-31';if(d>o.asOf)o.sales+=v}}
   // while cash has no balance of its own and cash sales go to Rezi, cash spending comes out of Rezi personal too
   const cashToPers=!out.cash&&payAcct('cash')==='personal';
   for(const t of S.tx.values()){const o=out[t.account==='cash'&&cashToPers?'personal':t.account];if(!o||!t.date)continue;
@@ -4683,8 +4685,8 @@ function attention(m,M){
   if(unk.length&&m>='2026-01')items.push(['warn','?',`<b>${unk.length} sale${unk.length>1?'s':''} without payment method</b><div class="muted">${gel(unk.reduce((a,r)=>a+r.a,0))}. These can't be matched to a bank.</div>`,`<button class="btn sm" data-go="sales">View</button>`]);
   const no=M.rows.filter(r=>r.no);
   if(no.length)items.push(['warn','≠',`<b>${no.length} order${no.length>1?'s':''} marked “not in Optimo”</b><div class="muted">${gel(no.reduce((a,r)=>a+r.a,0))}. Optimo stock counts will be off.</div>`,`<button class="btn sm" data-go="products">Compare</button>`]);
-  const pers=M.rows.filter(r=>['personal','cash','cod'].includes(r.pay));
-  if(pers.length)items.push(['info','₾',`<b>${gel(pers.reduce((a,r)=>a+r.a,0))} of sales went to your personal account</b><div class="muted hint">${pers.length} orders paid in cash, to პირადი or on delivery. Counted as sales, but not in Astroman's bank.</div>`,'']);
+  const own=x=>['personal','cash','cod'].includes(x[0]);const pers=M.rows.filter(r=>rowPays(r).some(own));
+  if(pers.length)items.push(['info','₾',`<b>${gel(pers.reduce((a,r)=>a+rowPays(r).filter(own).reduce((s,x)=>s+x[1],0),0))} of sales went to your personal account</b><div class="muted hint">${pers.length} orders paid in cash, to პირადი or on delivery. Counted as sales, but not in Astroman's bank.</div>`,'']);
   if(M.by.personal)items.push(['info','↗',`<b>${gel(M.by.personal)} spent on non-Astroman things</b><div class="muted">Kept out of profit.</div>`,`<button class="btn sm" data-act="filterCat" data-cat="personal">See</button>`]);
   if(!items.length)items.push(['good','✓',`<b>${mLabel(m)} looks complete</b><div class="muted">Sales loaded, Optimo report in, nothing uncategorized.</div>`,'']);
   return `<div class="panel lift"><h2>Needs attention</h2><p class="sub">Checks that keep the month accurate.</p><div class="alerts">${items.map(([c,i,t,a])=>`<div class="alert ${c}"><span class="ic">${i}</span><div>${t}</div><div>${a}</div></div>`).join('')}</div></div>`;
@@ -4695,7 +4697,7 @@ function breakdown(M,P){
   return `<div class="panel lift"><h2>ხარჯი კატეგორიებით</h2><p class="sub">${kaM(M.m)}: ${gel(total)} · ცვლილება წინა თვესთან. შეეხე ხაზს ჩანაწერების სანახავად.</p>${rows.length?`<div class="bars">${rows.map(r=>{const ch=r.v-r.p;return `<div class="bar click" data-act="filterCat" data-cat="${r.c.id}"><div class="name">${esc(r.c.ka||r.c.en)}</div><div class="track"><div class="fill" style="width:${r.v/max*100}%;background:var(--s2)"></div></div><div class="amt num">${gel(r.v)}<small>${r.p?(ch>0?'▲ ':ch<0?'▼ ':'')+fmt(Math.abs(ch)):'ახალი'}</small></div></div>`}).join('')}</div>`:'<div class="empty">ამ თვეში ხარჯი ჯერ არ არის.</div>'}</div>`;
 }
 function channels(M){
-  const by={};M.rows.forEach(r=>{by[r.pay]=(by[r.pay]||0)+r.a});
+  const by={};M.rows.forEach(r=>rowPays(r).forEach(([k,v])=>{by[k]=(by[k]||0)+v}));
   const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...rows.map(r=>r[1]));
   return `<div class="panel lift"><h2>გადახდის მეთოდები</h2><p class="sub">გამოიყენე ბანკის ანგარიშებთან შესადარებლად.</p>${rows.length?`<div class="bars">${rows.map(([k,v])=>`<div class="bar"><div class="name">${esc(PAY_KA[k]||PAYS[k]||k)}</div><div class="track"><div class="fill" style="width:${v/max*100}%;background:var(--s1)"></div></div><div class="amt num">${gel(v)}<small>${pct(v,M.sales)}%</small></div></div>`).join('')}</div>`:'<div class="empty">გაყიდვები არ არის.</div>'}</div>`;
 }
@@ -5022,12 +5024,12 @@ function vSales(){
   const by=Object.fromEntries(SCH.map(([k])=>[k,all.filter(r=>r.k===k)]));
   const prevBy=k=>sum(prevRows.filter(r=>sCh(r)===k));
   const f=S.salesCh||'all',q=S.salesQ.toLowerCase();
-  const rows=all.filter(r=>(f==='all'||r.k===f)&&(!q||[r.c,r.p,PAY_KA[r.pay]].join(' ').toLowerCase().includes(q)));
+  const rows=all.filter(r=>(f==='all'||r.k===f)&&(!q||[r.c,r.p,payText(r,PAY_KA)].join(' ').toLowerCase().includes(q)));
   const unpaidN=all.filter(r=>r.paid===false);
   const tile=([k,t,c])=>{const a=sum(by[k]),n=by[k].length;return `<button class="slT" data-act="sl_ch" data-v="${k}" aria-pressed="${f===k}" style="--c:${c}"><span class="slTl"><i></i>${t}</span><b class="num">${marsMoney(a)}</b><span class="slTs"><span class="num">${tot?Math.round(a/tot*100):0}%</span> · ${n} შეკვ.${n?' · საშ. '+marsMoney(Math.round(a/n)):''}</span><span class="slTc">${marsBadge(a,prevBy(k))}</span></button>`};
-  const payBy={};all.forEach(r=>{payBy[r.pay]=(payBy[r.pay]||0)+(+r.a||0)});const pays=Object.entries(payBy).sort((a,b)=>b[1]-a[1]);const pmax=Math.max(1,...pays.map(p=>p[1]));
+  const payBy={};all.forEach(r=>rowPays(r).forEach(([k,v])=>{payBy[k]=(payBy[k]||0)+v}));const pays=Object.entries(payBy).sort((a,b)=>b[1]-a[1]);const pmax=Math.max(1,...pays.map(p=>p[1]));
   let list='',cur=null;rows.slice().reverse().forEach(r=>{if(r.d!==cur){cur=r.d;const R=rows.filter(x=>x.d===r.d);list+=`<div class="slDay"><b>${r.d===today()?'დღეს':r.d?(+r.d.slice(8))+' '+kaM(r.d.slice(0,7)):'თარიღის გარეშე'}</b><span class="num">${R.length} · ${marsMoney(sum(R))}</span></div>`}
-    list+=`<div class="slR" style="--c:${SCH.find(x=>x[0]===r.k)[2]}"${r.reg?` data-act="or_open" data-id="${esc(r.reg)}" role="button" tabindex="0"`:r.corp?` data-act="cp_open" data-id="${esc(r.corp)}" role="button" tabindex="0"`:''}><i></i><span class="slRn"><b>${esc(r.k==='shop'&&/^ფილ/.test(String(r.c||'').trim())?'მაღაზია':r.c||'—')}</b><small>${esc(r.p||'')}</small></span><span class="slRp">${esc(PAY_KA[r.pay]||r.pay||'')}${r.paid===false?' · <em>გადაუხდელი</em>':''}</span><b class="num">${marsMoney(r.a)}</b></div>`});
+    list+=`<div class="slR" style="--c:${SCH.find(x=>x[0]===r.k)[2]}"${r.reg?` data-act="or_open" data-id="${esc(r.reg)}" role="button" tabindex="0"`:r.corp?` data-act="cp_open" data-id="${esc(r.corp)}" role="button" tabindex="0"`:''}><i></i><span class="slRn"><b>${esc(r.k==='shop'&&/^ფილ/.test(String(r.c||'').trim())?'მაღაზია':r.c||'—')}</b><small>${esc(r.p||'')}</small></span><span class="slRp">${esc(payText(r,PAY_KA,r.pay))}${r.paid===false?' · <em>გადაუხდელი</em>':''}</span><b class="num">${marsMoney(r.a)}</b></div>`});
   return loadingOr(`<div class="sl">
    <section class="slTop panel"><div class="slHd"><div><span class="slLbl">სულ გაყიდვები · ${kaM(m)}</span><b class="slBig num">${marsMoney(tot)}</b></div><div class="slCmp">${marsBadge(tot,prevTot)}<small>${live?kaM(pm)+' 1–'+days:kaM(pm)}: <b class="num">${marsMoney(prevTot)}</b></small></div></div>
     <div class="slBar">${SCH.map(([k,,c])=>{const a=sum(by[k]);return a>0?`<i style="width:${a/(tot||1)*100}%;background:${c}"></i>`:''}).join('')}</div>
@@ -5337,7 +5339,7 @@ async function exportXlsx(){
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(owners),'რეზი');
   const audit=ownerReport(S.cfg.ownerAudit);
   if(audit)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Date','Type','Bank','Currency','Original','GEL · separate comparison'],...audit.rows.filter(r=>inR(r[0].slice(0,7))).map(([d,k,b,c,v,g])=>[d,reziKind[k],b,c,v/100,g/100])]),'რეზი - შედარება');
-  const sl=[['Date','Customer','Product','Payment','Amount ₾']];[...S.sales].filter(([m])=>inR(m)).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([,s])=>(s.rows||[]).forEach(r=>sl.push([r.d,r.c,r.p,PAYS[r.pay]||r.pay,r.a])));
+  const sl=[['Date','Customer','Product','Payment','Amount ₾']];[...S.sales].filter(([m])=>inR(m)).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([,s])=>(s.rows||[]).forEach(r=>sl.push([r.d,r.c,r.p,payText(r,PAYS,r.pay),r.a])));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sl),'Sales');
   const it=[['Month','Item','Code','Qty','Revenue ₾','Cost ₾','Profit ₾','Margin %']];[...S.items.values()].filter(d=>inR(d.month)).forEach(d=>d.rows.forEach(r=>it.push([d.month,r.n,r.c,r.q,r.r,r.k,r.p,r.r?Math.round(r.p/r.r*100):''])));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(it),'Products');
@@ -5385,7 +5387,11 @@ function waterfall(A){
      <text x="${x+bw/2}" y="${H-pb+20}" text-anchor="middle" class="wk">${esc(s.k)}</text><text x="${x+bw/2}" y="${H-pb+36}" text-anchor="middle" class="ws">${esc(s.sub)}</text>`});
   return `<div class="legend"><span><i style="background:var(--c1)"></i>შემოსავალი</span><span><i style="background:var(--c3)"></i>ხარჯი</span><span><i style="background:var(--c2)"></i>მოგება</span></div><div class="scrollx"><svg viewBox="0 0 ${W} ${H}" class="wfall" role="img" aria-label="გაყიდვებიდან სუფთა მოგებამდე" style="min-width:${innerWidth<700?560:0}px">${g}</svg></div>`;
 }
-const PAY_KA={pos:'ბარათი (ტერმინალი)',bog:'BOG გადარიცხვა',tbc:'TBC გადარიცხვა',wolt:'Wolt',glovo:'Glovo',cash:'ნაღდი',personal:'რეზის პირადი ანგ.',extra:'Extra.ge',cod:'ნაღდი მიტანისას',pending:'მოლოდინში',installment:'განვადება',other:'სხვა',split:'ნაღდი + ბარათი',unknown:'არ არის მითითებული'};
+const PAY_KA={pos:'ბარათი (ტერმინალი)',bog:'BOG გადარიცხვა',tbc:'TBC გადარიცხვა',wolt:'Wolt',glovo:'Glovo',cash:'ნაღდი',personal:'რეზის პირადი ანგ.',extra:'Extra.ge',cod:'ნაღდი მიტანისას',pending:'მოლოდინში',installment:'განვადება',other:'სხვა',split:'ნაღდი + ბარათი/გადარიცხვა',unknown:'არ არის მითითებული'};
+// how a sales row or an order was paid, each part under its own method: a split sale gives two lines, any other one.
+// Every total by payment method goes through rowPays, so the sale itself is still counted once in revenue.
+const rowPays=r=>r&&r.pay==='split'&&r.parts?payParts(r):[[r.pay,+r.a||0]];
+const payText=(r,N,alt)=>r&&r.pay==='split'&&r.parts?payParts(r).map(([k,v])=>(N[k]||PAYS[k]||k)+' '+gel(v,v%1?2:0)).join(' + '):N[r.pay]||alt||'';
 // The best products of register months: every line sold with a known cost, order discounts spread over the lines.
 function registerItems(rows){
   const out=new Map();const put=(b,n,q,r,p)=>{const k=(b||'')+'|'+n.toLowerCase();const o=out.get(k)||{c:b||'',n,q:0,r:0,p:0};o.q+=q;o.r+=r;o.p+=p;out.set(k,o)};
@@ -5402,7 +5408,7 @@ function recapModel(mode,m){
   const CA=sum(R.cur),PA=sum(R.cmp),LA=sum(R.ly);const inR=d=>d&&d.slice(0,7)>=R.ms[0]&&d.slice(0,7)<=R.ms[R.ms.length-1];
   const delta=(a,b,inv)=>{if(!b||a*b<0)return '';const c=Math.round((a-b)/Math.abs(b)*100);const good=inv?c<=0:c>=0;return `<span class="${good?'up':'down'}">${c>=0?'▲':'▼'} ${fmt(Math.abs(c))}%</span>`};
   const ch=(f,inv)=>{if(!(PA.sales>0))return '';return `${delta(f(CA),f(PA),inv)} ${esc(R.cmpLbl)}: ${gel(f(PA))}`};
-  const pays={};A.rows.forEach(r=>{const k=r.pay||'unknown';const o=pays[k]||(pays[k]={v:0,n:0});o.v+=+r.a||0;o.n++});
+  const pays={};A.rows.forEach(r=>rowPays(r).forEach(([p,v])=>{const k=p||'unknown';const o=pays[k]||(pays[k]={v:0,n:0});o.v+=v;o.n++}));
   const payRows=Object.entries(pays).filter(([,o])=>o.v>0).sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>({k:PAY_KA[k]||k,v:o.v,n:o.n,hi:k==='personal'||k==='cash'||k==='cod'}));
   const loanTot=[...S.loan.values()].filter(e=>e.kind==='spend'&&inR(e.date)).reduce((a,e)=>a+(+e.gel||0),0);
   const goods=allTx().filter(t=>inR(t.date)&&CAT[t.cat]?.g==='goods');const sup={};goods.forEach(t=>{const k=(t.vendor||'').trim()||catLabel(t.cat);sup[k]=(sup[k]||0)+(+t.gel||0)});
@@ -7016,8 +7022,9 @@ function pullToRefresh(){const el=document.createElement('div');el.className='pt
 /* ============================== store register (POS) ============================== */
 // The register (astroman/store/) writes `pos` (one record per sale) and `shift` records with its own limited
 // key; the catalog it sells from is the `catalog` collection, managed here. Nothing here touches the books.
-const POSPAY={cash:'Cash',pos:'Card terminal',bog:'BOG transfer',tbc:'TBC transfer',wolt:'Wolt',glovo:'Glovo',extra:'Extra.ge',cod:'Cash on delivery',personal:'Rezi personal account',pending:'Awaiting transfer',installment:'Installments',other:'Other',card_bog:'BOG terminal',card_tbc:'TBC terminal',transfer:'Transfer',split:'Cash + card'}
-// a sale paid partly in cash and partly by card/transfer: pay:'split', parts {cash:…, pos|bog|tbc:…}
+const POSPAY={cash:'Cash',pos:'Card terminal',bog:'BOG transfer',tbc:'TBC transfer',wolt:'Wolt',glovo:'Glovo',extra:'Extra.ge',cod:'Cash on delivery',personal:'Rezi personal account',pending:'Awaiting transfer',installment:'Installments',other:'Other',card_bog:'BOG terminal',card_tbc:'TBC terminal',transfer:'Transfer',split:'Cash + card/transfer'}
+// a sale paid partly in cash and partly another way: pay:'split', parts {cash:…, pos|bog|tbc|personal:…}
+const SPLIT_REST=['pos','bog','tbc','personal'];
 function payParts(o){if(o&&o.pay==='split'&&o.parts)return Object.entries(o.parts).map(([k,v])=>[k,+v||0]).filter(x=>x[1]>0);return [[o.pay,+o.total||0]]}
 function payLabel(o){return o&&o.pay==='split'&&o.parts?payParts(o).map(([k,v])=>(POSPAY[k]||k)+' '+gel(v,v%1?2:0)).join(' + '):(POSPAY[o.pay]||o.pay)};
 const POS_CARD=new Set(['pos','card_bog','card_tbc']);
@@ -7057,7 +7064,7 @@ function vStore(){
   const body=T==='history'?storeHistory():T==='setup'?storeSetup():storeLive();
   return loadingOr(head+body);
 }
-const KA_PAY={cash:'ნაღდი',pos:'ბარათი',card_bog:'BOG ტერმინალი',card_tbc:'TBC ტერმინალი',bog:'BOG გადარიცხვა',tbc:'TBC გადარიცხვა',wolt:'Wolt',glovo:'Glovo',extra:'Extra.ge',cod:'ადგილზე გადახდა',personal:'რეზის ანგარიში',pending:'გადარიცხვას ელოდება',installment:'განვადება',other:'სხვა',transfer:'გადარიცხვა',split:'ნაღდი + ბარათი'};
+const KA_PAY={cash:'ნაღდი',pos:'ბარათი',card_bog:'BOG ტერმინალი',card_tbc:'TBC ტერმინალი',bog:'BOG გადარიცხვა',tbc:'TBC გადარიცხვა',wolt:'Wolt',glovo:'Glovo',extra:'Extra.ge',cod:'ადგილზე გადახდა',personal:'რეზის ანგარიში',pending:'გადარიცხვას ელოდება',installment:'განვადება',other:'სხვა',transfer:'გადარიცხვა',split:'ნაღდი + ბარათი/გადარიცხვა'};
 const PAY_C={cash:'var(--good)',pos:'var(--s1)',card_bog:'#F97316',card_tbc:'#0EA5E9',wolt:'#0EA5A4',glovo:'var(--s2)',extra:'#7C3AED',bog:'#F97316',tbc:'#0EA5E9'};
 function storeLive(){
   const t=today();const d=S.store.day&&S.store.day<=t?S.store.day:t;const isT=d===t;const R=regDay(d);const all=posOrders(d);
@@ -7104,7 +7111,7 @@ function storeLive(){
 function dtShort(iso){if(!iso)return '—';const d=new Date(iso);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function tOf(iso){const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function shiftExpected(s){let cash=0;S.pos.forEach(o=>{if(o.shift===s.id&&o.status!=='void')payParts(o).forEach(([k,v])=>{if(k==='cash')cash+=v})});const mv=(s.moves||[]).reduce((a,m)=>a+(m.kind==='in'?1:-1)*(+m.gel||0),0);return r2((+s.openCash||0)+cash+mv)}
-function storeOrderRow(o){return `<div class="orow click ${o.status==='void'?'void':''}" data-act="st_order" data-id="${esc(o.id)}" style="cursor:pointer"><span class="ob"><span class="op">${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${tOf(o.at)} · №${o.no||''} · ${esc(o.user?o.user.name:'?')}${o.status==='void'?' · <b style="color:var(--bad)">გაუქმებული</b>':''}${o.note?' · '+esc(o.note):''}</small></span><span class="chip">${esc(KA_PAY[o.pay]||payLabel(o))}</span><b class="num">${gel(o.total,o.total%1?2:0)}</b></div>`}
+function storeOrderRow(o){return `<div class="orow click ${o.status==='void'?'void':''}" data-act="st_order" data-id="${esc(o.id)}" style="cursor:pointer"><span class="ob"><span class="op">${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${tOf(o.at)} · №${o.no||''} · ${esc(o.user?o.user.name:'?')}${o.status==='void'?' · <b style="color:var(--bad)">გაუქმებული</b>':''}${o.note?' · '+esc(o.note):''}</small></span><span class="chip">${esc(payKa(o))}</span><b class="num">${gel(o.total,o.total%1?2:0)}</b></div>`}
 const payKa=o=>o&&o.pay==='split'&&o.parts?payParts(o).map(([k,v])=>(KA_PAY[k]||k)+' '+gel(v,v%1?2:0)).join(' + '):(KA_PAY[o.pay]||payLabel(o));
 function storeOrderModal(id){
   const o=S.pos.get(id);if(!o)return;
@@ -7441,10 +7448,11 @@ function vOrders(){
 }
 // open online orders (delivery and Extra, any month): the first thing on the Orders page, newest first
 const ST_KA={new:'შესაფუთი',ready:'შეფუთული',out:'კურიერთან',done:'მიტანილი'};
-const PAY_SHORT={pos:'ბარათი',bog:'BOG',tbc:'TBC',personal:'პირადი ანგ.',extra:'Extra.ge',cash:'ნაღდი',installment:'განვადება',wolt:'Wolt',glovo:'Glovo',split:'ნაღდი + ბარათი'};
+const PAY_SHORT={pos:'ბარათი',bog:'BOG',tbc:'TBC',personal:'პირადი ანგ.',extra:'Extra.ge',cash:'ნაღდი',installment:'განვადება',wolt:'Wolt',glovo:'Glovo',split:'ნაღდი + ბარათი/გადარიცხვა'};
+const payShort=o=>o.pay==='split'&&o.parts?payParts(o).map(([k])=>PAY_SHORT[k]||k).join(' + '):PAY_SHORT[o.pay];
 const stPill=o=>{const st=o.dl?.st||'new';return `<span class="opill st-${st}"><i></i>${o.dl?.pick&&st==='done'?'გაიტანა':ST_KA[st]||st}</span>`};
 const isCod=o=>o.pay==='cod';
-const payPill=o=>isCod(o)?(unpaid(o)?`<span class="opill pay-cod"><i></i>COD · ასაღები</span>`:`<span class="opill pay-ok"><i></i>COD · აღებული</span>`):unpaid(o)?`<span class="opill pay-no"><i></i>გადაუხდელი</span>`:`<span class="opill pay-ok"><i></i>${esc(PAY_SHORT[o.pay]||'გადახდილი')}</span>`;
+const payPill=o=>isCod(o)?(unpaid(o)?`<span class="opill pay-cod"><i></i>COD · ასაღები</span>`:`<span class="opill pay-ok"><i></i>COD · აღებული</span>`):unpaid(o)?`<span class="opill pay-no"><i></i>გადაუხდელი</span>`:`<span class="opill pay-ok"><i></i>${esc(payShort(o)||'გადახდილი')}</span>`;
 let ooF='all';
 const shortAddr=a=>String(a||'').replace(/^(ქ\.\s*)?თბილისი,?\s*/,'').split(',')[0].trim();
 function openOnline(){
@@ -7723,7 +7731,9 @@ const kaDt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.getDate()+' '+kaMs(d
 function custOrderModal(id){
   const o=S.pos.get(id);if(!o)return;const c=chOf(o);const cu=custOf(o)||{};const live=o.status!=='void';
   S.oe={id,ch:c,lines:o.lines.map(l=>({...l})),q:''};
-  const regCash=!o.src&&o.pay==='cash'&&o.shift,pick=!!(o.dl&&o.dl.pick),st=o.dl?o.dl.st||'new':'';
+  const regCash=!o.src&&(o.pay==='cash'||o.pay==='split')&&o.shift,pick=!!(o.dl&&o.dl.pick),st=o.dl?o.dl.st||'new':'';
+  // the other half of a split: what the order already has, or the method it was paid by until now
+  const rest0=o.pay==='split'?Object.keys(o.parts||{}).find(k=>k!=='cash')||'':SPLIT_REST.includes(o.pay)?o.pay:'';
   const steps=OST.filter(([k])=>!(pick&&k==='out'&&st!=='out')).map(([k])=>[k,pick&&k==='done'?'გაიტანა':ST_KA[k]]);
   const log=(o.dl&&o.dl.log)||[];const LG={seen:'ნანახია',paid:'გადახდილია',edit:'შეცვლილია'};
   modal(`<div class="oe">
@@ -7740,7 +7750,7 @@ function custOrderModal(id){
     <section class="oeCol"><h4>შეკვეთა</h4>
      <div class="field"><span>ტიპი</span><div class="oeSeg">${CHS.map(([k,,n])=>`<button type="button" data-seg="omCh" data-v="${k}">${k==='extra'?'Extra':n}</button>`).join('')}</div></div>
      <div class="field"><span>გადახდა</span><div class="oeSeg two"><button type="button" class="ok" data-seg="omPaid" data-v="1">გადახდილი</button><button type="button" class="no" data-seg="omPaid" data-v="0">გადაუხდელი</button></div><select class="input" id="omPay" aria-label="გადახდის მეთოდი"></select></div>
-     <label class="field" id="omSplitF"><span>აქედან ნაღდი ₾</span><input class="input num" id="omSplitCash" inputmode="decimal" value="${esc(String((o.parts&&o.parts.cash)||''))}"></label>
+     <div class="oeSplit" id="omSplitF"><label class="field"><span>ნაღდი ₾</span><input class="input num" id="omSplitCash" inputmode="decimal" value="${esc(String((o.parts&&o.parts.cash)||''))}"></label><label class="field"><span>დანარჩენი</span><select class="input" id="omSplitRest"><option value="">აირჩიე</option>${[...new Set([...SPLIT_REST,...(rest0?[rest0]:[])])].map(k=>`<option value="${k}" ${k===rest0?'selected':''}>${esc(PAY_KA[k]||PAYS[k]||k)}</option>`).join('')}</select></label><p class="oeSplitSum num" id="omSplitSum"></p></div>
      <div class="oe3"><label class="field"><span>თარიღი</span><input class="input" type="date" id="omDay" value="${esc(o.day)}" max="${today()}"></label>
       <label class="field"><span>მიტანა ₾</span><input class="input num" id="omFee" value="${esc(String(o.ship||0))}" inputmode="decimal"></label>
       <label class="field"><span>ფასდაკლება ₾</span><input class="input num" id="omDisc" value="${esc(String(o.disc||0))}" inputmode="decimal"></label></div>
@@ -7749,7 +7759,7 @@ function custOrderModal(id){
    ${log.length?`<details class="oeLog"><summary>ისტორია</summary>${log.map(x=>`<div><b>${esc(LG[x.st]||ST_KA[x.st]||x.st)}</b><span>${esc(kaDt(x.at))}${x.by?' · '+esc(x.by):''}</span></div>`).join('')}</details>`:''}
    <div class="oeFt"><div class="err" id="omErr" role="alert"></div><div class="oeSum"><b class="num" id="omTot"></b><span id="omProfit"></span></div>${live?`<button class="btn oeDel" data-act="or_void" data-id="${esc(o.id)}">შეკვეთის გაუქმება</button><button class="btn primary" data-act="or_upd" data-id="${esc(o.id)}">შენახვა</button>`:`<button class="btn primary" data-act="or_unvoid" data-id="${esc(o.id)}">აღდგენა</button>`}</div></div>`,true);
   const box=$('#scrim .modal');box.classList.add('oem');
-  const pays=()=>{const s=$('#omPay'),cur=s.value||o.pay,ch=$('#omCh').value,main=CH_PAYS[ch]||[];const rest=Object.keys(PAYS).filter(k=>!main.includes(k)&&(k!=='unknown'||cur==='unknown'));
+  const pays=()=>{const s=$('#omPay'),cur=s.value||o.pay,ch=$('#omCh').value,main=ch==='shop'?[...CH_PAYS.shop,'split']:CH_PAYS[ch]||[];const rest=Object.keys(PAYS).filter(k=>!main.includes(k)&&(k!=='unknown'||cur==='unknown'));
     const op=k=>`<option value="${k}" ${k===cur?'selected':''}>${esc(PAY_KA[k]||PAYS[k])}</option>`;s.innerHTML=main.map(op).join('')+(rest.length?`<optgroup label="სხვა">${rest.map(op).join('')}</optgroup>`:'')};
   const sync=()=>{const ch=$('#omCh').value,del=ADDR_CH.has(ch)||!!o.dl;
     box.querySelectorAll('[data-seg]').forEach(b=>{const v=$('#'+b.dataset.seg).value||(b.dataset.seg==='omSt'?'new':'');b.setAttribute('aria-pressed',String(b.dataset.v===v))});
@@ -7758,12 +7768,16 @@ function custOrderModal(id){
     if(k==='omCh'){const ok=CH_PAYS[b.dataset.v]||[],s=$('#omPay');pays();if(ok.length&&!ok.includes(s.value))s.value=ok[0];oeLines()}sync()});
   const grow=el=>{el.style.setProperty('height','auto','important');el.style.setProperty('height',el.scrollHeight+2+'px','important')};
   ['omAddr','omNote'].forEach(k=>{const el=$('#'+k);el.oninput=()=>grow(el);el.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};if(el.value)grow(el)});
-  $('#omPay').onchange=sync;['omFee','omDisc'].forEach(k=>{const el=$('#'+k);el.oninput=oeTot;el.onfocus=()=>el.select()});
+  $('#omPay').onchange=()=>{sync();if($('#omPay').value==='split'&&!$('#omSplitCash').value)$('#omSplitCash').focus()};$('#omSplitCash').oninput=$('#omSplitRest').onchange=oeTot;['omFee','omDisc'].forEach(k=>{const el=$('#'+k);el.oninput=oeTot;el.onfocus=()=>el.select()});
   box.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){const b=box.querySelector('[data-act="or_upd"]');if(b)b.click()}};
   pays();oeLines();sync();
   const q=$('#oeQ');q.oninput=()=>{S.oe.q=q.value;oeSug()};q.onkeydown=e=>{if(e.key==='Enter'&&!e.metaKey&&!e.ctrlKey){e.preventDefault();const b=$('#oeSug [data-b]');if(b)oeAdd(b.dataset.b);else if(q.value.trim()){S.oe.lines.push({b:null,n:q.value.trim(),q:1,p:0,d:0});q.value='';S.oe.q='';oeSug();oeLines();const ins=document.querySelectorAll('[data-oe][data-k="p"]');if(ins.length)ins[ins.length-1].focus()}}};
 }
+// the two halves typed in the order window, checked against the total
+function oeSplit(total){const cash=r2(parseFloat(String($('#omSplitCash').value).replace(',','.'))||0),rest=$('#omSplitRest').value,left=r2(total-cash);
+  return {cash,rest,left,err:!(cash>0)?'ჩაწერე, რამდენი იყო ნაღდი':!(left>0)?'ნაღდი სულ თანხაზე ნაკლები უნდა იყოს':!rest?'აირჩიე, როგორ გადაიხადა დანარჩენი '+gel(left,left%1?2:0):''}}
 function oeTot(){const E=S.oe;if(!E)return;const sub=E.lines.reduce((a,l)=>a+(+l.q||0)*(+l.p||0),0);const disc=parseFloat(($('#omDisc')||{}).value)||0;const t=sub-disc+(parseFloat(($('#omFee')||{}).value)||0);const el=$('#omTot');if(el)el.textContent=gel(r2(Math.max(0,t)));
+  const ss=$('#omSplitSum');if(ss&&$('#omPay').value==='split'){const X=oeSplit(r2(Math.max(0,t)));ss.classList.toggle('neg',!!X.err);ss.textContent=X.err||PAY_KA.cash+' '+gel(X.cash,X.cash%1?2:0)+' + '+(PAY_KA[X.rest]||X.rest)+' '+gel(X.left,X.left%1?2:0)}
   const ch=(($('#omCh')||{}).value)||E.ch;const P=orderProfit({lines:E.lines,disc},ch);const pe=$('#omProfit');if(!pe)return;
   pe.innerHTML=P.rev||P.unk?`მოგება <b class="num ${P.profit<0?'neg':''}">${gel(P.profit)}</b>${P.fee?` · ${esc(CHN[ch]||ch)} ${Math.round(platRate(ch)*100)}% = ${gel(P.fee)}`:''}${P.unk?` · ${gel(P.unk)} თვითღირებულების გარეშე`:''}`:'';pe.title=`გაყიდვა ${gel(P.rev-disc)} · თვითღირებულება ${gel(P.cost)}`}
 // Store count beside a line; the arrow appears only when this edit would change it.
@@ -7799,9 +7813,10 @@ async function orderUpdate(id){
   if(lines.some(l=>!(l.p>=0)))return err('შეამოწმე ფასები');
   if(!day||day>today())return err('შეამოწმე თარიღი');
   const sub=r2(lines.reduce((a,l)=>a+l.q*l.p,0));const fee=Math.max(0,r2(parseFloat(v('omFee'))||0));const disc=Math.max(0,r2(parseFloat(v('omDisc'))||0));const total=r2(Math.max(0,sub-disc+fee));
+  const sp=v('omPay')==='split'?oeSplit(total):null;if(sp&&sp.err)return err(sp.err);
   const now=new Date().toISOString();
   const n={...o,ch,day,lines,sub,disc,total,ship:fee,cash:o.pay==='cash'&&v('omPay')==='cash'?Math.max(o.cash||0,total):total,pay:v('omPay'),paid:v('omPaid')==='1',note:(v('omNote')||'').trim(),editedAt:now,editedBy:{id:'mars',name:'Mars'}};
-  if(n.pay==='split'){const c=Math.min(total,Math.max(0,parseFloat(v('omSplitCash'))||0));const card=Object.keys(o.parts||{}).find(k=>k!=='cash')||'pos';n.parts={cash:r2(c),[card]:r2(total-c)};n.cash=r2(c)}else delete n.parts;
+  if(sp){n.parts={cash:sp.cash,[sp.rest]:sp.left};n.cash=sp.cash;n.change=0}else delete n.parts;
   if(day!==o.day)n.at=new Date(day+'T12:00:00').toISOString();
   if(n.paid&&o.paid===false)n.paidAt=now;
   if(ADDR_CH.has(ch)||o.dl||st){const prev=o.dl||{log:[]};const lg=[...(prev.log||[])];if(st&&st!==prev.st)lg.push({st,at:now,by:'Mars'});else lg.push({st:'edit',at:now,by:'Mars'});n.dl={...prev,name,phone:ph,addr,fee,st:st||prev.st||'new',log:lg};delete n.cust}
@@ -8835,9 +8850,9 @@ function searchItems(){
   S.catalog.forEach(x=>{if(!x||!x.b||gone.has(String(x.b)))return;out.push({g:'Products',k:'prod',id:x.b,t:x.n||x.b,img:x.img,ic:IC.products,
     s:j([x.b,x.cat,x.price?gel(x.price):'ფასი არ აქვს','მაღაზია '+fmt(catLive(x)),'საწყობი '+fmt(Math.max(0,whQ(x))),x.hidden?'დამალული':'']),h:norm([x.n,x.b,x.cat,(x.merged||[]).join(' ')].join(' ')),code:norm(x.b)})});
   S.pos.forEach((o,id)=>{if(!o||!o.lines||o.kind)return;out.push({g:'Register sales',k:'pos',id,t:'ქვითარი №'+(o.no||'')+' · '+gel(o.total),ic:IC.store,d:o.at,
-    s:j([dtShort(o.at),o.user&&o.user.name,KA_PAY[o.pay]||o.pay,o.lines.map(l=>l.n).join(', '),o.status==='void'?'გაუქმებული':'']),h:norm([o.no,o.total,o.user&&o.user.name,o.note,o.lines.map(l=>l.n+' '+l.b).join(' ')].join(' '))})});
+    s:j([dtShort(o.at),o.user&&o.user.name,payText(o,KA_PAY,o.pay),o.lines.map(l=>l.n).join(', '),o.status==='void'?'გაუქმებული':'']),h:norm([o.no,o.total,o.user&&o.user.name,o.note,o.lines.map(l=>l.n+' '+l.b).join(' ')].join(' '))})});
   S.sales.forEach((m,mk)=>(m.rows||[]).forEach((r,i)=>out.push({g:'Sheet orders',k:'sale',id:mk+':'+i,t:(r.c||'—')+' · '+gel(r.a),ic:IC.sales,d:r.d,
-    s:j([r.d,r.p,PAY_KA[r.pay]||r.pay]),h:norm([r.c,r.p,r.a,r.d].join(' '))})));
+    s:j([r.d,r.p,payText(r,PAY_KA,r.pay)]),h:norm([r.c,r.p,r.a,r.d].join(' '))})));
   S.ships.forEach((x,id)=>{if(!x)return;if(isOrder(x))out.push({g:'Supplier orders',k:'order',id,t:x.supplier||'შეკვეთა',ic:IC.imports,d:x.date,
       s:j([x.date,x.platform,x.ref,(x.lines||[]).length+' პროდუქტი']),h:norm([x.supplier,x.platform,x.ref,x.note,(x.lines||[]).map(l=>l.n+' '+(l.sku||'')).join(' ')].join(' '))});
     else out.push({g:'Shipments',k:'ship',id,t:x.forwarder||x.item||'ტვირთი',ic:IC.imports,d:x.date,s:j([x.date,stLabel(shipSt(x)),(MODES.find(m=>m[0]===x.mode)||[])[1],x.origin,x.track]),h:norm([x.forwarder,x.item,x.track,x.note,x.origin,x.status].join(' '))})});
@@ -8875,7 +8890,7 @@ function srOpen(k,id,m){closeModal();
   if(k==='sale')return saleModal(id)}
 function saleModal(key){const [mk,i]=key.split(':');const r=((S.sales.get(mk)||{}).rows||[])[+i];if(!r)return;
   modal(`${wT(esc(r.c||'შეკვეთა'),`${r.d?esc(kd(r.d))+' '+r.d.slice(0,4):'თარიღი არ წერია'} · შეკვეთების ცხრილიდან`)}
-   <div class="wList"><div class="wLi"><span>პროდუქტი</span><b>${esc(r.p||'—')}</b></div><div class="wLi"><span>გადახდა</span><b>${esc(PAY_KA[r.pay]||PAYS[r.pay]||r.pay||'—')}</b></div><div class="wLi"><span>თანხა</span><b class="num">${gel(r.a)}</b></div>${r.no?'<div class="wLi"><span>Optimo</span><b>არ არის Optimo-ში</b></div>':''}</div>
+   <div class="wList"><div class="wLi"><span>პროდუქტი</span><b>${esc(r.p||'—')}</b></div><div class="wLi"><span>გადახდა</span><b>${esc(payText(r,PAY_KA,PAYS[r.pay]||r.pay)||'—')}</b></div><div class="wLi"><span>თანხა</span><b class="num">${gel(r.a)}</b></div>${r.no?'<div class="wLi"><span>Optimo</span><b>არ არის Optimo-ში</b></div>':''}</div>
    ${wFoot('',`<button class="btn ghost" data-close>დახურვა</button><button class="btn primary" id="saleGo">${esc(kaM(mk))}, გაყიდვები</button>`)}`);
   $('#saleGo').onclick=()=>{closeModal();S.month=mk;lsSet('af.month',mk);go('sales')}}
 /* ============================== + : quick actions ============================== */
@@ -8933,7 +8948,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-30-clear-forms';
+const BUILD='2026-12-31-split-pay';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

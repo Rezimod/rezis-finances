@@ -47,7 +47,7 @@
     for (const w of LIST) {
       const bad = [];
       try { await open(w); } catch (e) { out.push(w[0] + ': ERROR ' + e.message); continue; }
-      const root = document.querySelector(w[3] ? '.oForm,#main .grid.g3' : '#modalRoot .modal,#pick .pkSheet'); if (!root) { out.push(w[0] + ': did not open'); continue; }
+      const root = document.querySelector(w[3] ? '.oForm,#main .grid.g3,.pay .body' : '#modalRoot .modal,#pick .pkSheet'); if (!root) { out.push(w[0] + ': did not open'); continue; }
       const R = root.getBoundingClientRect(), vis = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden],.srres,.scrollx,.tablewrap,datalist'); };
       if (root.scrollWidth > root.clientWidth + 1) bad.push('scrolls sideways by ' + (root.scrollWidth - root.clientWidth));
       const box = [...root.querySelectorAll('input:not([type=hidden]),select,textarea,button,.field>span,.chip,.wLi>b,.wLi>.num,h3,h4')].filter(vis);
