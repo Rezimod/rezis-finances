@@ -3022,8 +3022,8 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 @media (min-width:860px){.smBody{padding:22px 24px 40px}.smHero{padding:26px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:34px}.smHero>*{grid-column:1}.smHero .smTwo,.smHero .smThree{grid-column:2}.smHero .smTwo{grid-row:1/span 4;margin:0;align-self:center}.smHero .smThree{grid-row:5/span 2}.smTwo b{font-size:26px}.smBig{font-size:50px}.smGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.smCard{padding:20px 22px}.smCard.wide{grid-column:1/-1}.smMon{height:240px}.smMon span i{width:18px}.smMon .a{left:calc(50% - 19px)}}
 @media (prefers-reduced-motion:reduce){.sm{animation:none}}
 /* ---- stories: the summary, full screen, one idea at a time ---- */
-.stRow{display:flex;gap:4px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 0}.stRow::-webkit-scrollbar{display:none}
-.stDot{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:68px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stRow{display:flex;gap:2px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 0}.stRow::-webkit-scrollbar{display:none}
+.stDot{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stDot>span{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#251463,#4a27b8) padding-box,conic-gradient(from 210deg,#ffb547,#ff5fa2,#8a5cff,#3fd6e6,#ffb547) border-box;border:3px solid transparent;box-shadow:inset 0 0 0 2.5px var(--bg);transition:transform .18s}
 .stDot:active>span{transform:scale(.93)}.stDot.seen>span{background:linear-gradient(150deg,#251463,#4a27b8) padding-box,var(--line-2) border-box}
 .stDot small{max-width:100%;font-size:11px;line-height:1.25;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stDot.yr small{color:var(--ink);font-weight:800}
@@ -3067,7 +3067,7 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 .stCols{display:flex;align-items:flex-end;justify-content:center;gap:34px;width:100%;height:min(34vh,280px);margin:10px 0 4px}.stCols>div{flex:0 1 92px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}.stCols b{font-size:16px;white-space:nowrap}.stCols i{flex:none;width:100%;min-height:4px;border-radius:14px 14px 5px 5px;background:#ffffff5c;transform-origin:50% 100%;animation:stGrow .9s cubic-bezier(.2,.9,.25,1) var(--d) both}.stCols i.me{background:linear-gradient(180deg,#7fe3ee,#8a5cff)}.stCols span{font-size:15px;color:#ffffffc9}
 .stMons{position:relative;display:flex;align-items:flex-end;gap:5px;width:100%;height:min(36vh,300px);margin:14px 0 6px}.stMons>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.stMons>div>i{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:#ffffff6b;transform-origin:50% 100%;animation:stGrow .7s cubic-bezier(.2,1.2,.4,1) var(--d) both}.stMons i.hi{background:linear-gradient(180deg,#ffd978,#ff9d6b);box-shadow:0 0 30px #ffd97873}.stMons span{height:20px;padding-top:5px;font-size:11.5px;line-height:15px;color:#ffffffb8}
 .stMons>div>i{flex:none}.stMons u{position:absolute;left:0;right:0;border-top:2px dashed #ffffffb3;text-decoration:none;transform-origin:0 50%;animation:stGrowX .8s var(--d) both}
-.stCal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;width:100%;max-width:350px;margin:4px 0 10px}.stCal small{font-size:11.5px;color:#ffffff99}.stCal span{position:relative;height:clamp(38px,5.9vh,50px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.stCal i{position:absolute;top:calc(50% - 8px);left:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#c9b6ff 30%,#8a5cff80 48%,transparent 70%);transform:scale(var(--s));animation:stStar .5s cubic-bezier(.2,1.5,.4,1) var(--d) both}.stCal em{font-style:normal;font-size:10.5px;line-height:1;color:#ffffff8c}.stCal .top i{background:radial-gradient(circle,#fff 0 20%,#ffd978 34%,#ff9d6b8c 52%,transparent 72%);width:44px;height:44px;margin:-22px;animation:stStar .5s cubic-bezier(.2,1.5,.4,1) var(--d) both,stGlow 1.1s ease-in-out 2.3s infinite alternate}.stCal .top em{color:#ffd978;font-weight:800}.stCal .fut{opacity:.35}
+.stCal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;width:100%;max-width:350px;margin:4px 0 10px}.stCal small{font-size:11.5px;color:#ffffff99}.stCal span{position:relative;height:clamp(38px,5.9vh,50px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.stCal i{position:absolute;top:calc(50% - 8px);left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#c9b6ff 30%,#8a5cff80 48%,transparent 70%);transform:scale(var(--s));animation:stStar .5s cubic-bezier(.2,1.5,.4,1) var(--d) both}.stCal em{font-style:normal;font-size:10.5px;line-height:1;color:#ffffff8c}.stCal .top i{background:radial-gradient(circle,#fff 0 20%,#ffd978 34%,#ff9d6b8c 52%,transparent 72%);width:44px;height:44px;margin:-22px;animation:stStar .5s cubic-bezier(.2,1.5,.4,1) var(--d) both,stGlow 1.1s ease-in-out 2.3s infinite alternate}.stCal .top em{color:#ffd978;font-weight:800}.stCal .fut{opacity:.35}
 .stPod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end;width:100%;margin-top:12px}.stPod>div{display:flex;flex-direction:column;align-items:center;min-width:0}.stPic{width:100%;display:grid;place-items:center}.stPic img,.stPic span{width:min(92px,100%);aspect-ratio:1;object-fit:cover;border-radius:20px;background:#fff;box-shadow:0 12px 30px #0007}.stPic span{display:grid;place-items:center;background:#ffffff24;font-weight:800;font-size:22px}.p1 .stPic :is(img,span){width:min(108px,100%);box-shadow:0 0 0 3px #ffd978,0 14px 38px #0008}
 .stStep{width:100%;margin-top:9px;display:grid;place-items:start center;padding-top:7px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#ffffff40,#ffffff12);transform-origin:50% 100%;animation:stGrow .7s cubic-bezier(.2,.9,.25,1) var(--d) both}.stStep b{font-size:24px}.p1 .stStep{height:112px;background:linear-gradient(180deg,#ffd978b3,#ffd9781f)}.p2 .stStep{height:78px}.p3 .stStep{height:52px}
 .stNm{width:100%;margin-top:9px;height:128px;display:flex;flex-direction:column;gap:4px}.stNm strong{font-size:12.5px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}.stNm b{font-size:17px;white-space:nowrap}.stNm small{font-size:12.5px;color:#ffffffb8}
@@ -3089,7 +3089,7 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 /* the circles take their height from the day card and the to-do strip, so the month card still ends on the first screen */
 @media (max-width:699px){
  #main .mgDash .mgKpis{gap:8px!important}.stDot>span{width:54px;height:54px}.stMini{width:43px}.stDot{gap:3px}
- #main .mgDash .rmHome{padding:7px 13px!important;min-height:42px}.rmHome>span{flex-direction:row;align-items:baseline;gap:9px}.rmHome small{min-width:0}.rmHome b{flex:none}
+ #main .mgDash .rmHome{padding:7px 13px!important;min-height:42px}#main .mgDash .rmHome>span{flex-direction:row;align-items:baseline;gap:9px}.rmHome small{min-width:0}.rmHome b{flex:none}
  #main .mgDash .mgDay{padding:8px 14px 6px!important}#main .mgDash .mgDay h1 .mgIcon,#main .mgDash .mgSales .mgIcon{width:28px!important;height:28px!important;border-radius:10px!important}
  .mgDash .mgDay .mgSpark button{grid-template-rows:13px 20px 15px}
 }
@@ -5553,8 +5553,9 @@ const stId=s=>s.mode[0]+s.m;
 const stLive=s=>s.mode==='month'?s.m===thisMonth():s.m===thisMonth().slice(0,4);
 function stSeen(){try{return JSON.parse(lsGet('af.seen')||'{}')}catch(e){return {}}}
 const stIsSeen=(s,L)=>{const d=L[stId(s)];return !!d&&(!stLive(s)||d===today())};
-// every month has its own planet colour, the same on its circle and in its story
-const stHue=s=>s.mode==='year'?0:[205,320,95,130,60,20,345,300,265,235,180,150][+s.m.slice(5)-1];
+// every month has its own two colours: one for its planet, on the circle and in the story, both for the sky behind it
+const STORY_HUES=[[205,240],[325,280],[168,215],[150,195],[178,262],[32,330],[14,335],[342,25],[278,222],[22,290],[228,305],[40,275]];
+const stPair=s=>s.mode==='year'?[258,190]:STORY_HUES[+s.m.slice(5)-1],stHue=s=>s.mode==='year'?0:stPair(s)[0]-258;
 const stPlanet=(cls,hue=0)=>MARS_PLANET.replace('class="mgPlanet"',`class="${cls}"${hue?` style="filter:hue-rotate(${hue}deg)"`:''}`);
 function storyRow(){
   if(!['sales','cfg','pos','catalog','items','itemsYear','tx','corp'].every(k=>S.loaded[k]))return '';const seen=stSeen();
@@ -5569,10 +5570,10 @@ function storyDeck(X,s){
   const big=(v,d,t,cls='')=>`<div class="stNum ${cls}" style="--n:${fmt(v).length+1.4}">${ct([[d,0,Math.round(v),t]])}<i>₾</i></div>`;
   const P=recapPoints(X),est=D.filter(d=>d.est&&d.sales>0&&(d.src==='year'||d.src==='est')),estT=!A.est?'':est.length?(year?'≈ მოგება შეფასებაა: უმეტეს თვეში თვითღირებულება წლის საშუალოთი ითვლება':'≈ მოგება შეფასებაა: ამ თვის თვითღირებულება ცალკე არ არის ჩაწერილი'):'≈ თვითღირებულების მცირე ნაწილი შეფასებულია',estH=d=>estT?a(d,estT,'stUp stEst'):'';
   const foot=d=>a(d,`<button type="button" data-st="more">ყველა ციფრი</button><button type="button" class="alt" data-st="again">თავიდან</button>`,'stUp stBtns');
-  const F=D.filter(d=>d.sales>0&&!recapThin(d.m)),best=F.slice().sort((p,q)=>q.sales-p.sales)[0],hue=stHue(s);
+  const F=D.filter(d=>d.sales>0&&!recapThin(d.m)),best=F.slice().sort((p,q)=>q.sales-p.sales)[0],hue=stHue(s),[h1,h2]=stPair(s);
   // opening
   if(year)add('open',4800,[262,190],a(100,stPlanet('stBigPl'),'stRise')+`<div class="stYear num">${[...y].map((c,i)=>a(700+i*140,c,'stDig','span')).join('')}</div>`+a(1500,'შენი წელი ასტრომანში','stUp stT')+a(1900,`${fmt(A.orders)} შეკვეთა, ერთი ისტორია`,'stUp stS')+a(2700,'შეეხე გადასასვლელად, დააჭირე გასაჩერებლად','stUp stTip'),{warp:1});
-  else add('open',3800,[230+hue,190+hue],a(100,stPlanet('stBigPl',hue),'stRise')+a(700,esc(kaM(R.ms[0])),'stPop stMonth')+a(1200,y+(R.live?' · დღემდე':''),'stUp stS')+a(1600,`${fmt(A.orders)} შეკვეთა`,'stUp stT'),{warp:.7});
+  else add('open',3800,[h1,h2],a(100,stPlanet('stBigPl',hue),'stRise')+a(700,esc(kaM(R.ms[0])),'stPop stMonth')+a(1200,y+(R.live?' · დღემდე':''),'stUp stS')+a(1600,`${fmt(A.orders)} შეკვეთა`,'stUp stT'),{warp:.7});
   // sales
   if(year){
     let c=0;const cum=D.map(d=>c+=d.sales),W=320,H=130,xy=cum.map((v,i)=>[D.length>1?i*W/(D.length-1):W,H-8-(v/c)*(H-22)]),line='M'+[[0,H-8],...(D.length>1?xy:[[W,14]])].map(p=>p.map(q=>q.toFixed(1)).join(' ')).join(' L ');
@@ -5580,7 +5581,7 @@ function storyDeck(X,s){
       +`<div class="stArea"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="stG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b79bff" stop-opacity=".55"/><stop offset="1" stop-color="#b79bff" stop-opacity="0"/></linearGradient></defs><path class="fill" d="${line} L ${W} ${H} L 0 ${H} Z" fill="url(#stG)"/><path class="ln" pathLength="1" d="${line}"/></svg><i class="stEnd" style="top:${((D.length>1?xy[xy.length-1][1]:14)/H*100).toFixed(1)}%"></i><div class="stEnds"><span>${kaMs(D[0].m)}</span><span>გაყიდვების ჯამი თვიდან თვემდე</span><span>${kaMs(D[D.length-1].m)}</span></div></div>`);
   }else{
     const rows=[[R.live&&R.curLbl?R.curLbl:kaM(R.ms[0]),CA.sales,1]];if(LA.sales>0&&!lyThin)rows.push([R.lyLbl,LA.sales]);if(PA.sales>0)rows.push([R.cmpLbl,PA.sales]);const mx=Math.max(1,...rows.map(r=>r[1]));
-    add('sales',6200,[250+hue,280+hue],a(150,R.live?'თვის გაყიდვები დღემდე':'თვის გაყიდვები','stUp stK')+big(A.sales,450,1900)+a(1300,`საშუალო ჩეკი <b class="num">${n1(A.aov)}</b>`,'stUp stS')
+    add('sales',6200,[h2,h1],a(150,R.live?'თვის გაყიდვები დღემდე':'თვის გაყიდვები','stUp stK')+big(A.sales,450,1900)+a(1300,`საშუალო ჩეკი <b class="num">${n1(A.aov)}</b>`,'stUp stS')
       +(rows.length>1?`<div class="stBars">${rows.map(([l,v,me],i)=>a(1700+i*350,`<span>${esc(l)}</span><b class="num">${n1(v)}${me?'':`<em class="${CA.sales>=v?'g':'r'}">${CA.sales>=v?'+':'−'}${Math.abs(Math.round((CA.sales-v)/v*100))}%</em>`}</b><u><i class="${me?'me':''}" style="width:${Math.max(2,v/mx*100)}%;--d:${1850+i*350}ms"></i></u>`)).join('')}</div>`:''));
   }
   if(gap){add('gap',6000,[215,240],a(200,stPlanet('stBigPl lil',hue),'stRise')+a(700,'ამ თვის ჩანაწერი ნაკლულია','stUp stT')+a(1200,`სულ ${fmt(A.orders)} გაყიდვაა ჩაწერილი, ამიტომ დასკვნა აქ არ კეთდება.`,'stUp stS')+foot(1800));return out}
@@ -5599,7 +5600,7 @@ function storyDeck(X,s){
   }else{
     // the days of the month as a sky: the better the day, the brighter its star
     const m=R.ms[0],n=daysIn(m),td=R.live?+today().slice(8):n,dv=Array.from({length:n},(_,i)=>dayOf(m+'-'+String(i+1).padStart(2,'0'))),mx=Math.max(1,...dv.map(d=>d.a)),k=dv.findIndex(d=>d.a===mx),off=(new Date(m+'-01T12:00').getDay()+6)%7;
-    if(k>=0)add('days',6000,[225+hue,265+hue],a(150,'თვის დღეები','stUp stK')+`<div class="stCal">${['ორ','სა','ოთ','ხუ','პა','შა','კვ'].map(q=>`<small>${q}</small>`).join('')}${'<span></span>'.repeat(off)}${dv.map((d,i)=>`<span class="${i===k?'top':''} ${i>=td?'fut':''}"><i style="--s:${d.a>0?(.24+.76*Math.sqrt(d.a/mx)).toFixed(2):.1};--d:${300+i*45}ms"></i><em class="num">${i+1}</em></span>`).join('')}</div>`
+    if(k>=0)add('days',6000,[h1+14,h2-14],a(150,'თვის დღეები','stUp stK')+`<div class="stCal">${['ორ','სა','ოთ','ხუ','პა','შა','კვ'].map(q=>`<small>${q}</small>`).join('')}${'<span></span>'.repeat(off)}${dv.map((d,i)=>`<span class="${i===k?'top':''} ${i>=td?'fut':''}"><i style="--s:${d.a>0?(.24+.76*Math.sqrt(d.a/mx)).toFixed(2):.1};--d:${300+i*45}ms"></i><em class="num">${i+1}</em></span>`).join('')}</div>`
       +a(2100,'საუკეთესო დღე','stUp stS')+a(2300,`${k+1} ${esc(kaM(m))}`,'stPop stT gold')+a(2700,`<b class="num">${n1(mx)}</b> · ${dv[k].n} შეკვეთა`,'stUp stS'),{fx:[[2300,'burst']]})}
   // the best products
   const withP=items.rows.filter(r=>!r.unk&&r.p>0).sort((p,q)=>q.p-p.p).slice(0,3),wr=!items.rows.length&&items.miss.length?recapWritten(items.miss).slice(0,3):[];
@@ -5685,7 +5686,7 @@ function stShow(j){
   const b=document.createElement('div');b.className='stBg';b.style.cssText=`--h1:${s.hue[0]};--h2:${s.hue[1]}`;b.innerHTML='<i></i><i></i>';bgs.appendChild(b);
   const el=document.createElement('div');el.className='stSl k-'+s.k;el.innerHTML=s.html;box.appendChild(el);STY.el=el;STY.ct=[...el.querySelectorAll('.ct')].map(x=>({x,s:JSON.parse(x.dataset.s),v:null}));
   gone.forEach(x=>{x.classList.add('out');setTimeout(()=>x.remove(),STY&&STY.calm?0:320)});
-  STY.bars.forEach((x,k)=>x.style.transform=`scaleX(${k<j?1:0})`);if(s.warp)STY.sky.warp(s.warp);else if(j)STY.sky.warp(.22);
+  STY.bars.forEach((x,k)=>x.style.transform=`scaleX(${k<j?1:0})`);if(s.warp)STY.sky.warp(s.warp);else if(j)STY.sky.warp(.22);STY.pane.classList.toggle('last',s.html.includes('stBtns'));
   if(STY.calm){stCount(1e9);STY.fx.forEach(f=>stFx(f[1]));STY.fx=[]}else stCount(0);
   const n=D[j+1];if(n&&n.img)n.img.forEach(u=>{if(u)new Image().src=u})}
 function stCount(e){for(const c of STY.ct){let v=c.s[0][1];for(const [d,a,b,t] of c.s){if(e<d)break;const k=Math.min(1,(e-d)/t);v=a+(b-a)*(1-Math.pow(1-k,3))}v=Math.round(v);if(v!==c.v){c.v=v;c.x.textContent=fmt(v)}}}
