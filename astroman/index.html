@@ -3016,24 +3016,6 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
  #main .mgDash .mgLi{grid-template-columns:38px minmax(0,1fr) auto!important;grid-template-areas:"i n a" ". t t"!important;padding:11px 12px!important}.mgDash .mgLiC{display:none}.mgDash .mgLiT{justify-content:flex-start!important}
  #main .mgDash .mgOrders .mgOrderList,#main .mgDash .mgDayOrders .mgOrderList{max-height:520px}
 }
-/* phone home: a shorter day card, so the whole month card shows on the first screen */
-@media (max-width:699px){
- #main .mgDash .mgKpis{gap:9px!important}
- #main .mgDash .mgDay{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h h" "s c" "p p" "k k";column-gap:12px;padding:12px 14px 9px!important}
- #main .mgDash .mgDay h1{grid-area:h;margin:0!important;font-size:14.5px}#main .mgDash .mgDay .mgDayMain{grid-area:s}
- #main .mgDash .marsCard.mgDay .mgDayMain .mgSum.mgDaySum{font-size:36px!important;margin-top:2px}
- #main .mgDash .mgDay .mgPlanet{width:92px;right:-22px;top:-8px;opacity:.55}
- #main .mgDash .mgDay .mgProfitBox{grid-area:p;margin-top:8px}
- #main .mgDash .mgDay .mgSpark{grid-area:k;margin:6px 0 0}.mgDash .mgDay .mgSpark button{grid-template-rows:13px 26px 16px;gap:2px;padding:1px 0;font-size:11.5px}
- #main .mgDash .mgDay .mgDayCompare{grid-area:c;align-self:end;justify-self:end;grid-template-columns:auto!important;gap:3px;margin:0 0 3px!important}
- #main .mgDash .mgDay .mgDayCompare>span{background:none;padding:0;border-radius:0;text-align:right;font-size:11.5px;line-height:1.35;white-space:nowrap}
- #main .mgDash .mgDay .mgDayCompare b{display:inline;font-size:13px!important;margin:0}
- .mgDash .mgDay .marsBadge{position:static;padding:1px 6px!important;font-size:11px!important}
- #main .mgDash .mgSales{padding:12px 14px!important}#main .mgDash .mgSales h2{margin-bottom:4px!important}
- .mgDash .mgSales .mgOrbit{width:80px;height:80px;margin-top:-22px}.mgDash .mgSales .mgOrbit b{font-size:17px}
- #main .mgDash .mgSales .mgMonthPrev{margin-top:3px!important}#main .mgDash .mgSales .mgProfitBox{margin-top:8px}
- #main .mgDash .mgSales .mgGoalLine{margin-top:4px!important;padding-top:4px}#main .mgDash .mgSales .mgGoalLine+.mgGoalLine{margin-top:0!important}
-}
 /* the other pages: same corners, no hard stripes, text clear of the edges */
 #main .drop{border-radius:22px!important;border:1.5px dashed var(--line-2)!important;background:var(--card)!important}#main .drop:hover,#main .drop.over{border-color:var(--iris)!important;background:var(--acc-bg)!important}
 #main .kpis,#main.marsPage .kpis{border-radius:22px!important;background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--sheen),var(--lift)!important}
@@ -3077,6 +3059,32 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 #main.anim .marsCard{animation:v18cd .5s var(--soft) both!important}#main.anim .mgSales{animation-delay:.05s!important}#main.anim .mgImport,#main.anim .mgOrders{animation-delay:.09s!important}#main.anim .mgExpense,#main.anim .mgCorp{animation-delay:.13s!important}#main.anim .mgDayOrders,#main.anim .mgTrend{animation-delay:.17s!important}
 @keyframes v18cd{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.mgDash *,.mgDash *::before,.mgDash *::after,#main.anim .marsCard,.hxIc,.hxAdd,nav.menu *{animation:none!important;transition:none!important}}
+/* phone home: a shorter day card, so the whole month card shows on the first screen. The day's number has a line of its own
+   and the comparison wraps under it, so a long total never meets other text. */
+@media (max-width:699px){
+ #main .mgDash .mgKpis{gap:9px!important}
+ #main .mgDash .mgDay{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "c" "p" "k";padding:11px 14px 8px!important}
+ #main .mgDash .mgDay h1{grid-area:h;margin:0!important;font-size:14.5px}#main .mgDash .mgDay .mgDayMain{grid-area:s;min-width:0}
+ #main .mgDash .marsCard.mgDay .mgDayMain .mgSum.mgDaySum{font-size:min(38px,10.6vw)!important;margin-top:1px;white-space:nowrap}
+ #main .mgDash .mgDay .mgPlanet{width:92px;right:-22px;top:-8px;opacity:.5}
+ #main .mgDash .mgDay .mgProfitBox{grid-area:p;margin-top:7px}
+ #main .mgDash .mgDay .mgSpark{grid-area:k;margin:5px 0 0}.mgDash .mgDay .mgSpark button{grid-template-rows:13px 24px 16px;gap:2px;padding:1px 0;font-size:11.5px}
+ #main .mgDash .mgDay .mgDayCompare{grid-area:c;display:flex!important;flex-wrap:wrap;align-items:center;gap:1px 14px;margin:2px 0 0!important}
+ #main .mgDash .mgDay .mgDayCompare>span{display:inline-flex;align-items:center;gap:5px;min-width:0;background:none;padding:0;border-radius:0;font-size:12px;line-height:1.35;white-space:nowrap}
+ #main .mgDash .mgDay .mgDayCompare b{display:inline;font-size:12.5px!important;margin:0}
+ #main .mgDash .mgDay .marsBadge{position:static;padding:1px 6px!important;font-size:11px!important}
+ #main .mgDash .mgSales{padding:12px 14px!important}#main .mgDash .mgSales h2{margin-bottom:4px!important}
+ #main .mgDash .mgSales .mgMonthTop>div:first-child{min-width:0}#main .mgDash .mgSales .mgSum{font-size:min(31px,8.4vw)!important;white-space:nowrap}
+ .mgDash .mgSales .mgOrbit{width:78px;height:78px;margin-top:-22px}.mgDash .mgSales .mgOrbit b{font-size:16.5px}
+ #main .mgDash .mgSales .mgMonthPrev{margin-top:3px!important}#main .mgDash .mgSales .mgProfitBox{margin-top:8px}
+ #main .mgDash .mgSales .mgGoalLine{margin-top:4px!important;padding-top:4px}#main .mgDash .mgSales .mgGoalLine+.mgGoalLine{margin-top:0!important}
+ #main .mgDash .mgExpense .mgSum,#main .mgDash .mgImport .mgSum{font-size:min(31px,8.4vw)!important}
+}
+@media (max-width:359px){#main .mgDash .mgTwo small{white-space:normal}#main .mgDash .mgTwo b{font-size:15px}.mgDash .mgSales .mgOrbit{width:64px;height:64px}.mgDash .mgSales .mgOrbit b{font-size:14px}}
+/* an amount never leaves its ₾ on the next line */
+#main b.num,.modal b.num{white-space:nowrap}
+/* phone: one solid colour from the clock down to the date row */
+@media (max-width:860px){body::before{background:var(--surface)!important}}
 /* no double-tap zoom anywhere; pinch still works */
 html,body,body *{touch-action:manipulation}
 /* order picture (star map etc.) */
@@ -3119,6 +3127,7 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 .rmSec{display:flex;flex-direction:column;gap:8px;margin:0!important}.rmSec h2{margin:0 0 4px!important}.rmSec h2 small{color:var(--muted);font-weight:600;font-size:.8em}
 .rmSec>.btn,.rmSec .row .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}.rmSec>.btn{align-self:flex-start;margin-top:4px}
 .rmSec .muted{font-size:13px;line-height:1.5}
+.rmKnow>summary{cursor:pointer;font-weight:700;color:var(--ink-2);list-style-position:inside}.rmKnow>summary small{color:var(--muted);font-weight:600}.rmKnow:not([open]){gap:0}
 .rmOn{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c-done)}
 .rmTog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14px;cursor:pointer}.rmTog+.rmTog{border-top:1px solid var(--line)}
 .rmTog input{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line-2);position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
@@ -3159,12 +3168,15 @@ nav.menu button[data-go="settings"]{margin-top:10px}
 }
 @media (max-width:380px){#main .exG span{font-size:10.5px!important;letter-spacing:-.02em}#main .owng table.tight :is(th,td){font-size:9.8px!important;padding-left:1px!important}}
 @media (prefers-reduced-motion:reduce){.rmTog input,.rmTog input::after,.hubTabs button{transition:none}}
-#main .mgDash .rmHome{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;width:100%;padding:12px 16px!important;border:0!important;background:var(--c-no-bg)!important;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#main .mgDash .mgDuo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}#main .mgDash .mgDuo>:only-child{grid-column:1/-1}
+#main .mgDash .rmHome{margin:0!important;min-width:0;display:flex!important;flex-direction:row!important;align-items:center;gap:10px;width:100%;padding:11px 12px!important;border:0!important;background:var(--c-no-bg)!important;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .rmHome>i{flex:none;display:grid;color:var(--c-no)}.rmHome>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.rmHome b{font-size:14.5px;font-weight:700}.rmHome em{font-style:normal;color:var(--c-no);margin-left:4px}
+.rmHome b{font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rmHome em{font-style:normal;color:var(--c-no);margin-left:4px}
+#main .mgDash .rmHome.sum{background:linear-gradient(120deg,var(--acc-bg),color-mix(in srgb,#f59e0b 14%,var(--surface)))!important}.rmHome.sum>i{color:#d97706}:root:not([data-theme="light"]) .rmHome.sum>i{color:#ffc857}
+#main .mgDash .rmHome.ok{background:var(--c-done-bg)!important}.rmHome.ok>i{color:var(--c-done)}
 .rmHome small{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rmHome>svg{flex:none;color:var(--muted)}
-@media (min-width:700px) and (max-width:1099px){#main .mgDash .rmHome{grid-column:1/-1;order:9}}
+@media (min-width:700px) and (max-width:1099px){#main .mgDash .mgDuo{grid-column:1/-1;order:9}}
 /* ===== Mars v19: every form and pop-up from the same parts ===== */
 /* One font in windows (Georgian and Latin letters alike), one field shape, a two-column grid that never overflows. */
 :root{--fl:color-mix(in srgb,var(--ink) 34%,var(--surface));--fh:44px}
@@ -3403,7 +3415,7 @@ input[type="date"].input{position:relative}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2026-12-30-layout"></script>
+<script src="push/rules.js?v=2026-12-31-home"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -4058,13 +4070,13 @@ function hxShell(){
   $('#menu').innerHTML=HUBS.map(h=>`<button data-go="${h.id}" title="${esc(hubName(h))}">${ti(h)}<span>${esc(hubName(h))}</span><em class="navN num" data-n="${h.id}" hidden></em></button>`).join('');
   $('#tabbar').innerHTML=['overview','orders','add','expenses','more'].map(id=>id==='add'?`<button data-go="add" aria-label="დამატება"><span class="plus">${ico('add',24)}</span></button>`:`<button data-go="${id}" aria-label="${NAV_SHORT[id]}">${ico(id,22)}<span>${NAV_SHORT[id]}</span><em class="navN num" data-n="${id}" hidden></em></button>`).join('');
   const nb=id=>`<button data-go="${id}" title="${esc(sectionKA[id])}">${tile(id)}<span>${esc(NAV_SHORT[id])}</span><em class="navN num" data-n="${id}" hidden></em></button>`;
-  $('#moreInner').innerHTML='<div class="grab"></div>'+[['მთავარი',['reminders','sales','products','bank']],['ფინანსები',['pl','imports','owner','loan']],['მაღაზია',['store','count','optimo','tools']],['სხვა',['worth','settings']]].map(([g,ids])=>`<div class="hxGrp">${g}</div>`+ids.map(nb).join('')).join('')+`<button class="hxMx" onclick="document.getElementById('topTheme').click()">${tile('moon')}<span>თემა</span></button><button class="hxMx" onclick="document.getElementById('topSync').click()">${tile('sync')}<span>განახლება</span></button>`;
+  $('#moreInner').innerHTML='<div class="grab"></div>'+[['მთავარი',['recap','reminders','sales','products']],['ფინანსები',['pl','bank','imports','owner','loan','worth']],['მაღაზია',['store','count','optimo','tools']],['სხვა',['settings']]].map(([g,ids])=>`<div class="hxGrp">${g}</div>`+ids.map(nb).join('')).join('')+`<button class="hxMx" onclick="document.getElementById('topTheme').click()">${tile('moon')}<span>თემა</span></button><button class="hxMx" onclick="document.getElementById('topSync').click()">${tile('sync')}<span>განახლება</span></button>`;
   $('#topBack').innerHTML=ico('back',22);$('#topSearch').innerHTML=ico('search',20);$('#topBell').innerHTML=ico('reminders',20)+'<em class="navN num" data-n="reminders" hidden></em>';$('#topRecap').innerHTML=ico('recap',20);$('#topSync').innerHTML=ico('sync',19);$('#topAdd').innerHTML=ico('add',20)+'<span>დამატება</span>';
   $('#mPrev').innerHTML=ico('back',18);$('#mNext').innerHTML=ico('next',18);
 }
 // counts on the menu: what needs doing, and orders that are late
 function navCounts(){
-  const L=remList(),n={reminders:L.filter(r=>r.lvl!=='info').length,orders:S.pos?[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)&&(o.day||'')<addDay(today(),-2)).length:0};
+  const n={reminders:remTodo().length,orders:orderWork().late.size};
   document.querySelectorAll('.navN').forEach(e=>{const v=n[e.dataset.n]||0;e.hidden=!v;e.textContent=v>99?'99+':v});
   if(S.loaded.pos&&S.loaded.cfg&&navigator.setAppBadge)try{(n.reminders?navigator.setAppBadge(n.reminders):navigator.clearAppBadge()).catch(()=>{})}catch(e){}
 }
@@ -4272,11 +4284,11 @@ function marsModel(){
  const orders=[...S.pos.values()].filter(o=>o&&o.status!=='void'&&o.lines&&(unpaid(o)||openDl(o)));
  const packed=o=>['ready','out','done'].includes(o.dl?.st);
  const orderDay=o=>o.day||String(o.at||'').slice(0,10);
- const late=o=>openDl(o)&&orderDay(o)&&orderDay(o)<addDay(today(),-2);
+ const W=orderWork(),late=o=>W.late.has(o.id),planned=o=>W.planned.get(o.id)||'',toPack=o=>W.pack.has(o.id);
  const live=m===thisMonth(),upto=live?+today().slice(8):daysIn(m);
  const cmp=live?Array.from({length:Math.min(upto,daysIn(pm))},(_,i)=>dayOf(pm+'-'+String(i+1).padStart(2,'0')).a).reduce((a,b)=>a+b,0):P.sales;
- const cmpLab=live?kaM(pm)+' 1–'+upto:kaM(pm);
- return {m,pm,M,P,d,prev,same,day:dayOf(d),yesterday:dayOf(prev),last:dayOf(same),trend,orders,packed,late,orderDay,cmp,cmpLab};
+ const cmpLab=live&&upto<daysIn(pm)?kaM(pm)+' 1–'+upto:kaM(pm);
+ return {m,pm,M,P,d,prev,same,day:dayOf(d),yesterday:dayOf(prev),last:dayOf(same),trend,orders,packed,late,planned,toPack,orderDay,cmp,cmpLab};
 }
 // the numbers an order is known by: Mars №, the website order and the Extra.ge order
 const ordRef=o=>[o.no?'№'+o.no:'',o.web&&o.web.no?'საიტი #'+o.web.no:'',(/Extra (\d[\w-]*)/.exec(o.note||'')||[])[1]?'Extra '+/Extra (\d[\w-]*)/.exec(o.note)[1]:''].filter(Boolean).join(' · ');
@@ -4291,8 +4303,8 @@ function marsOrderList(rows,X){
  const st=ST_KA;let day='',h='';
  for(const o of rows){const d=X.orderDay(o);
   if(d!==day){day=d;const k=rows.filter(x=>X.orderDay(x)===d);h+=`<div class="mgDayH"><span>${d===today()?'დღეს':(+d.slice(8))+' '+kaM(d.slice(0,7))}</span><b class="num">${k.length} · ${marsMoney(k.reduce((s,x)=>s+(+x.total||0),0))}</b></div>`}
-  const c=custOf(o)||{},late=X.late(o),lab=st[o.dl?.st],ref=ordRef(o);
-  const tags=[...(late?[['late','2+ დღე']]:[]),...(lab?[[o.dl?.st||'',lab]]:[]),paidTag(o)];
+  const c=custOf(o)||{},late=X.late(o),at=X.planned(o),lab=at?'გავა '+(+at.slice(8))+' '+kaMs(at.slice(0,7)):st[o.dl?.st],ref=ordRef(o);
+  const tags=[...(late?[['late',o.dl?.st==='out'?'შესამოწმებელი':'დაგვიანდა']]:[]),...(lab?[[o.dl?.st||'',lab]]:[]),paidTag(o)];
   h+=`<button class="mgLi ${late?'late':''}" data-act="or_open" data-id="${esc(o.id)}">${liIcon(o.dl?.st||'shop')}<span class="mgLiN"><b><span>${esc(c.name||'მაღაზია')}</span>${ref?`<span class="mgRef">${esc(ref)}</span>`:''}</b><small>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([cls,t])=>`<span class="marsOrderTag ${cls}">${t}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}</b>${liGo}</button>`}
  return h;
 }
@@ -4387,9 +4399,15 @@ function marsProfits({value,estimated,loading,net,day}){
  const why=loading?'იტვირთება…':value==null?'თვითღირებულება აკლია':(estimated?'≈ ნაწილი შეფასებულია: ზოგ პროდუქტს თვითღირებულება აკლია. ':'')+'საოპერაციო = გაყიდვები − საქონლის თვითღირებულება. სუფთა = საოპერაციო − ხარჯები − გადასახადები. '+(day?DAY_NET_KA:'');
  return `<details class="mgProfitBox mgTwo"><summary><span class="${cls(value)}"><small>საოპერაციო მოგება</small><b class="num">${show(value,estimated)}</b></span><span class="${cls(net)}"><small>სუფთა მოგება <i>ⓘ</i></small><b class="num">${show(net,estimated||day)}</b></span></summary><div class="mgProfitInfo">${why}</div></details>`;
 }
-function marsHomeOrderScope(X,focus,day){
- const scope=X.orders.filter(o=>!day||X.orderDay(o)===day);
- const toPack=o=>!X.packed(o)&&openDl(o),needsPay=o=>unpaid(o);
+// What is left to do with each open order: the same sorting the to-do list uses (push/rules.js), so the numbers always agree
+function orderWork(){
+ if(S.mc.has('#ow'))return S.mc.get('#ow');
+ const W=window.MarsRem&&S.loaded.pos?MarsRem.orderWork(remData(),Date.now()):{pack:[],planned:[],back:[],courier:[]};
+ const R={late:new Set([...W.pack.filter(x=>x.n>2),...W.back,...W.courier].map(x=>x.o.id)),planned:new Map(W.planned.map(x=>[x.o.id,x.at])),pack:new Set(W.pack.map(x=>x.o.id))};
+ S.mc.set('#ow',R);return R}
+function marsHomeOrderScope(X,focus,day,ids){
+ const scope=X.orders.filter(o=>ids?ids.includes(o.id):!day||X.orderDay(o)===day);
+ const toPack=o=>X.toPack(o),needsPay=o=>unpaid(o);
  const visible=scope.filter(o=>focus==='late'?X.late(o):focus==='pack'?toPack(o):focus==='pay'?needsPay(o):true)
  .sort((a,b)=>X.orderDay(b).localeCompare(X.orderDay(a))||String(b.at||'').localeCompare(String(a.at||'')));
  return {scope,visible,toPack,needsPay};
@@ -4417,7 +4435,7 @@ function vOverview(){
  const monthProfit=!profitReady?{loading:true}:M.missing?{}:{value:M.gross,estimated:M.est,net:M.net};
  const target=Math.round(DAY_TARGET*daysIn(m)), progress=Math.round(M.sales/target*100);
  const {scope,visible,toPack,needsPay}=marsHomeOrderScope(X,marsOrderFocus,marsOrderDate);
- const countBy=[['all','აქტიური',scope],['late','2+ დღე',scope.filter(X.late)],['pack','შესაფუთი',scope.filter(toPack)],['pay','გადასახდელი',scope.filter(needsPay)]];
+ const countBy=[['all','აქტიური',scope],['late','ყურადღება',scope.filter(X.late)],['pack','შესაფუთი',scope.filter(toPack)],['pay','გადასახდელი',scope.filter(needsPay)]];
  const groups=[['violet','საოპერაციო',M.opex],['blue','მარაგი',M.stock],['gold','გადასახადები',M.tax]];
  const expTot=groups.reduce((a,g)=>a+(+g[2]||0),0);
  const loaded=k=>!!S.loaded[k];
@@ -4440,15 +4458,15 @@ function vOverview(){
     ${MARS_PLANET}<i class="mgStar" aria-hidden="true"></i><div class="mgDayMain"><div class="mgSum mgDaySum num">${marsBig(X.day.a)}</div></div>
     ${marsProfits(dayProfit)}
     ${marsGlassSpark(d)}
-    <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(X.yesterday.a)}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>${+X.same.slice(8)} ${kaM(pm)} <b class="num">${marsMoney(X.last.a)}</b></span></div>
+    <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(Math.round(X.yesterday.a))}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>${+X.same.slice(8)} ${kaM(pm)} <b class="num">${marsMoney(Math.round(X.last.a))}</b></span></div>
    </article>
-   ${remHome()}
+   <div class="mgDuo">${remHome()}${sumHome()}</div>
    <article class="marsCard mgSales">
     ${section(marsGlassCal,kaM(m),'blue')}
     <div class="mgMonthTop"><div><div class="mgSum num">${marsBig(M.sales)}</div>
-    <div class="mgMonthPrev"><small>${X.cmpLab}</small> <b class="num">${marsMoney(X.cmp)}</b> ${marsBadge(M.sales,X.cmp)}</div></div>${marsOrbit(progress)}</div>
+    <div class="mgMonthPrev"><small>${X.cmpLab}</small> <b class="num">${marsMoney(Math.round(X.cmp))}</b> ${marsBadge(M.sales,X.cmp)}</div></div>${marsOrbit(progress)}</div>
     ${marsProfits(monthProfit)}
-    <button type="button" class="mgGoalLine mgPlan" data-act="rm_plan"><span>თვის გეგმა ${ico('edit',13)}</span><b class="num">${marsMoney(target)}</b></button>${m===thisMonth()&&M.sales>0?`<div class="mgGoalLine"><span>ამ ტემპით თვის ბოლოს</span><b class="num">≈ ${marsMoney(Math.round(M.sales/+today().slice(8)*daysIn(m)))}</b></div>`:''}
+    <button type="button" class="mgGoalLine mgPlan" data-act="rm_plan"><span>თვის გეგმა ${ico('edit',13)}</span><b class="num">${marsMoney(target)}</b></button>${m===thisMonth()&&M.sales>0&&+today().slice(8)<daysIn(m)?`<div class="mgGoalLine"><span>ამ ტემპით თვის ბოლოს</span><b class="num">≈ ${marsMoney(Math.round(M.sales/+today().slice(8)*daysIn(m)))}</b></div>`:''}
    </article>
    <article class="marsCard mgImport" data-mars="imports" role="link" tabindex="0">
     ${section(TRUCK,'იმპორტი','teal')}
@@ -7432,10 +7450,10 @@ function customers(){
 
 /* ---------- the page ---------- */
 function marsHomeOrderHandoff(F){
- const {visible}=marsHomeOrderScope(marsModel(),F.focus,F.day);
- const label=({pay:'გადასახდელი',pack:'შესაფუთი',late:'2+ დღე',all:'აქტიური'})[F.focus];
+ const {visible}=marsHomeOrderScope(marsModel(),F.focus,F.day,F.ids);
+ const label=F.label||({pay:'გადასახდელი',pack:'შესაფუთი',late:'ყურადღება',all:'აქტიური'})[F.focus];
  const date=F.day?F.day.slice(8)+' '+kaM(F.day.slice(0,7)):'';
- return `<section class="panel marsOrderHandoff"><div class="handoffHead"><h2>${label}${date?' · '+date:''} <span class="num">(${visible.length})</span></h2><button class="btn" data-act="or_home_clear">ყველა შეკვეთა</button></div>
+ return `<section class="panel marsOrderHandoff"><div class="handoffHead"><h2>${esc(label)}${date?' · '+date:''} <span class="num">(${visible.length})</span></h2><button class="btn" data-act="or_home_clear">ყველა შეკვეთა</button></div>
  ${visible.length?'<div class="olm">'+olmRows(visible)+'</div>':'<div class="marsEmpty">ამ ფილტრით შეკვეთა არ არის</div>'}</section>`;
 }
 function vOrders(){
@@ -7486,7 +7504,7 @@ function ordDash(L,m){
   const days=daysIn(m);const by=CHS.map(c=>({k:c[0],ic:c[1],t:c[2],a:0,n:0,d:Array(days).fill(0)}));const bk=Object.fromEntries(by.map(x=>[x.k,x]));
   live.forEach(o=>{const c=bk[chOf(o)]||bk.shop;c.a+=+o.total||0;c.n++;const d=+String(o.day).slice(8);if(d>=1&&d<=days)c.d[d-1]+=+o.total||0});
   const un=live.filter(unpaid);const dl=live.filter(o=>o.dl&&o.dl.st);
-  const late=dl.filter(o=>o.dl.st!=='done'&&(Date.now()-Date.parse(o.at))/864e5>2);
+  const late=dl.filter(o=>orderWork().late.has(o.id));
   const F=S.ord.f;
   // orders per day, stacked by type (shop at the bottom)
   const W=640,H=200,pl=40,pb=22,pt=8,iw=W-pl-6,ih=H-pt-pb;const dayT=Array.from({length:days},(_,i)=>by.reduce((a,c)=>a+c.d[i],0));
@@ -7507,7 +7525,7 @@ function ordDash(L,m){
   return `<h2 class="osec">${esc(kaM(m))} ციფრებში</h2><div class="kpis"><div class="kpi"><div class="lbl">Orders · ${esc(mLabel(m))}</div><div class="val num">${fmt(live.length)}</div><div class="delta">${gel(tot)}${(()=>{const M=metrics(m);const pf=live.reduce((a,o)=>a+platFee(o),0);return M.accurate?' · profit <b>'+gel(M.gross-pf)+'</b>'+(pf?' <span class="muted">after '+gel(pf)+' to Wolt/Glovo/Extra</span>':''):''})()}</div></div>
    <div class="kpi"><div class="lbl">საშუალო შეკვეთა</div><div class="val num">${live.length?gel(tot/live.length):'—'}</div><div class="delta">${dl.length} delivery & Extra orders</div></div>
    <div class="kpi"><div class="lbl">გადასახდელი</div><div class="val num ${un.length?'neg':''}">${gel(un.reduce((a,o)=>a+(+o.total||0),0))}</div><div class="delta">${un.length} order${un.length===1?'':'s'}${un.length?' · <button class="linkbtn" data-act="or_fst" data-v="unpaid">ნახვა →</button>':''}</div></div>
-   ${(()=>{const op=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)),lt=op.filter(o=>(Date.now()-Date.parse(o.at))/864e5>2).length;return `<div class="kpi"><div class="lbl">დაუსრულებელი მიტანები</div><div class="val num ${lt?'neg':''}">${op.length}</div><div class="delta">${lt?lt+' 2 დღეზე ძველი':'დაგვიანებული არ არის'}</div></div>`})()}</div>
+   ${(()=>{const op=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)),lt=op.filter(o=>orderWork().late.has(o.id)).length;return `<div class="kpi"><div class="lbl">დაუსრულებელი მიტანები</div><div class="val num ${lt?'neg':''}">${op.length}</div><div class="delta">${lt?lt+' შესამოწმებელი':'დაგვიანებული არ არის'}</div></div>`})()}</div>
   <div class="odash"><div class="panel"><h2>შეკვეთები დღეში</h2><p class="sub"> Hover a day for the split.</p>
     <div class="olegend">${by.map(c=>`<span><i style="background:var(--ch-${c.k})"></i>${esc(c.t)} <b class="num">${gel(c.a)}</b></span>`).join('')}</div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orders per day by type" id="ordSvg">${g}${bars}</svg></div>
@@ -8756,16 +8774,22 @@ const remData=()=>({pos:S.pos,shift:S.shift,catalog:S.catalog,tx:S.tx,corp:S.cor
 const remReady=()=>!!window.MarsRem&&['pos','shift','catalog','tx','corp','loan','ships','nw','rem','cfg'].every(k=>S.loaded[k]);
 function remList(){if(!remReady())return [];if(S.mc.has('#rem'))return S.mc.get('#rem');const L=MarsRem.due(remData(),Date.now());S.mc.set('#rem',L);return L}
 const remRow=r=>`<div class="rmRow ${r.lvl}"><button class="rmMain" data-act="rm_go" data-k="${esc(r.k)}"><i aria-hidden="true">${ico(R_ICON[r.g],18)}</i><span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span></button><button class="rmBtn" data-act="${r.own||r.done?'rm_done':'rm_later'}" data-k="${esc(r.k)}" aria-label="${r.own||r.done?'შესრულდა':'ხვალ შემახსენე'}" title="${r.own||r.done?'შესრულდა':'ხვალ შემახსენე'}">${ico(r.own||r.done?'tick':'snooze',17)}</button></div>`;
+const remTodo=()=>remList().filter(r=>r.lvl!=='info');
 function remHome(){
-  const L=remReady()?remList().filter(r=>r.lvl!=='info'):[];if(!L.length)return '';
-  return `<button type="button" class="marsCard rmHome" data-go="reminders"><i aria-hidden="true">${ico('reminders',20)}</i><span><b>გასაკეთებელი <em class="num">${L.length}</em></b><small>${esc(L[0].t)}</small></span>${ico('next',16)}</button>`}
+  if(!remReady())return '';const L=remTodo();
+  if(!L.length)return `<button type="button" class="marsCard rmHome ok" data-go="reminders"><i aria-hidden="true">${ico('tick',20)}</i><span><b>ყველაფერი რიგზეა</b><small>საქმე არ არის</small></span></button>`;
+  return `<button type="button" class="marsCard rmHome" data-go="reminders"><i aria-hidden="true">${ico('reminders',20)}</i><span><b>საქმეები <em class="num">${L.length}</em></b><small>${esc(L[0].t)}</small></span></button>`}
+// the year the summary leads with: in January that is the year that has just ended
+const sumYear=()=>{const t=thisMonth();return t.slice(5)==='01'?String(+t.slice(0,4)-1):t.slice(0,4)};
+const sumHome=()=>`<button type="button" class="marsCard rmHome sum" data-act="recap"><i aria-hidden="true">${ico('recap',20)}</i><span><b>შეჯამება</b><small>თვე · ${sumYear()} წელი</small></span></button>`;
 function vReminders(){
   if(!remReady())return loadingOr('<div class="panel empty">იტვირთება…</div>');
-  const L=remList(),own=MarsRem.own(remData()).filter(r=>!L.some(x=>x.own===r.id)),sn=(S.rem.get('snooze')||{}).map||{},hid=MarsRem.auto(remData(),Date.now()).filter(r=>sn[r.k]>today()).length;
+  const A=remList(),L=remTodo(),know=A.filter(r=>r.lvl==='info'),own=MarsRem.own(remData()).filter(r=>!A.some(x=>x.own===r.id)),sn=(S.rem.get('snooze')||{}).map||{},hid=MarsRem.auto(remData(),Date.now()).filter(r=>sn[r.k]>today()).length;
   const rep=Object.fromEntries(MarsRem.REPEAT),off=(S.rem.get('prefs')||{}).off||{};
   const groups=MarsRem.GROUPS.map(([g,t])=>[t,L.filter(r=>r.g===g)]).filter(x=>x[1].length);
   return `<div class="rmPage"><div>
    ${groups.length?groups.map(([t,rows])=>`<section class="panel rmSec"><h2>${esc(t)} <small class="num">${rows.length}</small></h2>${rows.map(remRow).join('')}</section>`).join(''):'<section class="panel empty"><b>ყველაფერი რიგზეა</b>ახალი საქმე აქ გამოჩნდება.</section>'}
+   ${know.length?`<details class="panel rmSec rmKnow"><summary>საქმე არ არის, მხოლოდ იცოდე <small class="num">${know.length}</small></summary>${know.map(remRow).join('')}</details>`:''}
    ${hid?`<button class="btn ghost" data-act="rm_back">გადადებული და შესრულებული: ${hid} · დაბრუნება</button>`:''}
   </div><div>
    <section class="panel rmSec"><h2>ჩემი შეხსენებები</h2>${own.length?own.map(r=>`<div class="rmRow"><button class="rmMain" data-act="rm_edit" data-id="${esc(r.id)}"><i aria-hidden="true">${ico('cal2',18)}</i><span><b>${esc(r.t)}</b><small>${MarsRem.dKa(r.at)}, ${esc(r.at.slice(11))}${r.rep?' · '+esc(rep[r.rep]):''}${r.note?' · '+esc(r.note):''}</small></span></button><button class="rmBtn" data-act="rm_donown" data-id="${esc(r.id)}" aria-label="შესრულდა" title="შესრულდა">${ico('tick',17)}</button></div>`).join(''):'<div class="muted">მაგალითად: „ბუღალტერთან დარეკვა“, ყოველთვე 10-ში.</div>'}
@@ -8815,7 +8839,7 @@ function remGo(r){
   if(r.own)return remForm(r.own);
   if(r.go==='order')return orderView(r.id);if(r.go==='corp')return cpView(r.id);if(r.go==='ship')return openShip(r.id);
   if(r.list)return remStock(r);
-  if(r.go==='orders'){S.ord.homeFocus={focus:r.f,day:''};S.ord.tab='list';return go('orders','home-orders')}
+  if(r.go==='orders'){S.ord.homeFocus=r.ids?{focus:'all',day:'',ids:r.ids,label:r.label}:{focus:r.f||'all',day:''};S.ord.tab='list';return go('orders','home-orders')}
   go(r.go)}
 async function remAct(a,b){
   const r=b.dataset.k&&remList().find(x=>x.k===b.dataset.k),id=b.dataset.id;
@@ -8948,7 +8972,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-31-split-pay';
+const BUILD='2026-12-31-home';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
