@@ -162,6 +162,7 @@ Light and dark share one palette, set at the top of the "Mars v18" block in `ind
 - No page keeps its opening animation on after it ends (`backwards`, never `both`, for `.panel`, `.marsCard` and `main`).
 - Stock numbers read sold and received pieces through an index by product (`soldBy`, `recvBy`), rebuilt whenever the orders change.
 - Test: `node astroman/tools/check-products-node.mjs`, and again with `phone` (no browser, needs jsdom).
+- No zooming, on Mars or the register: the viewport is fixed, a finger only scrolls, and on a phone no field is under 16px (the last block of each page's styles). After a style change run `node astroman/tools/check-nozoom-node.mjs`.
 
 ## Forms and pop-ups (Mars v19)
 
