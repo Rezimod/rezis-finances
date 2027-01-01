@@ -2242,7 +2242,9 @@ html,body{overflow-x:clip;max-width:100%}
 }
 /* Long lists on a phone: Safari on iPhone can leave one very tall card empty (120 products made a card of about 9,500 px).
    So the list comes in cards of 30, each next one added while scrolling, with no fade-in and no clipped corners. */
-#main.anim .panel.pgrp{animation:none!important}
+@media (max-width:860px){body[data-view="products"] #main{animation:none!important}body[data-view="products"] #main .panel,body[data-view="products"] #main .kpis,body[data-view="products"] #main .kpi{animation:none!important;transition:none!important;transform:none!important;box-shadow:none!important;background:var(--surface)!important}
+ body[data-view="products"] #main .vbox::after{content:none!important}body[data-view="products"] #main .prS .zero{opacity:1;color:var(--muted)}body[data-view="products"] #main .pr2,body[data-view="products"] #main .pr2 *{transition:none!important}}
+.pstk{margin:0 0 10px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.pstk button{width:100%;min-height:48px;padding:0 16px;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}.pstk .ooN{margin-left:auto}
 .plist.pgl{overflow:visible}.plist.pgl>.pr2:first-child{border-radius:18px 18px 0 0}.plist.pgl>.pr2:last-child{border-radius:0 0 18px 18px}.plist.pgl>.pr2:only-child{border-radius:18px}
 .pgMore{display:flex;justify-content:center;padding:4px 0 14px}.pgMore .btn{min-height:44px}
 /* product sheet */
@@ -3430,7 +3432,7 @@ input[type="date"].input{position:relative}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2027-01-01-products"></script>
+<script src="push/rules.js?v=2027-01-01-light"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -3508,7 +3510,19 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const thisMonth=()=>today().slice(0,7);
 const fx=()=>+(S.cfg.fx||2.70);
 const uid=p=>(p||'t')+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+// Crash guard. The open page and its stage are noted on the device and wiped when Mars is closed, hidden or reloaded in the
+// normal way. A note still there at the next start means the browser killed the page: Mars then opens on the home page, and
+// this device gets the calm version (no page animations, lists without pictures) from then on.
+const ALIVE='af.alive',CALM='af.calm',CRASH='af.crash';
+const Guard={v:'',st:'',calm:false,hit:null,
+  mark(st,v){if(v)this.v=v;this.st=st;if(document.visibilityState==='hidden')return;try{localStorage.setItem(ALIVE,JSON.stringify({v:this.v,st,at:Date.now(),b:typeof BUILD==='string'?BUILD:''}))}catch(e){}},
+  clear(){try{localStorage.removeItem(ALIVE)}catch(e){}},
+  start(){let a=null;try{a=JSON.parse(localStorage.getItem(ALIVE)||'null');this.calm=localStorage.getItem(CALM)==='1'}catch(e){}this.clear();
+    if(a&&a.v&&Date.now()-a.at<12*36e5){this.hit=a;this.calm=true;try{localStorage.setItem(CALM,'1');localStorage.setItem(CRASH,JSON.stringify({...a,seen:Date.now()}))}catch(e){}
+      if(a.v!=='overview'&&(location.hash||'').slice(1)===a.v)try{history.replaceState(null,'',location.pathname+'#overview')}catch(e){}}
+    addEventListener('pagehide',()=>this.clear());document.addEventListener('visibilitychange',()=>document.visibilityState==='hidden'?this.clear():this.mark(this.st,this.v))},
+  tell(){const a=this.hit;if(!a)return;this.hit=null;setTimeout(()=>toast('გვერდი „'+(sectionKA[a.v]||a.v)+'“ გაითიშა, ამიტომ მთავარი გაიხსნა. კოდი: '+a.v+' · '+a.st+' · '+(a.b||'?'),12000),1500)}};
+const reduced=()=>{if(Guard.calm)return true;try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 
 /* ============================== helpers ============================== */
 const $=s=>document.querySelector(s);
@@ -3832,6 +3846,7 @@ function importBackup(file){
 
 /* ============================== db ============================== */
 async function boot(){
+  Guard.start();
   applyTheme(lsGet('af.theme3')||'light');
   renderShell();
   const C=window.claude;
@@ -4216,15 +4231,17 @@ function render(){
   document.querySelectorAll('#menu button,#tabbar button,#moreInner button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(b.closest('#menu')?(hubOf(S.view)||{}).id:S.view)?'page':'false'));
   if(!['overview','expenses','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
   const v={reminders:vReminders,owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,costs:vCosts,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
-  const main=$('#main');const y=window.scrollY;
+  const main=$('#main');const y=window.scrollY;Guard.mark('render',S.view);
   document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);document.body.dataset.view=S.view;main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main); emojiHeads(main); hxActions(main); hxHead();
-  const anim=S.animate&&!reduced();main.classList.toggle('anim',anim);
+  const anim=S.animate&&!reduced()&&!(PHONE()&&S.view==='products');main.classList.toggle('anim',anim);
   main.classList.remove('nav-push','nav-back','nav-fade');if(anim&&PHONE()){void main.offsetWidth;main.classList.add('nav-'+(S.navAnim||'fade'))}S.navAnim=null;
   if(anim){[...main.children].forEach((c,i)=>{c.classList.add('rise');c.style.setProperty('--i',i)});main.querySelectorAll('.fill').forEach((f,j)=>f.style.setProperty('--j',j%14));main.querySelectorAll('.gy,.bub').forEach((f,j)=>f.style.setProperty('--j',j%40));hxMotion(main)}
   else window.scrollTo({top:y});
   S.animate=false;const sr=$('#stRow');if(sr){sr.scrollLeft=S.stX||0;sr.onscroll=()=>S.stX=sr.scrollLeft}bindView();
   main.querySelectorAll('.tabs').forEach(t=>{const b=t.querySelector('[aria-selected="true"]');if(b&&t.scrollWidth>t.clientWidth)t.scrollLeft+=b.getBoundingClientRect().left-t.getBoundingClientRect().left-(t.clientWidth-b.offsetWidth)/2});
   topState();
+  const gv=S.view;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(S.view!==gv)return;Guard.mark('painted');setTimeout(()=>{if(S.view===gv)Guard.mark('open 3 s')},3000);setTimeout(()=>{if(S.view===gv)Guard.mark('open 20 s')},20000)}));
+  if(S.db)Guard.tell();
 }
 function banner(){
   if(S.loaded.none&&!S.db)return `<div class="banner">This page saves to your Claude account. Open it inside Claude while signed in to load Astroman's numbers.</div>`;
@@ -4769,11 +4786,11 @@ function stockRows(M){
   const rows=M.items.filter(x=>x.inStock||by.has(String(x.b))).map(x=>{const o=by.get(String(x.b));return {...x,inc:o?o.q:0,incLand:o?o.land:0}});
   return {rows:rows.concat(fresh),inc};
 }
-const PGRP=30;
+const PGRP=()=>PHONE()?20:30;const picsOn=()=>!PHONE()||lsGet('af.ppics')==='1';
 function imgGone(el){const p=document.createElement('span');p.className='ph';p.textContent=el.dataset.ph||'·';el.replaceWith(p)}
 function psMore(){const el=$('#psMore'),R=vStock.rest;if(!el||!R)return;const n=+el.dataset.n;const t=document.createElement('div');t.innerHTML=R.grp(n);const g=t.firstElementChild;el.before(g);wireActs(g);
-  const m=Math.min(R.total,n+PGRP);S.prod.sn=m;if(m>=R.total)return el.remove();el.dataset.n=m;el.querySelector('button').textContent='კიდევ · '+(R.total-m)}
-let psIO=null;function psWatch(){if(psIO){psIO.disconnect();psIO=null}const el=$('#psMore');if(!el||!('IntersectionObserver' in window))return;
+  const m=Math.min(R.total,n+PGRP());S.prod.sn=m;if(m>=R.total)return el.remove();el.dataset.n=m;el.querySelector('button').textContent='კიდევ · '+(R.total-m)}
+let psIO=null;function psWatch(){if(psIO){psIO.disconnect();psIO=null}const el=$('#psMore');if(!el||PHONE()||!('IntersectionObserver' in window))return;
   const io=psIO=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;psMore();io.unobserve(el);if(el.isConnected)io.observe(el)},{rootMargin:'900px 0px'});io.observe(el)}
 function vStock(){
   const M=opModel();const up=S.canWrite?`<button class="btn" data-act="opPick">${svg('M12 16V4M7 9l5-5 5 5M4 20h16')} Optimo ფაილები</button><input type="file" id="opFile" accept=".xlsx,.xls,.csv" multiple hidden>`:'';
@@ -4813,27 +4830,27 @@ function vStock(){
   const fl=all.filter(x=>(!q||x.n.toLowerCase().includes(q)||String(x.b).includes(q))&&(!P.scat||(x.cat||'სხვადასხვა')===P.scat)&&test(x,sf));
   const sort=P.ssort||'sold';const val=x=>sort==='n'?x.n:sort==='sold'?(x.sold||0):sort==='sv'?x.sv:sort==='price'?(+x.price||0):sort==='mg'?(x.mg??-9):sort==='q'?x.lq+whQ(x):sort==='profit'?x.profit:0;
   fl.sort((a,b)=>{const x=val(a),y=val(b);return typeof x==='string'?x.localeCompare(y):y-x});
-  const n0=Math.min(fl.length,Math.max(PGRP,P.sn||0));const shown=fl.slice(0,PGRP);
+  const PG=PGRP(),pics=picsOn();const n0=Math.min(fl.length,Math.max(PG,P.sn||0));const shown=fl.slice(0,PG);
   const noImg=cnt('noimg');
   const card=x=>{const onSale=x.sale>0&&x.sale<x.price;const wh=whQ(x);const noPrice=!(+x.price>0);
-    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" data-ph="${esc(posInitials(x.n))}" onerror="imgGone(this)">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
+    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img&&pics?`<img src="${esc(x.img)}" alt="" width="56" height="56" loading="lazy" decoding="async" data-ph="${esc(posInitials(x.n))}" onerror="imgGone(this)">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
     return `<button class="pcard ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="pi">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}<span class="pq ${x.lq<0?'neg':x.lq===0?'zero':''}" title="In the store">${x.lq}</span>${x.inc?`<span class="pinc" title="On the way">+${fmt(x.inc)}</span>`:''}${!x.img?'<span class="pnoimg">no picture</span>':''}${x.fromOrder&&noPrice?'<span class="pnew">new</span>':''}</span>
     <span class="pt"><b class="pn">${esc(x.n)}</b><span class="prow"><span class="pp num">${noPrice?'<em class="np">no price</em>':onSale?`<s>${gel(x.price)}</s> <em>${gel(x.sale)}</em>`:gel(x.price)}</span>${x.mg!=null&&!noPrice?`<span class="pmg num ${x.mg<0.25?'low':''}" title="მიმდინარე ფასი და კატალოგის თვითღირებულება · საკომისიოს გარეშე">${Math.round(x.mg*100)}%</span>`:''}</span>
     <span class="pst"><span class="${x.lq<0?'neg':x.lq===0?'zero':''}"><i>store</i><b>${x.lq}</b></span><span class="${wh?'':'zero'}"><i>wh</i><b>${wh}</b></span>${x.inc?`<span class="inc"><i>way</i><b>+${fmt(x.inc)}</b></span>`:''}</span>
     <span class="pcode num">${esc(x.b)}${x.cost?` · cost ${gel(x.cost,x.cost<20?2:0)}`:''}</span></span></button>`};
-  // the rest of the list: cards of PGRP rows, the next one added when the end comes near (bindView → psWatch)
-  const grp=i=>`<div class="panel pprod pgrp"><div class="plist pgl">${fl.slice(i,i+PGRP).map(card).join('')}</div></div>`;
-  vStock.rest={total:fl.length,grp};let rest='';for(let i=PGRP;i<n0;i+=PGRP)rest+=grp(i);
-  const shownN=Math.min(fl.length,Math.ceil(n0/PGRP)*PGRP);const more=shownN<fl.length?`<div class="pgMore" id="psMore" data-n="${shownN}"><button class="btn" data-act="psMore">კიდევ · ${fl.length-shownN}</button></div>`:'';
-  const main=`<div class="panel pprod pgrp"><div class="ptop"><div><h2>პროდუქცია <span class="ooN">${fl.length}</span></h2></div><div class="actions"><button class="btn sm primary" data-act="st_add">+ დამატება</button></div></div>
+  // the rest of the list: cards of PG rows, the next one added when the end comes near (bindView → psWatch)
+  const grp=i=>`<div class="panel pprod pgrp novbox"><div class="plist pgl">${fl.slice(i,i+PG).map(card).join('')}</div></div>`;
+  vStock.rest={total:fl.length,grp};let rest='';for(let i=PG;i<n0;i+=PG)rest+=grp(i);
+  const shownN=Math.min(fl.length,Math.ceil(n0/PG)*PG);const more=shownN<fl.length?`<div class="pgMore" id="psMore" data-n="${shownN}"><button class="btn" data-act="psMore">კიდევ · ${fl.length-shownN}</button></div>`:'';
+  const main=`<div class="panel pprod pgrp novbox"><div class="ptop"><div><h2>პროდუქცია <span class="ooN">${fl.length}</span></h2></div><div class="actions"><button class="btn sm primary" data-act="st_add">+ დამატება</button></div></div>
    <div class="ptools"><input class="input grow" id="psQ" placeholder="ძებნა: სახელი ან კოდი…" value="${esc(P.sq||'')}">
     <select class="input" id="psCat" aria-label="კატეგორია"><option value="">ყველა კატეგორია</option>${cats.map(c=>`<option ${P.scat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
     <select class="input" id="psSort" aria-label="Sort"><option value="sold" ${sort==='sold'?'selected':''}>ყველაზე გაყიდვადი</option><option value="n" ${sort==='n'?'selected':''}>სახელი</option><option value="sv" ${sort==='sv'?'selected':''}>მარაგის ღირებულება</option><option value="q" ${sort==='q'?'selected':''}>რაოდენობა</option><option value="price" ${sort==='price'?'selected':''}>ფასი</option><option value="mg" ${sort==='mg'?'selected':''}>მარჟა</option><option value="profit" ${sort==='profit'?'selected':''}>მოგება</option></select></div>
    <div class="pfilters"><div class="pills" role="group" aria-label="Show">${[['all','ყველა',cnt('all')],['in','მარაგში',cnt('in')],['out','ამოწურული',cnt('out')],['neg','მინუსში',cnt('neg')],['way','გზაში',cnt('way')],['sale','ფასდაკლება',cnt('sale')],['nocost','უთვითღირ.',cnt('nocost')],['noprice','უფასო',cnt('noprice')],['new','ახალი',cnt('new')],['noimg','უსურათო',noImg],['hidden','დამალული',cnt('hidden')]].filter(([k,,n])=>k==='all'||n).map(([k,t,n])=>`<button data-act="psFilter" data-v="${k}" aria-pressed="${sf===k}" class="${(k==='neg'&&n)||(k==='nocost'||k==='noprice'&&n)?'warn':''}">${t}<b>${n}</b></button>`).join('')}</div>
-    <div class="ptoolsb">${noImg?`<button class="btn sm" data-act="st_pickNext">სურათები · ${noImg}</button>`:''}<button class="btn sm ghost" data-act="st_dups">დუბლიკატები</button><button class="btn sm ghost" data-act="st_sync" title="მარაგი, ფასები და თვითღირებულება Optimo-დან">↻ Optimo</button></div></div>
+    <div class="ptoolsb">${noImg?`<button class="btn sm" data-act="st_pickNext">სურათები · ${noImg}</button>`:''}${PHONE()?`<button class="btn sm ghost" data-act="psPics" aria-pressed="${pics}">${pics?'სურათების გარეშე':'სურათებით ჩვენება'}</button>`:''}<button class="btn sm ghost" data-act="st_dups">დუბლიკატები</button><button class="btn sm ghost" data-act="st_sync" title="მარაგი, ფასები და თვითღირებულება Optimo-დან">↻ Optimo</button></div></div>
    ${all.length?(shown.length?`<div class="plist pgl">${shown.map(card).join('')}</div>`:'<div class="empty"><b>Nothing matches</b></div>')
    :`<div class="empty"><b>No catalog yet</b><span>Press “Update from Optimo list” to build it from the stock list you uploaded.</span></div>`}</div>`;
-  return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}${rest}${more}</div><div class="stack">${incP}${negPanel(all)}${unP}</div></div>`);
+  return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}${rest}${more}</div>${PHONE()?`<div class="stack">${[['გზაში',inc.length+arr.length,incP],['უარყოფითი ნაშთი',all.filter(x=>x.lq<0&&!x.hidden).length,negPanel(all)],['გადახდილი იმპორტი, სია აკლია',un.length,unP]].map(([t,n,h],i)=>n&&h?`<div class="pstk"><button type="button" data-act="psStk" data-k="${i}" aria-expanded="${!!(P.stk||(P.stk={}))[i]}">${t} <span class="ooN">${n}</span></button></div>${P.stk[i]?(pics?h:h.replace(/<img [^>]*>/g,'')):''}`:'').join('')}</div>`:`<div class="stack">${incP}${negPanel(all)}${unP}</div>`}</div>`);
 }
 function prodTabs(){const v=S.prod.view||'stock';return `<div class="tabs" role="tablist" style="margin-bottom:16px"><button role="tab" aria-selected="${v==='stock'}" data-act="prodView" data-v="stock">Stock, prices &amp; costs</button><button role="tab" aria-selected="${v==='sales'}" data-act="prodView" data-v="sales">Sales by month</button></div>`}
 function vProdSales(){
@@ -8942,7 +8959,7 @@ async function act(a,b){
   if(a==='expMode'){S.filters.all=b.dataset.v==='1';S.animate=true;return render()}
   if(a==='prodView'){S.prod.sn=0;S.prod.view=b.dataset.v;S.animate=true;return render()}
   if(a==='psFilter'){S.prod.sf=b.dataset.v;S.prod.sn=0;return render()}
-  if(a==='psMore')return psMore();
+  if(a==='psMore')return psMore();if(a==='psStk'){const k=b.dataset.k;S.prod.stk[k]=!S.prod.stk[k];return render()}if(a==='psPics'){lsSet('af.ppics',picsOn()?'0':'1');return render()}
   if(a==='shipFromTx'){const t=S.tx.get(b.dataset.id);if(!t)return;const u=usdOfTx(t);return orderModal(null,{date:t.date,supplier:t.vendor||'',cur:'USD',fx:u?Math.round(t.gel/u*10000)/10000:fx(),linkTx:t.id,note:'Paid '+t.date+' · '+gel(t.gel,2)})}
   if(a==='recapMode')return openRecap(b.dataset.v,b.dataset.m||undefined);
   if(a==='optFor'){closeRecap();S.opt={stage:'upload',month:b.dataset.m};return go('products')}
@@ -9175,7 +9192,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2027-01-01-products';
+const BUILD='2027-01-01-light';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

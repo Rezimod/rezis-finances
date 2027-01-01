@@ -153,10 +153,13 @@ Company orders, such as an office buying New Year gifts, have their own card on 
 
 Light and dark share one palette, set at the top of the "Mars v18" block in `index.html`. One meaning per colour: violet = pressable or selected, green = money earned, amber = to do, rose = late or unpaid, aqua = moving. The Today card looks the same in both themes. All motion is off under the device's reduce-motion setting.
 
-## Long lists on a phone
+## Products on a phone, and the crash guard
 
-The products list comes in cards of 30 products; the next card is added when the end comes near, or with the button under it. A single card with 120 products was about 9,500 px tall, and Safari on an iPhone could leave it empty. For the same reason no page keeps its opening animation on after it ends (`backwards`, never `both`, for `.panel`, `.marsCard` and `main`). Stock numbers read sold and received pieces through an index by product (`soldBy`, `recvBy`), rebuilt whenever the orders change.
-Test: `node astroman/tools/check-products-node.mjs` (no browser, needs jsdom).
+On an iPhone the products page first stayed white and then the browser stopped it ("A problem repeatedly occurred"). The exact cause isn't proven, so on a phone the page is deliberately light: 20 products at a time with a button for more, pictures only after a tap ("სურათებით ჩვენება", remembered on the device), no page animations or shadows, and the side panels closed until tapped. A computer shows 30 at a time with pictures and adds the next card while scrolling.
+- **Crash guard** (`Guard`): the open page and its stage (`render`, `painted`, `open 3 s`, `open 20 s`) are noted on the device and wiped on a normal close, hide or reload. If the note is still there at the next start, Mars opens on the home page, says which page and stage stopped, and that device stays in calm mode (no animations).
+- No page keeps its opening animation on after it ends (`backwards`, never `both`, for `.panel`, `.marsCard` and `main`).
+- Stock numbers read sold and received pieces through an index by product (`soldBy`, `recvBy`), rebuilt whenever the orders change.
+- Test: `node astroman/tools/check-products-node.mjs`, and again with `phone` (no browser, needs jsdom).
 
 ## Forms and pop-ups (Mars v19)
 
