@@ -153,10 +153,12 @@ Company orders, such as an office buying New Year gifts, have their own card on 
 
 Light and dark share one palette, set at the top of the "Mars v18" block in `index.html`. One meaning per colour: violet = pressable or selected, green = money earned, amber = to do, rose = late or unpaid, aqua = moving. The Today card looks the same in both themes. All motion is off under the device's reduce-motion setting.
 
-## Products on a phone, and the crash guard
+## Products page, and the crash guard
 
-On an iPhone the products page first stayed white and then the browser stopped it ("A problem repeatedly occurred"). The exact cause isn't proven, so on a phone the page is deliberately light: 20 products at a time with a button for more, pictures only after a tap ("სურათებით ჩვენება", remembered on the device), no page animations or shadows, and the side panels closed until tapped. A computer shows 30 at a time with pictures and adds the next card while scrolling.
-- **Crash guard** (`Guard`): the open page and its stage (`render`, `painted`, `open 3 s`, `open 20 s`) are noted on the device and wiped on a normal close, hide or reload. If the note is still there at the next start, Mars opens on the home page, says which page and stage stopped, and that device stays in calm mode (no animations).
+- The list comes in cards of 30 products; the next card is added while scrolling.
+- On Dec 31 the summary page's style `.sm` (fixed, over the whole screen) also matched every small button, `.btn.sm`. Small buttons on products, expenses, profit and loss, store, tools and settings covered the page, and the products page showed one huge "↻ Optimo" button. The style is now `.smPage`. Don't give a page-level block a short class name that is already used as a modifier.
+- **Optimo** is under Settings (on a phone: Menu → Optimo): file upload, the monthly report, "↻ მარაგი და ფასები" (stock, prices and costs from the last stock list) and the comparison with the order sheet. The products page has none of it.
+- **Crash guard** (`Guard`): the open page and its stage (`render`, `painted`, `open 3 s`, `open 20 s`) are noted on the device and wiped on a normal close, hide or reload. If the note is still there at the next start, Mars opens on the home page, says which page and stage stopped, and stays in calm mode (no animations) until the next version.
 - No page keeps its opening animation on after it ends (`backwards`, never `both`, for `.panel`, `.marsCard` and `main`).
 - Stock numbers read sold and received pieces through an index by product (`soldBy`, `recvBy`), rebuilt whenever the orders change.
 - Test: `node astroman/tools/check-products-node.mjs`, and again with `phone` (no browser, needs jsdom).

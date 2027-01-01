@@ -1,5 +1,5 @@
-// The products list without a browser: Mars in jsdom on made-up products. The list must come in short cards (a very tall
-// card can stay empty in Safari on an iPhone), grow while scrolling, and search, filter and open a product as before.
+// The products list without a browser: Mars in jsdom on made-up products. The list comes in cards of 30, grows while scrolling, and no
+// small button may leave its place (on Dec 31 a style named .sm stretched every .btn.sm over the whole screen); and search, filter and open a product as before.
 //   npm i jsdom (in any folder)   JSDOM=<that folder>/node_modules/jsdom node astroman/tools/check-products-node.mjs [phone]
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const req = createRequire(import.meta.url); const { JSDOM, VirtualConsole } = req(process.env.JSDOM ? path.resolve(process.env.JSDOM) : 'jsdom');
@@ -22,8 +22,8 @@ const w = dom.window, T = s => w.eval(s), all = s => [...w.document.querySelecto
 for (let i = 0; i < 100 && !(() => { try { return T('S.catalog.size') === N; } catch (e) { return false; } })(); i++) await wait(50);
 T(`go('products')`); await wait(100);
 const rows = () => all('.pr2').length, names = () => all('.pr2').map(x => x.dataset.b), cards = () => all('.pgrp').map(x => x.querySelectorAll('.pr2').length);
-const G = DESK ? 30 : 20; check('opens with the header and the first card', rows() === G && /პროდუქცია/.test($('.pprod h2').textContent) && $('.pprod h2').textContent.includes(String(N)), [rows(), $('.pprod h2')?.textContent]);
-const near = () => { if (!DESK) { const b = $('[data-act="psMore"]'); if (b) b.click(); return !!b; } const o = seen.filter(x => x.el && x.el.id === 'psMore').pop(); if (o) o.cb([{ isIntersecting: true }]); return !!o; };
+const G = 30; check('opens with the header and the first card', rows() === G && /პროდუქცია/.test($('.pprod h2').textContent) && $('.pprod h2').textContent.includes(String(N)), [rows(), $('.pprod h2')?.textContent]);
+const near = () => { const o = seen.filter(x => x.el && x.el.id === 'psMore').pop(); if (o) o.cb([{ isIntersecting: true }]); return !!o; };
 check('scrolling adds the next card', near() && rows() === 2 * G && Math.max(...cards()) === G, cards());
 $('[data-act="psMore"]').click(); check('so does the button', rows() === 3 * G, cards());
 T('render()'); check('an update in the background keeps what was open', rows() === 3 * G, cards());
@@ -32,8 +32,11 @@ check('no card holds more than one group', Math.max(...cards()) === G, cards());
 all('.pr2')[95].click(); await wait(50); check('a product from a later card opens', !!$('#modalRoot .modal') && $('#modalRoot').textContent.includes('Item 95')); T('closeModal()');
 const q = $('#psQ'); q.value = 'Item 9'; q.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(400); check('search finds by name', rows() === 11 && !$('#psMore'), names());
 T(`S.prod.sq='';render()`); check('back to the first card after a search', rows() === G);
-if (!DESK) { check('a phone shows no pictures until asked, and nothing moves', !all('#main img').length && !$('#main').classList.contains('anim'), all('#main img').length); $('[data-act="psPics"]').click(); check('one tap shows the pictures', all('.prI img').length > 0); }
 const im = $('.prI img'); im.dispatchEvent(new w.Event('error')); check('a picture that fails shows the initials', all('.prI .ph').length > 0 && !im.isConnected);
+check('the list shows names, pictures, stock and prices', all('.prI img').length > 0 && /Item 0/.test($('.pr2').textContent) && /30/.test($('.prP').textContent) && /მაღ/.test($('.prS').textContent));
+const pos = e => w.getComputedStyle(e).position; const small = () => { const d = w.document.createElement('button'); d.className = 'btn sm ghost'; $('#main').append(d); const p = pos(d); d.remove(); return p; };
+check('small buttons stay in their place', !['fixed', 'absolute'].includes(small()) && all('#main .btn').every(e => !['fixed', 'absolute'].includes(pos(e))), small());
+const txt = () => $('#main').innerHTML; check('no Optimo on the products page', !/optimo(?!\.ge)|ოპტიმო/i.test(txt().replace(/cdn\.optimo\.ge/g, ''))); T(`S.prod.view='sales';render()`); check('nor on sales by month', !/optimo|ოპტიმო/i.test(txt())); T(`S.prod.view='stock';render()`);
 check('store and warehouse numbers', T(`(()=>{const x=S.catalog.get('1000');return [catLive(x),whQ(x),splitQ(x).av].join()})()`) === '10,1,11', T(`(()=>{const x=S.catalog.get('1000');return [catLive(x),whQ(x),splitQ(x).av].join()})()`));
 check('the backup file carries every collection', T(`(()=>{S.counts.set('c',{id:'c'});S.rem.set('r',{id:'r'});const k=new Set(backupDocs().map(x=>x.c));return ['catalog','pos','shift','cfg','counts','rem'].every(x=>k.has(x))})()`));
 if (!DESK) { // the browser killed the page: the note is still there at the next start
