@@ -1,4 +1,4 @@
-// The products list without a browser: Mars in jsdom on made-up products. The list comes in cards of 30, grows while scrolling, and no
+// The products list without a browser: Mars in jsdom on made-up products. The list comes in blocks of 30, grows while scrolling; search redraws only the list, so the page does not jump and the keyboard stays; no
 // small button may leave its place (on Dec 31 a style named .sm stretched every .btn.sm over the whole screen); and search, filter and open a product as before.
 //   npm i jsdom (in any folder)   JSDOM=<that folder>/node_modules/jsdom node astroman/tools/check-products-node.mjs [phone]
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
@@ -21,19 +21,29 @@ const dom = new JSDOM(fs.readFileSync(path.join(DIR, 'index.html'), 'utf8'), { u
 const w = dom.window, T = s => w.eval(s), all = s => [...w.document.querySelectorAll(s)], $ = s => w.document.querySelector(s);
 for (let i = 0; i < 100 && !(() => { try { return T('S.catalog.size') === N; } catch (e) { return false; } })(); i++) await wait(50);
 T(`go('products')`); await wait(100);
-const rows = () => all('.pr2').length, names = () => all('.pr2').map(x => x.dataset.b), cards = () => all('.pgrp').map(x => x.querySelectorAll('.pr2').length);
-const G = 30; check('opens with the header and the first card', rows() === G && /პროდუქცია/.test($('.pprod h2').textContent) && $('.pprod h2').textContent.includes(String(N)), [rows(), $('.pprod h2')?.textContent]);
+const rows = () => all('.pzR').length, names = () => all('.pzR').map(x => x.dataset.b), cards = () => all('.pzG').map(x => x.querySelectorAll('.pzR').length);
+const G = 30; check('opens with the count and the first block', rows() === G && $('#pzCount').textContent.includes(String(N)), [rows(), $('#pzCount')?.textContent]);
 const near = () => { const o = seen.filter(x => x.el && x.el.id === 'psMore').pop(); if (o) o.cb([{ isIntersecting: true }]); return !!o; };
 check('scrolling adds the next card', near() && rows() === 2 * G && Math.max(...cards()) === G, cards());
 $('[data-act="psMore"]').click(); check('so does the button', rows() === 3 * G, cards());
 T('render()'); check('an update in the background keeps what was open', rows() === 3 * G, cards());
 while ($('#psMore')) near(); check('the last card ends the list, every product once', rows() === N && !$('#psMore') && new Set(names()).size === N, cards());
 check('no card holds more than one group', Math.max(...cards()) === G, cards());
-all('.pr2')[95].click(); await wait(50); check('a product from a later card opens', !!$('#modalRoot .modal') && $('#modalRoot').textContent.includes('Item 95')); T('closeModal()');
-const q = $('#psQ'); q.value = 'Item 9'; q.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(400); check('search finds by name', rows() === 11 && !$('#psMore'), names());
-T(`S.prod.sq='';render()`); check('back to the first card after a search', rows() === G);
-const im = $('.prI img'); im.dispatchEvent(new w.Event('error')); check('a picture that fails shows the initials', all('.prI .ph').length > 0 && !im.isConnected);
-check('the list shows names, pictures, stock and prices', all('.prI img').length > 0 && /Item 0/.test($('.pr2').textContent) && /30/.test($('.prP').textContent) && /მაღ/.test($('.prS').textContent));
+all('.pzR')[95].click(); await wait(50); check('a product from a later card opens', !!$('#modalRoot .modal') && $('#modalRoot').textContent.includes('Item 95')); T('closeModal()');
+const q = $('#psQ'), bar = $('.pzBar'); q.focus(); q.value = 'Item 9'; q.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(300); check('search finds by name', rows() === 11 && !$('#psMore'), names());
+check('the search box is not rebuilt and keeps the cursor', $('#psQ') === q && $('.pzBar') === bar && w.document.activeElement === q && !$('#pzX').hidden);
+$('#pzX').click(); check('the cross empties the search, the cursor stays', rows() === G && q.value === '' && w.document.activeElement === q && $('#pzX').hidden);
+const typed = async v => { q.value = v; q.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(300); return names(); };
+check('words in any order, or the code', (await typed('97 item')).join() === '1097' && (await typed('1042')).join() === '1042'); check('nothing found says so', (await typed('zzz')).length === 0 && /ვერაფერი/.test($('#pzList').textContent)); await typed('');
+const chip = v => $(`[data-act="psFilter"][data-v="${v}"]`); chip('out').click(); check('sold out: none of these', rows() === 0 && chip('out').getAttribute('aria-pressed') === 'true' && $('#psQ') === q);
+await typed('Item 7'); $('[data-act="pzWide"]').click(); check('found outside the filter: one tap shows them', rows() === 11 && chip('all').getAttribute('aria-pressed') === 'true'); await typed(''); q.blur();
+check('filters are folded, one button opens them', $('#pzF').hidden); $('#pzFb').click(); check('the panel opens', !$('#pzF').hidden && $('#pzFb').getAttribute('aria-expanded') === 'true');
+const sel = (id, v) => { const e = $(id); e.value = v; e.onchange({ target: e }); }; sel('#psCat', 'A'); check('category', $('#pzCount').textContent.startsWith('50 ') && $('#pzFb i').textContent === '1', $('#pzCount').textContent); sel('#psSort', 'n'); check('order by name, the button counts both', names()[0] === '1001' && $('#pzFb i').textContent === '2', names().slice(0, 3));
+check('every action is there', ['st_dups', 'st_pickNext', 'newOrder', 'st_add'].every(a => $(`#main [data-act="${a}"]`))); T(`render()`); check('the panel stays open after an update', !$('#pzF').hidden && $('#psCat').value === 'A'); sel('#psCat', ''); sel('#psSort', 'sold'); $('#pzFb').click(); check('back to the first block', rows() === G && $('#pzF').hidden);
+$('#pzFb').click(); $('#pzMoreF [data-act="psFilter"]').click(); check('a filter from the panel closes it and shows as the first chip', $('#pzF').hidden && /✕/.test($('#pzChips button').textContent) && $('#pzFb i').textContent === '1'); $('#pzChips button').click(); check('its cross goes back to all', rows() === G && !/✕/.test($('#pzChips').textContent));
+check('totals in one line, folded', !$('#pzSum').open && /საწყობი/.test($('#pzSum summary').textContent) && all('#pzSum .kpi').length === 4);
+const im = $('.pzI img'); im.dispatchEvent(new w.Event('error')); check('a picture that fails shows the initials', all('.pzI .ph').length > 0 && !im.isConnected);
+check('the list shows names, pictures, stock and prices', all('.pzI img').length > 0 && /Item 0/.test($('.pzR').textContent) && /30/.test($('.pzP').textContent) && [...$('.pzR').querySelectorAll('.pzQ')].map(x => x.textContent).join() === '10,1');
 const pos = e => w.getComputedStyle(e).position; const small = () => { const d = w.document.createElement('button'); d.className = 'btn sm ghost'; $('#main').append(d); const p = pos(d); d.remove(); return p; };
 check('small buttons stay in their place', !['fixed', 'absolute'].includes(small()) && all('#main .btn').every(e => !['fixed', 'absolute'].includes(pos(e))), small());
 const txt = () => $('#main').innerHTML; check('no Optimo on the products page', !/optimo(?!\.ge)|ოპტიმო/i.test(txt().replace(/cdn\.optimo\.ge/g, ''))); T(`S.prod.view='sales';render()`); check('nor on sales by month', !/optimo|ოპტიმო/i.test(txt())); T(`S.prod.view='stock';render()`);
