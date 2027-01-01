@@ -3379,6 +3379,49 @@ input[type="date"].input{position:relative}
   .modal input[type="date"].input,.oForm input[type="date"].input,#main .fg input[type="date"].input{padding:0 27px 0 9px!important;background-size:16px!important;background-position:right 8px center!important}
 }
 @media (prefers-reduced-motion:reduce){.modal *,.mx{transition:none!important}}
+/* Products: totals in one line, search that stays in reach, and the two counts in columns. Every class starts with pz and is used nowhere else. */
+.pzPage{--pzTop:0px;--pzBarH:60px;max-width:1080px}
+#main.anim .pzPage{animation:none}
+.pzPage>.stack{margin-bottom:10px}.pzArr{width:100%}
+.pzSum{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:4px}
+.pzSum>summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 20px;gap:6px;align-items:center;padding:9px 12px 9px 16px;cursor:pointer;list-style:none}.pzSum summary::-webkit-details-marker{display:none}
+.pzSum>summary>span{display:flex;flex-direction:column;min-width:0}.pzSum>summary small{font-size:12px;color:var(--muted);white-space:nowrap}.pzSum>summary b{font-size:17px;font-weight:700;line-height:1.3}
+.pzSum>summary svg{color:var(--muted);transition:transform .18s}.pzSum[open]>summary svg{transform:rotate(180deg)}
+#main .pzSum .kpis{border:0!important;box-shadow:none!important;background:none!important;margin:0!important;padding:0 10px 10px!important}
+.pzBoxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 16px;padding:0 16px 8px;align-items:start}
+.pzBox{border-top:1px solid var(--line);min-width:0}.pzBox>summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:46px;cursor:pointer;list-style:none;font-size:14px}.pzBox>summary span{font-weight:700;color:var(--ink-2);white-space:nowrap;flex:none}
+.pzBox p{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.pzBar{position:sticky;top:var(--pzTop);z-index:8;display:flex;gap:8px;padding:8px 0;background:var(--bg)}
+.pzS{position:relative;flex:1;min-width:0;display:flex;align-items:center}.pzS>svg{position:absolute;left:14px;color:var(--muted);pointer-events:none}
+.pzS>input{width:100%;height:48px;padding:0 46px 0 43px;border:1px solid var(--line-2);border-radius:15px;background:var(--surface);color:var(--ink);font-size:16px;outline:0;-webkit-appearance:none;appearance:none}.pzS>input:focus{border-color:var(--iris);box-shadow:0 0 0 3px color-mix(in srgb,var(--iris) 18%,transparent)}
+#pzX{position:absolute;right:2px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer}#pzX[hidden]{display:none}
+.pzIc{position:relative;flex:none;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:15px;background:var(--surface);color:var(--ink);cursor:pointer}
+.pzIc.add{background:var(--iris);border-color:var(--iris);color:#fff}.pzIc[aria-expanded="true"],.pzIc.on{border-color:var(--iris);color:var(--iris)}
+.pzIc i{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--iris);color:#fff;font:700 11px/18px var(--f-ui);text-align:center}.pzIc i:empty{display:none}
+.pzF{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin:2px 0 8px;display:grid;gap:14px}.pzF[hidden]{display:none}
+.pzSel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pzSel span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}#main .pzSel select.input{width:100%;height:46px!important;min-height:46px!important;border-radius:13px;text-overflow:ellipsis}
+.pzWrap{display:flex;flex-wrap:wrap;gap:8px}.pzWrap:empty{display:none}.pzDo{border-top:1px solid var(--line);padding-top:14px}#main .pzDo .btn{min-height:42px!important}
+.pzChips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}.pzChips::-webkit-scrollbar{display:none}
+.pzC{flex:none;display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:20px;background:var(--surface);color:var(--ink-2);font:600 13.5px/1 var(--f-ui);white-space:nowrap;cursor:pointer}.pzC b{font-weight:600;color:var(--muted)}.pzC i{font-style:normal;font-size:12px}
+.pzC[aria-pressed="true"]{background:var(--acc-bg);border-color:var(--iris);color:var(--iris)}.pzC[aria-pressed="true"] b{color:inherit}
+.pzHd{position:sticky;top:calc(var(--pzTop) + var(--pzBarH) - 1px);z-index:7;display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;gap:6px;align-items:center;padding:6px 12px 7px;background:var(--bg);font-size:12px;font-weight:600;color:var(--muted)}.pzHd>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pzQh{text-align:center}
+#pzList{min-height:calc(100dvh - var(--pzTop) - 150px)}
+.pzG{background:var(--surface);border:solid var(--line);border-width:0 1px}.pzG:first-child{border-top-width:1px;border-radius:18px 18px 0 0}.pzG:last-child{border-bottom-width:1px;border-radius:0 0 18px 18px}.pzG:only-child{border-radius:18px}
+.pzR{display:grid;grid-template-columns:54px minmax(0,1fr) 54px 54px;grid-template-areas:"i n q w" "i p q w";grid-template-rows:auto auto;align-content:center;gap:3px 6px;width:100%;min-height:78px;padding:11px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pzG:first-child>.pzR:first-child{border-top:0}.pzR.dim{opacity:.55}
+.pzI{grid-area:i;align-self:center;width:54px;height:54px;border-radius:13px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center}.pzI img{width:100%;height:100%;object-fit:cover}.pzI .ph{font-size:13px;font-weight:700;color:var(--muted)}
+.pzN{grid-area:n;align-self:end;min-width:0;padding-left:5px}.pzN b{font-size:14.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.pzN small{display:none}
+.pzP{grid-area:p;align-self:start;min-width:0;padding-left:5px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;font-size:13px}.pzP b{font-size:15px;font-weight:700}.pzP s{color:var(--muted);font-size:12.5px}.pzP em{font-style:normal;font-weight:600;color:var(--c-no)}.pzP small{font-size:12.5px;color:var(--muted)}.pzP small.low{color:var(--c-cod)}
+.pzP i{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}.pzP .bad{color:var(--c-no)}.pzP .low{color:var(--c-new)}.pzP .way{color:var(--c-ready)}
+.pzQ{grid-area:q;align-self:center;justify-self:center;min-width:46px;height:40px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:700;background:var(--surface-2)}.pzQ.wh{grid-area:w;background:none;font-weight:600;color:var(--ink-2)}
+.pzQ.ok{background:var(--c-done-bg);color:var(--c-done)}.pzQ.low{background:var(--c-new-bg);color:var(--c-new)}.pzQ.bad{background:var(--c-no-bg);color:var(--c-no)}.pzQ.zero{color:var(--muted);opacity:.6}
+.pzNone{display:grid;justify-items:center;gap:12px;padding:42px 16px;text-align:center;color:var(--ink-2)}
+@media (hover:hover){.pzR:hover{background:var(--surface-2)}.pzIc:hover,.pzC:hover{border-color:var(--iris)}}
+.pzR:focus-visible,.pzC:focus-visible,.pzIc:focus-visible,.pzSum>summary:focus-visible{outline:2px solid var(--iris);outline-offset:-2px}
+@media (min-width:861px){
+ .pzR{grid-template-columns:54px minmax(0,1fr) 270px 76px 76px;grid-template-areas:"i n p q w";grid-template-rows:auto;min-height:72px;gap:0 12px;padding:9px 14px}.pzN,.pzP{align-self:center}.pzN small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pzHd{grid-template-columns:minmax(0,1fr) 76px 76px;gap:12px;padding-inline:14px}.pzSum>summary{padding-inline:20px 16px}
+}
 /* No zooming anywhere: a finger only scrolls, and no field is under 16px (the iPhone zooms into smaller ones and stays zoomed). Keep this block last. */
 html,body,body *{touch-action:pan-x pan-y}
 @media (max-width:1100px),(pointer:coarse){
@@ -3435,7 +3478,7 @@ html,body,body *{touch-action:pan-x pan-y}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2027-01-01-nozoom"></script>
+<script src="push/rules.js?v=2027-01-01-products"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -4795,22 +4838,33 @@ function psMore(){const el=$('#psMore'),R=vStock.rest;if(!el||!R)return;const n=
   const m=Math.min(R.total,n+PGRP());S.prod.sn=m;if(m>=R.total)return el.remove();el.dataset.n=m;el.querySelector('button').textContent='კიდევ · '+(R.total-m)}
 let psIO=null;function psWatch(){if(psIO){psIO.disconnect();psIO=null}const el=$('#psMore');if(!el||!('IntersectionObserver' in window))return;
   const io=psIO=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;psMore();io.unobserve(el);if(el.isConnected)io.observe(el)},{rootMargin:'900px 0px'});io.observe(el)}
+// Search, filters and order redraw only the list. The search box itself is never rebuilt, so the page does not jump and the phone keyboard stays open.
+function pzDraw(){const R=vStock.draw,box=$('#pzList');if(!R||!box)return render();S.prod.sn=0;const o=R();box.innerHTML=o.list;wireActs(box);
+  const ch=$('#pzChips'),sl=ch.scrollLeft;ch.innerHTML=o.chips;ch.scrollLeft=sl;wireActs(ch);$('#pzMoreF').innerHTML=o.more;wireActs($('#pzMoreF'));$('#pzCount').textContent=o.count;
+  const fb=$('#pzFb');fb.classList.toggle('on',!!o.on);fb.querySelector('i').textContent=o.on||'';$('#pzX').hidden=!S.prod.sq;
+  // deep in the list: go back to its start, right under the search box
+  const top=ch.getBoundingClientRect().top+scrollY-$('.pzBar').offsetHeight-pzHead();if(scrollY>top)scrollTo(0,Math.max(0,top));psWatch()}
+function pzHead(){const t=$('.topbar');return t&&getComputedStyle(t).position==='sticky'&&getComputedStyle(t).display!=='none'?t.offsetHeight:0}
+function pzBind(){const q=$('#psQ');if(!q)return;const fit=()=>{const p=$('.pzPage');if(p){p.style.setProperty('--pzTop',pzHead()+'px');p.style.setProperty('--pzBarH',$('.pzBar').offsetHeight+'px')}};fit();
+  if(!pzBind.on){pzBind.on=true;addEventListener('resize',()=>{if($('.pzPage'))pzBind.fit()})}pzBind.fit=fit;
+  let t;q.oninput=()=>{clearTimeout(t);$('#pzX').hidden=!q.value;t=setTimeout(()=>{if(!q.isConnected)return;S.prod.sq=q.value;pzDraw()},140)};q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();q.blur()}};
+  $('#psCat').onchange=e=>{S.prod.scat=e.target.value;pzDraw()};$('#psSort').onchange=e=>{S.prod.ssort=e.target.value;pzDraw()};
+  const d=$('#pzSum');if(d)d.ontoggle=()=>{S.prod.sumOpen=d.open};psWatch()}
 function vStock(){
   const M=opModel();
-  const head=(sub)=>`<div class="pagehead"><div><div class="eyebrow">Products · პროდუქცია</div><h1>პროდუქცია</h1><p>${sub}</p></div><div class="actions"><button class="btn" data-act="newOrder">+ Import order</button></div></div>${prodTabs()}`;
+  const head=(sub)=>`<div class="pagehead"><div><div class="eyebrow">Products · პროდუქცია</div><h1>პროდუქცია</h1>${sub?`<p>${sub}</p>`:''}</div></div>${prodTabs()}`;
   if(!M||!M.D.stock)return loadingOr(head('Every product with its picture, stock, price and profit. The register sells exactly what is here.')+`<div class="panel empty"><b>პროდუქციის სია ჯერ ცარიელია</b></div>`);
-  const {rows,inc}=stockRows(M);const P=S.prod;const sf=P.sf||'all';const st=M.D.stock;
+  const {inc}=stockRows(M);const P=S.prod;
   const incLand=inc.reduce((a,s)=>a+s.land,0),incQty=inc.reduce((a,s)=>a+(+s.qty||0),0);
-  const per=M.sel?dLabel(M.sel.from)+' – '+dLabel(M.sel.to):'';
   const items=new Map(M.items.map(x=>[String(x.b),x]));
   const arr=arrivedToStock();
-  const incP=`<div class="panel"><div class="row" style="flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">გზაში</h2><p class="sub" style="margin:2px 0 0">${inc.length?fmt(incQty)+' pieces · '+gel(incLand)+' landed cost · '+gel(incLand*MARKUP)+' to sell at 300%, not in stock yet.':'Nothing on the way.'}</p></div><span class="spacer"></span><button class="btn sm" data-go="imports">ყველა იმპორტი</button></div>
-   ${arr.length?`<div class="stack mt" style="gap:6px">${arr.map(x=>`<button class="btn amber" data-act="st_stockShip" data-id="${esc(x.id)}">${svg('M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',18)} Put in stock · ${esc(x.forwarder||'shipment')} · arrived ${esc(x.arrivedAt||'')}</button>`).join('')}</div>`:''}
+  const pzBox=(id,t,n,body)=>`<details class="pzBox" id="${id}"><summary><b>${t}</b><span class="num">${n}</span></summary>${body}</details>`;
+  const incP=pzBox('pzInc','გზაში',fmt(incQty)+' ც',`<p>${inc.length?gel(incLand)+' ჩამოსვლის ფასით · გაიყიდება '+gel(incLand*MARKUP)+'-ად (300%). მარაგში ჯერ არ ითვლება.':'გზაში არაფერია.'} <button class="btn sm" data-go="imports">ყველა იმპორტი</button></p>
    ${inc.length?(()=>{const groups=new Map();inc.forEach(s=>{const k=s.shipId||s.orderId;const g=groups.get(k)||(groups.set(k,{k,ship:s.shipId,order:s.orderId,date:s.date,status:s.status,arrivedAt:s.arrivedAt,rows:[]}),groups.get(k));g.rows.push(s)});
-     return `<div class="inway mt">${[...groups.values()].map(g=>`<div class="inwg"><div class="inwh" ${g.ship?`data-ship="${g.ship}"`:`data-order="${g.order}"`}><span class="chip ${g.status==='arrived'?'good':g.status==='order'?'':'warn'}">${g.status==='arrived'?'arrived '+esc(g.arrivedAt):g.status==='order'?'ordered':esc(stLabel(g.status))}</span><span class="muted small">${esc(g.date||'')}</span><span class="spacer"></span><b class="num">${fmt(g.rows.reduce((a,s)=>a+(+s.qty||0),0))} pcs</b></div>
-      ${g.rows.map(s=>{const it=s.sku&&S.catalog.get(String(s.sku));return `<div class="inwr"><span class="nm" title="${esc(s.item)}">${it?esc(it.n):esc(s.item)}</span>${it?'':'<span class="chip warn">new</span>'}<b class="num">+${fmt(s.qty||0)}</b><span class="num muted">${s.qty?gel(s.land/s.qty,2):gel(s.land)}</span></div>`}).join('')}</div>`).join('')}</div>`})():''}</div>`;
+     return `<div class="inway mt">${[...groups.values()].map(g=>`<div class="inwg"><div class="inwh" ${g.ship?`data-ship="${g.ship}"`:`data-order="${g.order}"`}><span class="chip ${g.status==='arrived'?'good':g.status==='order'?'':'warn'}">${g.status==='arrived'?'ჩამოვიდა '+esc(g.arrivedAt):g.status==='order'?'შეკვეთილი':esc(stLabel(g.status))}</span><span class="muted small">${esc(g.date||'')}</span><span class="spacer"></span><b class="num">${fmt(g.rows.reduce((a,s)=>a+(+s.qty||0),0))} ც</b></div>
+      ${g.rows.map(s=>{const it=s.sku&&S.catalog.get(String(s.sku));return `<div class="inwr"><span class="nm" title="${esc(s.item)}">${it?esc(it.n):esc(s.item)}</span>${it?'':'<span class="chip warn">ახალი</span>'}<b class="num">+${fmt(s.qty||0)}</b><span class="num muted">${s.qty?gel(s.land/s.qty,2):gel(s.land)}</span></div>`}).join('')}</div>`).join('')}</div>`})():''}`);
   const un=unlistedImports();
-  const unP=un.length?`<div class="panel"><h2>გადახდილი იმპორტი, სია აკლია</h2><p class="sub">${gel(un.reduce((a,t)=>a+t.gel,0))} paid in the last 45 days with no item list. Tap Add items and write what was in the order.</p><div class="flow">${un.map(t=>`<div class="ln"><span class="k"><b>${esc(t.vendor||'Import')}</b><div class="small muted">${esc(t.date)}${usdOfTx(t)?' · $'+fmt(usdOfTx(t),2):''}</div></span><span class="v"><span class="num">${gel(t.gel)}</span> <button class="btn sm" data-act="shipFromTx" data-id="${esc(t.id)}">სიის დამატება</button></span></div>`).join('')}</div></div>`:'';
+  const unP=un.length?pzBox('pzUn','გადახდილი იმპორტი, სია აკლია',un.length,`<p>ბოლო 45 დღეში გადახდილი ${gel(un.reduce((a,t)=>a+t.gel,0))}, პროდუქტების სიის გარეშე.</p><div class="flow">${un.map(t=>`<div class="ln"><span class="k"><b>${esc(t.vendor||'იმპორტი')}</b><div class="small muted">${esc(t.date)}${usdOfTx(t)?' · $'+fmt(usdOfTx(t),2):''}</div></span><span class="v"><span class="num">${gel(t.gel)}</span> <button class="btn sm" data-act="shipFromTx" data-id="${esc(t.id)}">სიის დამატება</button></span></div>`).join('')}</div>`):'';
   // the product list is the shared catalog: what the register sells, with Optimo's sold/profit figures joined by barcode
   const byInc=new Map([...incBy()].map(([b,o])=>[b,o.q]));
   const mgOf=x=>{const price=(+x.sale>0&&+x.sale<+x.price?+x.sale:+x.price)/(x.vat==='ჩვეულებრივი'?1.18:1);return price>0&&+x.cost>0?(price-x.cost)/price:null};
@@ -4819,41 +4873,56 @@ function vStock(){
   const totStore=vis.reduce((a,x)=>a+x.sp.st,0),totWh=vis.reduce((a,x)=>a+x.sp.wh,0);
   const valStore=vis.reduce((a,x)=>a+x.sp.st*(+x.cost||0),0),valWh=vis.reduce((a,x)=>a+x.sp.wh*(+x.cost||0),0);
   const shelf=vis.reduce((a,x)=>a+Math.max(0,x.lq+whQ(x))*(x.sale>0&&x.sale<x.price?+x.sale:+x.price||0),0);
-  const noCost=vis.filter(x=>x.sp.av>0&&!(+x.cost)).length;
   const incSell=sellTotals(incoming().map(r=>({...lineSell({sku:r.sku,unit:r.qty?r.land/r.qty:0}),q:+r.qty||0,land:+r.land||0}))).v;
   const kpis=`<div class="kpis stock4">
    <div class="kpi"><div class="lbl">მაღაზიაში</div><div class="val num">${cu(valStore)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totStore)}</b> ც · თვითღირ.</div></div>
    <div class="kpi"><div class="lbl">საწყობში</div><div class="val num">${cu(valWh)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totWh)}</b> ც · თვითღირ.</div></div>
    <div class="kpi"><div class="lbl">გზაში</div><div class="val num">${cu(incLand)}<small>₾</small></div><div class="delta"><b class="num">${fmt(incQty)}</b> ც · გაიყიდება <b class="num">${cu(incSell)}</b></div></div>
    <div class="kpi sum"><div class="lbl">სულ მარაგი</div><div class="val num">${cu(valStore+valWh+incLand)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totStore+totWh+incQty)}</b> ც · გასაყიდად <b class="num">${cu(shelf+incSell)}</b></div></div></div>`;
-  const q=(P.sq||'').toLowerCase();
   const cats=[...new Set(all.map(x=>x.cat||'სხვადასხვა'))].sort();
-  const test=(x,k)=>k==='all'?!x.hidden:k==='in'?x.lq>0&&!x.hidden:k==='way'?x.inc>0:k==='out'?x.lq===0&&!x.inc&&!x.hidden:k==='neg'?x.lq<0:k==='nocost'?!x.hidden&&(x.lq>0||whPos(x)>0)&&!(+x.cost>0):k==='noimg'?!x.img&&!x.hidden:k==='sale'?x.sale>0&&x.sale<x.price:k==='noprice'?!(+x.price>0)&&!x.hidden:k==='new'?!!x.fromOrder:k==='hidden'?!!x.hidden:true;
-  const cnt=k=>all.filter(x=>test(x,k)).length;
-  const fl=all.filter(x=>(!q||x.n.toLowerCase().includes(q)||String(x.b).includes(q))&&(!P.scat||(x.cat||'სხვადასხვა')===P.scat)&&test(x,sf));
-  const sort=P.ssort||'sold';const val=x=>sort==='n'?x.n:sort==='sold'?(x.sold||0):sort==='sv'?x.sv:sort==='price'?(+x.price||0):sort==='mg'?(x.mg??-9):sort==='q'?x.lq+whQ(x):sort==='profit'?x.profit:0;
-  fl.sort((a,b)=>{const x=val(a),y=val(b);return typeof x==='string'?x.localeCompare(y):y-x});
-  const PG=PGRP();const n0=Math.min(fl.length,Math.max(PG,P.sn||0));const shown=fl.slice(0,PG);
-  const noImg=cnt('noimg');
-  const card=x=>{const onSale=x.sale>0&&x.sale<x.price;const wh=whQ(x);const noPrice=!(+x.price>0);
-    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img?`<img src="${esc(x.img)}" alt="" width="56" height="56" loading="lazy" decoding="async" data-ph="${esc(posInitials(x.n))}" onerror="imgGone(this)">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
-    return `<button class="pcard ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="pi">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}<span class="pq ${x.lq<0?'neg':x.lq===0?'zero':''}" title="In the store">${x.lq}</span>${x.inc?`<span class="pinc" title="On the way">+${fmt(x.inc)}</span>`:''}${!x.img?'<span class="pnoimg">no picture</span>':''}${x.fromOrder&&noPrice?'<span class="pnew">new</span>':''}</span>
-    <span class="pt"><b class="pn">${esc(x.n)}</b><span class="prow"><span class="pp num">${noPrice?'<em class="np">no price</em>':onSale?`<s>${gel(x.price)}</s> <em>${gel(x.sale)}</em>`:gel(x.price)}</span>${x.mg!=null&&!noPrice?`<span class="pmg num ${x.mg<0.25?'low':''}" title="მიმდინარე ფასი და კატალოგის თვითღირებულება · საკომისიოს გარეშე">${Math.round(x.mg*100)}%</span>`:''}</span>
-    <span class="pst"><span class="${x.lq<0?'neg':x.lq===0?'zero':''}"><i>store</i><b>${x.lq}</b></span><span class="${wh?'':'zero'}"><i>wh</i><b>${wh}</b></span>${x.inc?`<span class="inc"><i>way</i><b>+${fmt(x.inc)}</b></span>`:''}</span>
-    <span class="pcode num">${esc(x.b)}${x.cost?` · cost ${gel(x.cost,x.cost<20?2:0)}`:''}</span></span></button>`};
-  // the rest of the list: cards of PG rows, the next one added when the end comes near (bindView → psWatch)
-  const grp=i=>`<div class="panel pprod pgrp novbox"><div class="plist pgl">${fl.slice(i,i+PG).map(card).join('')}</div></div>`;
-  vStock.rest={total:fl.length,grp};let rest='';for(let i=PG;i<n0;i+=PG)rest+=grp(i);
-  const shownN=Math.min(fl.length,Math.ceil(n0/PG)*PG);const more=shownN<fl.length?`<div class="pgMore" id="psMore" data-n="${shownN}"><button class="btn" data-act="psMore">კიდევ · ${fl.length-shownN}</button></div>`:'';
-  const main=`<div class="panel pprod pgrp novbox"><div class="ptop"><div><h2>პროდუქცია <span class="ooN">${fl.length}</span></h2></div><div class="actions"><button class="btn sm primary" data-act="st_add">+ დამატება</button></div></div>
-   <div class="ptools"><input class="input grow" id="psQ" placeholder="ძებნა: სახელი ან კოდი…" value="${esc(P.sq||'')}">
-    <select class="input" id="psCat" aria-label="კატეგორია"><option value="">ყველა კატეგორია</option>${cats.map(c=>`<option ${P.scat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
-    <select class="input" id="psSort" aria-label="Sort"><option value="sold" ${sort==='sold'?'selected':''}>ყველაზე გაყიდვადი</option><option value="n" ${sort==='n'?'selected':''}>სახელი</option><option value="sv" ${sort==='sv'?'selected':''}>მარაგის ღირებულება</option><option value="q" ${sort==='q'?'selected':''}>რაოდენობა</option><option value="price" ${sort==='price'?'selected':''}>ფასი</option><option value="mg" ${sort==='mg'?'selected':''}>მარჟა</option><option value="profit" ${sort==='profit'?'selected':''}>მოგება</option></select></div>
-   <div class="pfilters"><div class="pills" role="group" aria-label="Show">${[['all','ყველა',cnt('all')],['in','მარაგში',cnt('in')],['out','ამოწურული',cnt('out')],['neg','მინუსში',cnt('neg')],['way','გზაში',cnt('way')],['sale','ფასდაკლება',cnt('sale')],['nocost','უთვითღირ.',cnt('nocost')],['noprice','უფასო',cnt('noprice')],['new','ახალი',cnt('new')],['noimg','უსურათო',noImg],['hidden','დამალული',cnt('hidden')]].filter(([k,,n])=>k==='all'||n).map(([k,t,n])=>`<button data-act="psFilter" data-v="${k}" aria-pressed="${sf===k}" class="${(k==='neg'&&n)||(k==='nocost'||k==='noprice'&&n)?'warn':''}">${t}<b>${n}</b></button>`).join('')}</div>
-    <div class="ptoolsb">${noImg?`<button class="btn sm" data-act="st_pickNext">სურათები · ${noImg}</button>`:''}<button class="btn sm ghost" data-act="st_dups">დუბლიკატები</button></div></div>
-   ${all.length?(shown.length?`<div class="plist pgl">${shown.map(card).join('')}</div>`:'<div class="empty"><b>Nothing matches</b></div>')
-   :`<div class="empty"><b>პროდუქციის სია ჯერ ცარიელია</b></div>`}</div>`;
-  return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}${rest}${more}</div><div class="stack">${incP}${negPanel(all)}${unP}</div></div>`);
+  const few=x=>{const t=x.lq+whQ(x);return !x.mto&&t>0&&t<=(x.min>0?+x.min:2)};
+  const test=(x,k)=>k==='all'?!x.hidden:k==='in'?x.lq>0&&!x.hidden:k==='way'?x.inc>0:k==='out'?x.lq===0&&!x.inc&&!x.hidden:k==='neg'?x.lq<0:k==='few'?few(x)&&!x.hidden:k==='nocost'?!x.hidden&&(x.lq>0||whPos(x)>0)&&!(+x.cost>0):k==='noimg'?!x.img&&!x.hidden:k==='sale'?x.sale>0&&x.sale<x.price:k==='noprice'?!(+x.price>0)&&!x.hidden:k==='new'?!!x.fromOrder:k==='hidden'?!!x.hidden:true;
+  const cnt=k=>all.filter(x=>test(x,k)).length;const N=Object.fromEntries(['all','in','out','few','neg','way','sale','nocost','noprice','new','noimg','hidden'].map(k=>[k,cnt(k)]));
+  const NM={all:'ყველა',in:'მარაგში',out:'ამოწურული',few:'იწურება',neg:'მინუსში',way:'გზაში',sale:'ფასდაკლება',nocost:'თვითღირებულება აკლია',noprice:'ფასი აკლია',new:'ახალი',noimg:'სურათი აკლია',hidden:'დამალული'};const QUICK=['all','in','out'];
+  const fb=(k,x)=>`<button class="pzC" data-act="psFilter" data-v="${x?'all':k}" aria-pressed="${(P.sf||'all')===k}">${NM[k]} <b class="num">${N[k]}</b>${x?'<i aria-hidden="true">✕</i>':''}</button>`;
+  const SORT=[['sold','ყველაზე გაყიდვადი'],['n','სახელი'],['q','რაოდენობა'],['price','ფასი'],['sv','მარაგის ღირებულება'],['mg','მარჟა'],['profit','მოგება']];
+  const PG=PGRP();
+  const row=x=>{const onSale=x.sale>0&&x.sale<x.price,wh=whQ(x),noPrice=!(+x.price>0),t=x.lq+wh;
+    const tag=x.hidden?['off','დამალული']:x.lq<0?['bad','მინუსში']:x.mto?['off','შეკვეთით']:x.lq===0&&wh>0?['low','საწყობშია']:t<=0?['bad','ამოწურულია']:few(x)?['low','იწურება']:null;
+    const c=x.mto?'':x.lq<=0?'bad':few(x)?'low':'ok';
+    return `<button class="pzR ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="pzI">${x.img?`<img src="${esc(x.img)}" alt="" width="54" height="54" loading="lazy" decoding="async" data-ph="${esc(posInitials(x.n))}" onerror="imgGone(this)">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span>
+    <span class="pzN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span>
+    <span class="pzP">${noPrice?'<em>ფასი არა</em>':`<b class="num">${gel(onSale?x.sale:x.price)}</b>${onSale?`<s class="num">${gel(x.price)}</s>`:''}`}${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}${tag?`<i class="${tag[0]}">${tag[1]}</i>`:''}${x.inc?`<i class="way">გზაში +${fmt(x.inc)}</i>`:''}</span>
+    <span class="pzQ num ${c}" aria-label="მაღაზიაში ${x.lq}">${x.lq}</span><span class="pzQ wh num ${wh>0?'':wh<0?'bad':'zero'}" aria-label="საწყობში ${wh}">${wh}</span></button>`};
+  vStock.draw=()=>{const sf=P.sf||'all',phrase=(P.sq||'').trim().toLowerCase(),words=phrase.split(/\s+/).filter(Boolean),low=x=>[String(x.n||'').toLowerCase(),String(x.b).toLowerCase()];
+    // what was typed, as it was typed; when no product has that, the same words in any order
+    let found=phrase?all.filter(x=>low(x).some(v=>v.includes(phrase))):all;if(!found.length&&words.length>1)found=all.filter(x=>words.every(w=>low(x)[0].includes(w)));const fl=found.filter(x=>(!P.scat||(x.cat||'სხვადასხვა')===P.scat)&&test(x,sf));
+    const sort=P.ssort||'sold';const val=x=>sort==='n'?String(x.n):sort==='sold'?(x.sold||0):sort==='sv'?x.sv:sort==='price'?(+x.price||0):sort==='mg'?(x.mg??-9):sort==='q'?x.lq+whQ(x):sort==='profit'?x.profit:0;
+    fl.sort((a,b)=>{const x=val(a),y=val(b);return typeof x==='string'?x.localeCompare(y):y-x});
+    // blocks of PG rows: the next one is added when the end comes near (psWatch)
+    const grp=i=>`<div class="pzG">${fl.slice(i,i+PG).map(row).join('')}</div>`;vStock.rest={total:fl.length,grp};
+    const n0=Math.min(fl.length,Math.max(PG,P.sn||0));let list='';for(let i=0;i<n0;i+=PG)list+=grp(i);
+    const shownN=Math.min(fl.length,Math.ceil(n0/PG)*PG);if(shownN<fl.length)list+=`<div class="pgMore" id="psMore" data-n="${shownN}"><button class="btn" data-act="psMore">კიდევ · ${fl.length-shownN}</button></div>`;
+    const wide=words.length&&!fl.length?found.length:0;
+    if(!fl.length)list=`<div class="pzNone"><b>${all.length?'ვერაფერი მოიძებნა':'პროდუქციის სია ჯერ ცარიელია'}</b>${wide?`<button class="btn" data-act="pzWide">ყველა პროდუქტში: ${wide}</button>`:''}</div>`;
+    return {list,chips:(QUICK.includes(sf)?'':fb(sf,true))+QUICK.map(k=>fb(k)).join(''),more:Object.keys(NM).filter(k=>!QUICK.includes(k)&&N[k]).map(k=>fb(k)).join(''),count:fmt(fl.length)+' პროდუქტი'+(P.scat?' · '+P.scat:''),on:(QUICK.includes(sf)?0:1)+(P.scat?1:0)+(sort==='sold'?0:1)}};
+  const D=vStock.draw();
+  const cell=(t,n)=>`<span><small>${t}</small><b class="num">${n}</b></span>`;
+  const main=`<div class="pzPage">
+   ${arr.length?`<div class="stack">${arr.map(x=>`<button class="btn amber pzArr" data-act="st_stockShip" data-id="${esc(x.id)}">${svg('M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',18)} მარაგში მიღება · ${esc(x.forwarder||'ტვირთი')} · ჩამოვიდა ${esc(x.arrivedAt||'')}</button>`).join('')}</div>`:''}
+   <details class="pzSum" id="pzSum" ${P.sumOpen?'open':''}><summary>${cell('მაღაზია',fmt(totStore))}${cell('საწყობი',fmt(totWh))}${cell('გზაში',fmt(incQty))}${cell('სულ, ცალი',fmt(totStore+totWh+incQty))}${svg('M6 9l6 6 6-6',18)}</summary>${kpis}<div class="pzBoxes">${incP}${negPanel(all,pzBox)}${unP}</div></details>
+   <div class="pzBar"><label class="pzS">${svg('M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-4-4',20)}<input id="psQ" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="სახელი ან კოდი" aria-label="პროდუქტის ძებნა" value="${esc(P.sq||'')}"><button type="button" id="pzX" data-act="pzClear" aria-label="გასუფთავება" ${P.sq?'':'hidden'}>✕</button></label>
+    <button type="button" class="pzIc ${D.on?'on':''}" id="pzFb" data-act="pzFilters" aria-expanded="${!!P.fOpen}" aria-controls="pzF" aria-label="ფილტრი და დალაგება">${svg('M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',21)}<i>${D.on||''}</i></button>
+    <button type="button" class="pzIc add" data-act="st_add" aria-label="პროდუქტის დამატება">${svg('M12 5v14M5 12h14',21)}</button></div>
+   <div class="pzF" id="pzF" ${P.fOpen?'':'hidden'}>
+    <div class="pzSel"><label><span>კატეგორია</span><select class="input" id="psCat"><option value="">ყველა</option>${cats.map(c=>`<option ${P.scat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+     <label><span>დალაგება</span><select class="input" id="psSort">${SORT.map(([k,t])=>`<option value="${k}" ${(P.ssort||'sold')===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="pzWrap" id="pzMoreF" role="group" aria-label="სხვა ფილტრები">${D.more}</div>
+    <div class="pzWrap pzDo">${N.noimg?`<button class="btn" data-act="st_pickNext">სურათების დამატება · ${N.noimg}</button>`:''}<button class="btn" data-act="st_dups">დუბლიკატები</button><button class="btn" data-act="newOrder">+ იმპორტის შეკვეთა</button></div></div>
+   <div class="pzChips" id="pzChips" role="group" aria-label="მარაგი">${D.chips}</div>
+   <div class="pzHd"><span id="pzCount" aria-live="polite">${D.count}</span><span class="pzQh">მაღაზია</span><span class="pzQh">საწყობი</span></div>
+   <div id="pzList">${D.list}</div></div>`;
+  return loadingOr(head('')+main);
 }
 function prodTabs(){const v=S.prod.view||'stock';return `<div class="tabs" role="tablist" style="margin-bottom:16px"><button role="tab" aria-selected="${v==='stock'}" data-act="prodView" data-v="stock">Stock, prices &amp; costs</button><button role="tab" aria-selected="${v==='sales'}" data-act="prodView" data-v="sales">Sales by month</button></div>`}
 function vProdSales(){
@@ -7417,7 +7486,7 @@ function prodView(b){
    <div class="pvHd"><span class="pvImg">${img}</span><div><h3>${esc(x.n)}</h3><div class="ovMeta">${esc(x.cat||'სხვადასხვა')} · <span class="num">${esc(x.b)}</span></div></div></div>
    <div class="pvPrice"><b class="num">${price?gel(price):'ფასი არ აქვს'}</b>${onSale?`<s class="num">${gel(x.price)}</s><span class="opill pay-no">ფასდაკლება</span>`:''}${x.hidden?'<span class="opill st-new">სალაროში დამალული</span>':''}</div>
    <div class="pvStock"><div class="${lq<0?'neg':lq===0?'zero':''}"><small>მაღაზიაში</small><b class="num">${lq}</b></div><div class="${wh?'':'zero'}"><small>საწყობში</small><b class="num">${wh}</b></div>${inc?`<div class="inc"><small>გზაში${eta?' · ~'+esc(shortD(eta.d)):''}</small><b class="num">+${fmt(inc)}</b></div>`:''}<div class="tot ${low?'low':''} ${av<0?'neg':''}"><small>${av<0?'ზედმეტად გაყიდული':'გასაყიდად'}</small><b class="num">${av}</b></div></div>
-   <div class="ovItems"><div><span>თვითღირებულება</span><b class="num">${cost?gel(cost,cost<20?2:0):'—'}</b></div><div><span>მოგება ერთზე</span><b class="num ${mg!=null&&mg<.25?'neg':''}">${mg!=null?gel(Math.round(net-cost))+' · '+Math.round(mg*100)+'%':'—'}</b></div>${x.sold?`<div><span>წელს გაყიდული</span><b class="num">${fmt(x.sold)} ც</b></div>`:''}${m&&m.sq?`<div><span>Optimo პერიოდში</span><b class="num">${fmt(m.sq)} ც · ${gel(Math.round(m.profit))} მოგება</b></div>`:''}</div>
+   <div class="ovItems"><div><span>თვითღირებულება</span><b class="num">${cost?gel(cost,cost<20?2:0):'—'}</b></div><div><span>მოგება ერთზე</span><b class="num ${mg!=null&&mg<.25?'neg':''}">${mg!=null?gel(Math.round(net-cost))+' · '+Math.round(mg*100)+'%':'—'}</b></div>${x.sold?`<div><span>წელს გაყიდული</span><b class="num">${fmt(x.sold)} ც</b></div>`:''}${m&&m.sq?`<div><span>არჩეულ პერიოდში</span><b class="num">${fmt(m.sq)} ც · ${gel(Math.round(m.profit))} მოგება</b></div>`:''}</div>
    ${x.storeNote?`<div class="ovNote">${esc(x.storeNote)}</div>`:''}
    <div class="ovFt"><button class="btn" data-act="st_editF" data-b="${esc(x.b)}">${ico('edit',16)} რედაქტირება</button><button class="btn" data-close>დახურვა</button></div></div>`);
 }
@@ -8257,9 +8326,9 @@ async function mergeGroup(gi,codes){
 }
 
 /* ---------- below zero ---------- */
-function negPanel(all){
+function negPanel(all,box){
   const neg=all.filter(x=>x.lq<0&&!x.hidden).sort((a,b)=>a.lq-b.lq);if(!neg.length)return '';
-  return `<div class="panel"><h2>Below zero</h2><p class="sub">${neg.length} product${neg.length===1?'':'s'} with a negative store count: more sold than was ever counted in. Fix the count, or delete the product if it is gone for good.</p><div class="flow">${neg.slice(0,30).map(x=>{const since=String(x.countedAt||'').slice(0,10);const days=since?Math.round((Date.now()-Date.parse(since))/864e5):null;return `<div class="ln"><span class="k row" style="gap:8px">${thumb(x,30)}<span><b>${esc(x.n)}</b><div class="small muted">${esc(x.b)} · ${since?'negative since '+esc(since)+(days?' · '+days+' d':''):'no count date'} · sold ${fmt(x.sold||0)} this year</div></span></span><span class="v" style="white-space:nowrap"><b class="num neg">${x.lq}</b> <button class="btn sm" data-act="st_zero" data-b="${esc(x.b)}" title="Set the store count to 0">→ 0</button> <button class="btn sm danger" data-act="st_del" data-b="${esc(x.b)}">წაშლა</button></span></div>`}).join('')}${neg.length>30?`<div class="muted small mt">and ${neg.length-30} more — use the “Below zero” filter</div>`:''}</div></div>`;
+  return box('pzNeg','მინუსში',neg.length,`<p>გაყიდულია იმაზე მეტი, ვიდრე ჩათვლილი იყო. გაასწორე რაოდენობა, ან წაშალე, თუ პროდუქტი აღარ იყიდება.</p><div class="flow">${neg.slice(0,30).map(x=>{const since=String(x.countedAt||'').slice(0,10);const days=since?Math.round((Date.now()-Date.parse(since))/864e5):null;return `<div class="ln"><span class="k row" style="gap:8px">${thumb(x,30)}<span><b>${esc(x.n)}</b><div class="small muted">${esc(x.b)} · ${since?'დათვლილია '+esc(since)+(days?' · '+days+' დღის წინ':''):'დათვლის თარიღი არ აქვს'} · წელს გაყიდული ${fmt(x.sold||0)}</div></span></span><span class="v" style="white-space:nowrap"><b class="num neg">${x.lq}</b> <button class="btn sm" data-act="st_zero" data-b="${esc(x.b)}" title="მაღაზიის ნაშთი გახდეს 0">→ 0</button> <button class="btn sm danger" data-act="st_del" data-b="${esc(x.b)}">წაშლა</button></span></div>`}).join('')}${neg.length>30?`<div class="muted small mt">კიდევ ${neg.length-30}: იხილე ფილტრი „მინუსში“</div>`:''}</div>`);
 }
 
 /* ---------- website stock ---------- */
@@ -8864,7 +8933,7 @@ function bindView(){
   hide();
   const on=(sel,ev,fn)=>{const el=$(sel);if(el)el.addEventListener(ev,fn)};
   const searchBox=(id,setter)=>{let t;on(id,'input',e=>{clearTimeout(t);t=setTimeout(()=>{setter(e.target.value);render();const x=$(id);x.focus();x.setSelectionRange(x.value.length,x.value.length)},250)})};
-  searchBox('#xQ',v=>S.filters.q=v);searchBox('#sQ',v=>S.salesQ=v);searchBox('#pQ',v=>S.prod.q=v);searchBox('#psQ',v=>{S.prod.sq=v;S.prod.sn=0});on('#psCat','change',e=>{S.prod.scat=e.target.value;S.prod.sn=0;render()});on('#psSort','change',e=>{S.prod.ssort=e.target.value;S.prod.sn=0;render()});psWatch();
+  searchBox('#xQ',v=>S.filters.q=v);searchBox('#sQ',v=>S.salesQ=v);searchBox('#pQ',v=>S.prod.q=v);pzBind();
   document.querySelectorAll('th[data-psort]').forEach(th=>th.onclick=()=>{const k=th.dataset.psort;if(S.prod.ssort===k)S.prod.sdir*=-1;else{S.prod.ssort=k;S.prod.sdir=k==='n'?1:-1}render()});
   on('#xCat','change',e=>{S.filters.cat=e.target.value;render()});on('#xAcct','change',e=>{S.filters.acct=e.target.value;render()});on('#xAll','change',e=>{S.filters.all=e.target.checked;render()});
   document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>swapTheme(b.dataset.themeSet,b));
@@ -8962,7 +9031,10 @@ async function act(a,b){
   if(a==='range'){const p=b.dataset.p;const R={p};if(p==='custom'){const ms=rangeMonths();R.from=ms[0];R.to=ms[ms.length-1]}if(p==='month'&&S.view==='pl'){S.plMode='month'}return setRange(R)}
   if(a==='expMode'){S.filters.all=b.dataset.v==='1';S.animate=true;return render()}
   if(a==='prodView'){S.prod.sn=0;S.prod.view=b.dataset.v;S.animate=true;return render()}
-  if(a==='psFilter'){S.prod.sf=b.dataset.v;S.prod.sn=0;return render()}
+  if(a==='psFilter'){S.prod.sf=b.dataset.v;if(b.closest('#pzF')){S.prod.fOpen=false;$('#pzF').hidden=true;$('#pzFb').setAttribute('aria-expanded','false')}return pzDraw()}
+  if(a==='pzFilters'){const f=$('#pzF'),o=S.prod.fOpen=f.hidden;f.hidden=!o;b.setAttribute('aria-expanded',o);if(o){const top=f.getBoundingClientRect().top+scrollY-$('.pzBar').offsetHeight-pzHead();if(scrollY>top)scrollTo(0,Math.max(0,top))}return}
+  if(a==='pzClear'){const q=$('#psQ');q.value='';S.prod.sq='';pzDraw();return q.focus()}
+  if(a==='pzWide'){S.prod.sf='all';S.prod.scat='';$('#psCat').value='';return pzDraw()}
   if(a==='psMore')return psMore();
   if(a==='shipFromTx'){const t=S.tx.get(b.dataset.id);if(!t)return;const u=usdOfTx(t);return orderModal(null,{date:t.date,supplier:t.vendor||'',cur:'USD',fx:u?Math.round(t.gel/u*10000)/10000:fx(),linkTx:t.id,note:'Paid '+t.date+' · '+gel(t.gel,2)})}
   if(a==='recapMode')return openRecap(b.dataset.v,b.dataset.m||undefined);
@@ -9197,7 +9269,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // No zooming anywhere (his wish, Jan 1 2027): two fingers on a phone or tablet, and a pinch on a trackpad. Cmd/Ctrl +/- stays.
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
-const BUILD='2027-01-01-nozoom';
+const BUILD='2027-01-01-products';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

@@ -155,7 +155,10 @@ Light and dark share one palette, set at the top of the "Mars v18" block in `ind
 
 ## Products page, and the crash guard
 
-- The list comes in cards of 30 products; the next card is added while scrolling.
+- One screen (`vStock`, all classes start with `pz`): the four totals in one line, open on a tap (values, on the way, below zero, imports paid without a list); search, the filter button and + stay in reach while scrolling; then all / in stock / sold out; then the list with two columns, store and warehouse. Category, order, the other filters, missing pictures, duplicates and the import order are behind the filter button.
+- Row colours: green = on the shelf, amber = running out (store and warehouse together at the product's minimum, or 2 when it has none), rose = none or below zero. "საწყობშია" = none in the store, some in the warehouse.
+- Search, filters and order redraw only `#pzList` (`pzDraw`); the search box is never rebuilt while typing, so the page does not jump and the keyboard stays. What was typed is looked for as it is, in the name and the code; when nothing has it, the same words in any order.
+- The list comes in blocks of 30 products; the next block is added while scrolling.
 - On Dec 31 the summary page's style `.sm` (fixed, over the whole screen) also matched every small button, `.btn.sm`. Small buttons on products, expenses, profit and loss, store, tools and settings covered the page, and the products page showed one huge "↻ Optimo" button. The style is now `.smPage`. Don't give a page-level block a short class name that is already used as a modifier.
 - **Optimo** is under Settings (on a phone: Menu → Optimo): file upload, the monthly report, "↻ მარაგი და ფასები" (stock, prices and costs from the last stock list) and the comparison with the order sheet. The products page has none of it.
 - **Crash guard** (`Guard`): the open page and its stage (`render`, `painted`, `open 3 s`, `open 20 s`) are noted on the device and wiped on a normal close, hide or reload. If the note is still there at the next start, Mars opens on the home page, says which page and stage stopped, and stays in calm mode (no animations) until the next version.
