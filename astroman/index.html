@@ -2240,11 +2240,8 @@ html,body{overflow-x:clip;max-width:100%}
  .ptools{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.ptools #psQ{grid-column:1/-1}
  .pprod .ptop h2{font-size:15px}
 }
-/* Long lists on a phone: Safari on iPhone can leave one very tall card empty (120 products made a card of about 9,500 px).
-   So the list comes in cards of 30, each next one added while scrolling, with no fade-in and no clipped corners. */
-@media (max-width:860px){body[data-view="products"] #main{animation:none!important}body[data-view="products"] #main .panel,body[data-view="products"] #main .kpis,body[data-view="products"] #main .kpi{animation:none!important;transition:none!important;transform:none!important;box-shadow:none!important;background:var(--surface)!important}
- body[data-view="products"] #main .vbox::after{content:none!important}body[data-view="products"] #main .prS .zero{opacity:1;color:var(--muted)}body[data-view="products"] #main .pr2,body[data-view="products"] #main .pr2 *{transition:none!important}}
-.pstk{margin:0 0 10px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.pstk button{width:100%;min-height:48px;padding:0 16px;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}.pstk .ooN{margin-left:auto}
+/* The product list comes in cards of 30; the next one is added while scrolling. */
+#main.anim .panel.pgrp{animation:none}
 .plist.pgl{overflow:visible}.plist.pgl>.pr2:first-child{border-radius:18px 18px 0 0}.plist.pgl>.pr2:last-child{border-radius:0 0 18px 18px}.plist.pgl>.pr2:only-child{border-radius:18px}
 .pgMore{display:flex;justify-content:center;padding:4px 0 14px}.pgMore .btn{min-height:44px}
 /* product sheet */
@@ -2993,9 +2990,10 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 /* phone: one solid colour from the clock down to the date row */
 @media (max-width:860px){body::before{background:var(--surface)!important}}
 /* ===== summary: one page to read from top to bottom, a year or a month at a time ===== */
-.sm{--smS:#6741e8;--smP:#0f9d68;--smG:#c98500;--smE:#d6457a;--smT:#2a78d6;position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);animation:fade .2s both}
-:root:not([data-theme="light"]) .sm{--smS:#8f7bff;--smP:#199e70;--smG:#c98500;--smE:#d55181;--smT:#3987e5}
-.sm>header{flex:none;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) 0 0}
+/* smPage, not sm: a bare .sm here also matched every small button (.btn.sm) and stretched it over the whole screen */
+.smPage{--smS:#6741e8;--smP:#0f9d68;--smG:#c98500;--smE:#d6457a;--smT:#2a78d6;position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);animation:fade .2s both}
+:root:not([data-theme="light"]) .smPage{--smS:#8f7bff;--smP:#199e70;--smG:#c98500;--smE:#d55181;--smT:#3987e5}
+.smPage>header{flex:none;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) 0 0}
 .smBar{display:flex;align-items:center;gap:8px;max-width:1080px;margin:0 auto;padding:0 14px}.smBar>b{font-size:17px;font-weight:800;margin-right:auto}
 .smYear{display:flex;align-items:center;gap:2px;background:var(--surface-2);border-radius:14px}.smYear b{min-width:44px;text-align:center;font-size:15.5px;font-weight:800}
 .smBtn{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:none;color:var(--ink);cursor:pointer}.smBtn:disabled{opacity:.28;cursor:default}.smBar>.smBtn{background:var(--surface-2)}
@@ -3014,7 +3012,7 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 .smHint{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .smPts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}.smPts li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;align-items:start}.smPts li>i{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;font-style:normal;font-size:16px;background:var(--c-done-bg)}.smPts b{display:block;font-size:14.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.smPts span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere}
 .smCard.ok h2{color:var(--c-done)}.smCard.no h2{color:var(--c-no)}.smCard.no .smPts li>i{background:var(--c-no-bg)}
-.smLeg{display:flex;gap:16px;margin-bottom:8px;font-size:12.5px;color:var(--ink-2)}.smLeg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.sm .a{background:var(--smS)}.sm .b{background:var(--smP)}
+.smLeg{display:flex;gap:16px;margin-bottom:8px;font-size:12.5px;color:var(--ink-2)}.smLeg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.smPage .a{background:var(--smS)}.smPage .b{background:var(--smP)}
 .smMon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:190px;padding-top:18px}.smMon button{position:relative;display:flex;flex-direction:column;min-width:0;height:100%;padding:0;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}.smMon span{position:relative;flex:1;border-bottom:0}.smMon span::after{content:"";position:absolute;left:0;right:0;bottom:var(--z);height:1px;background:var(--line-2)}.smMon span i{position:absolute;bottom:var(--z);width:9px;border-radius:4px 4px 0 0}.smMon .a{left:calc(50% - 10px)}.smMon .b{left:calc(50% + 1px)}.smMon .b.neg{bottom:auto;top:calc(100% - var(--z));border-radius:0 0 4px 4px;background:var(--c-no)}
 .smMon small{padding-top:5px;font-size:11px;text-align:center;color:var(--muted)}.smMon em{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}.smMon button:last-child em{left:auto;right:0;transform:none}
 .smTab{margin-top:14px}.smTab>*{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:right}.smTab>* span:first-child{text-align:left;min-width:0}.smTab button{cursor:pointer;min-height:44px}.smTab .h{border-top:0;font-size:12px;color:var(--muted);padding-block:4px}.smTab small{display:block;font-size:11.5px;color:var(--muted)}.smTab b{font-weight:600;white-space:nowrap}.smTab .f{font-weight:800}.smTab .f b{font-weight:800}.sm b.neg,.sm .smRows .neg{color:var(--c-no)}.sm b.pos{color:var(--c-done)}
@@ -3025,9 +3023,9 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 .smBars{display:flex;flex-direction:column;gap:11px}.smBars>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}.smBars span{font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}.smBars small{display:block;font-size:12px;color:var(--muted)}.smBars b{font-size:13.5px;font-weight:700;white-space:nowrap}.smBars u{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden;text-decoration:none}.smBars u i{display:block;height:100%;border-radius:4px;background:var(--smS)}.smBars .smChg{font-size:11.5px}.smCard .smChg.up{color:var(--c-done)}.smCard .smChg.dn{color:var(--c-no)}
 .smTop{list-style:none;margin:0;padding:0}.smTop li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}.smTop li:first-child{border-top:0}.smTop span{min-width:0;overflow-wrap:anywhere}.smTop small{display:block;font-size:12px;color:var(--muted)}.smTop b{flex:none;font-weight:700;white-space:nowrap}
 .smEx{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink-2)}.smEx li+li{margin-top:7px}.smEx b{color:var(--ink)}
-.sm :is(button):focus-visible{outline:2px solid var(--iris);outline-offset:-2px}
+.smPage :is(button):focus-visible{outline:2px solid var(--iris);outline-offset:-2px}
 @media (min-width:860px){.smBody{padding:22px 24px 40px}.smHero{padding:26px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:34px}.smHero>*{grid-column:1}.smHero .smTwo,.smHero .smThree{grid-column:2}.smHero .smTwo{grid-row:1/span 4;margin:0;align-self:center}.smHero .smThree{grid-row:5/span 2}.smTwo b{font-size:26px}.smBig{font-size:50px}.smGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.smCard{padding:20px 22px}.smCard.wide{grid-column:1/-1}.smMon{height:240px}.smMon span i{width:18px}.smMon .a{left:calc(50% - 19px)}}
-@media (prefers-reduced-motion:reduce){.sm{animation:none}}
+@media (prefers-reduced-motion:reduce){.smPage{animation:none}}
 /* ---- stories: the summary, full screen, one idea at a time ---- */
 .stRow{display:flex;gap:2px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 0}.stRow::-webkit-scrollbar{display:none}
 .stDot{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3432,7 +3430,7 @@ input[type="date"].input{position:relative}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2027-01-01-light"></script>
+<script src="push/rules.js?v=2027-01-01-smallbtn"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -3512,13 +3510,13 @@ const fx=()=>+(S.cfg.fx||2.70);
 const uid=p=>(p||'t')+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // Crash guard. The open page and its stage are noted on the device and wiped when Mars is closed, hidden or reloaded in the
 // normal way. A note still there at the next start means the browser killed the page: Mars then opens on the home page, and
-// this device gets the calm version (no page animations, lists without pictures) from then on.
+// this device gets the calm version (no page animations) until the next version of Mars.
 const ALIVE='af.alive',CALM='af.calm',CRASH='af.crash';
 const Guard={v:'',st:'',calm:false,hit:null,
   mark(st,v){if(v)this.v=v;this.st=st;if(document.visibilityState==='hidden')return;try{localStorage.setItem(ALIVE,JSON.stringify({v:this.v,st,at:Date.now(),b:typeof BUILD==='string'?BUILD:''}))}catch(e){}},
   clear(){try{localStorage.removeItem(ALIVE)}catch(e){}},
-  start(){let a=null;try{a=JSON.parse(localStorage.getItem(ALIVE)||'null');this.calm=localStorage.getItem(CALM)==='1'}catch(e){}this.clear();
-    if(a&&a.v&&Date.now()-a.at<12*36e5){this.hit=a;this.calm=true;try{localStorage.setItem(CALM,'1');localStorage.setItem(CRASH,JSON.stringify({...a,seen:Date.now()}))}catch(e){}
+  start(){let a=null;try{a=JSON.parse(localStorage.getItem(ALIVE)||'null');this.calm=localStorage.getItem(CALM)===BUILD;if(!this.calm)localStorage.removeItem(CALM)}catch(e){}this.clear();
+    if(a&&a.v&&Date.now()-a.at<12*36e5){this.hit=a;this.calm=true;try{localStorage.setItem(CALM,BUILD);localStorage.setItem(CRASH,JSON.stringify({...a,seen:Date.now()}))}catch(e){}
       if(a.v!=='overview'&&(location.hash||'').slice(1)===a.v)try{history.replaceState(null,'',location.pathname+'#overview')}catch(e){}}
     addEventListener('pagehide',()=>this.clear());document.addEventListener('visibilitychange',()=>document.visibilityState==='hidden'?this.clear():this.mark(this.st,this.v))},
   tell(){const a=this.hit;if(!a)return;this.hit=null;setTimeout(()=>toast('გვერდი „'+(sectionKA[a.v]||a.v)+'“ გაითიშა, ამიტომ მთავარი გაიხსნა. კოდი: '+a.v+' · '+a.st+' · '+(a.b||'?'),12000),1500)}};
@@ -4093,7 +4091,7 @@ const ico=(k,s=20)=>svg(ICO[k]||IC[k]||ICO.more,s);
 const tile=(k,s=18,h)=>`<i class="hxTile" style="--h:${h||HUE[k]||HUE.more}" aria-hidden="true">${ico(k,s)}</i>`;
 const NAV_SHORT={reminders:'საქმეები',costs:'ფასები',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება',imports:'იმპორტი',owner:'რეზი',loan:'სესხი',optimo:'Optimo',store:'მაღაზია',count:'აღწერა',tools:'ხელსაწყო',worth:'აქტივები',settings:'პარამეტრი',add:'ჩანაწერი',overview:'მთავარი',more:'მენიუ'};
 // Six sections; the pages that belong together are tabs inside their section, in the header.
-const HUBS=[{id:'overview'},{id:'reminders'},{id:'orders'},{id:'sales',sub:['sales','store','recap']},{id:'products',sub:['products','count','imports','costs','optimo','tools']},{id:'pl',t:'ფინანსები',ic:'worth',sub:['pl','expenses','bank','owner','loan','worth']},{id:'settings'}];
+const HUBS=[{id:'overview'},{id:'reminders'},{id:'orders'},{id:'sales',sub:['sales','store','recap']},{id:'products',sub:['products','count','imports','costs','tools']},{id:'pl',t:'ფინანსები',ic:'worth',sub:['pl','expenses','bank','owner','loan','worth']},{id:'settings',sub:['settings','optimo']}];
 const hubOf=v=>HUBS.find(h=>h.id===v||(h.sub||[]).includes(v));
 const hubName=h=>h.t||sectionKA[h.id];
 function hxShell(){
@@ -4101,7 +4099,7 @@ function hxShell(){
   $('#menu').innerHTML=HUBS.map(h=>`<button data-go="${h.id}" title="${esc(hubName(h))}">${ti(h)}<span>${esc(hubName(h))}</span><em class="navN num" data-n="${h.id}" hidden></em></button>`).join('');
   $('#tabbar').innerHTML=['overview','orders','add','expenses','more'].map(id=>id==='add'?`<button data-go="add" aria-label="დამატება"><span class="plus">${ico('add',24)}</span></button>`:`<button data-go="${id}" aria-label="${NAV_SHORT[id]}">${ico(id,22)}<span>${NAV_SHORT[id]}</span><em class="navN num" data-n="${id}" hidden></em></button>`).join('');
   const nb=id=>`<button data-go="${id}" title="${esc(sectionKA[id])}">${tile(id)}<span>${esc(NAV_SHORT[id])}</span><em class="navN num" data-n="${id}" hidden></em></button>`;
-  $('#moreInner').innerHTML='<div class="grab"></div>'+[['მთავარი',['recap','reminders','sales','products']],['ფინანსები',['pl','bank','imports','owner','loan','worth']],['მაღაზია',['store','count','optimo','tools']],['სხვა',['settings']]].map(([g,ids])=>`<div class="hxGrp">${g}</div>`+ids.map(nb).join('')).join('')+`<button class="hxMx" onclick="document.getElementById('topTheme').click()">${tile('moon')}<span>თემა</span></button><button class="hxMx" onclick="document.getElementById('topSync').click()">${tile('sync')}<span>განახლება</span></button>`;
+  $('#moreInner').innerHTML='<div class="grab"></div>'+[['მთავარი',['recap','reminders','sales','products']],['ფინანსები',['pl','bank','imports','owner','loan','worth']],['მაღაზია',['store','count','tools']],['სხვა',['settings','optimo']]].map(([g,ids])=>`<div class="hxGrp">${g}</div>`+ids.map(nb).join('')).join('')+`<button class="hxMx" onclick="document.getElementById('topTheme').click()">${tile('moon')}<span>თემა</span></button><button class="hxMx" onclick="document.getElementById('topSync').click()">${tile('sync')}<span>განახლება</span></button>`;
   $('#topBack').innerHTML=ico('back',22);$('#topSearch').innerHTML=ico('search',20);$('#topBell').innerHTML=ico('reminders',20)+'<em class="navN num" data-n="reminders" hidden></em>';$('#topRecap').innerHTML=ico('recap',20);$('#topSync').innerHTML=ico('sync',19);$('#topAdd').innerHTML=ico('add',20)+'<span>დამატება</span>';
   $('#mPrev').innerHTML=ico('back',18);$('#mNext').innerHTML=ico('next',18);
 }
@@ -4233,7 +4231,7 @@ function render(){
   const v={reminders:vReminders,owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,costs:vCosts,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
   const main=$('#main');const y=window.scrollY;Guard.mark('render',S.view);
   document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);document.body.dataset.view=S.view;main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main); emojiHeads(main); hxActions(main); hxHead();
-  const anim=S.animate&&!reduced()&&!(PHONE()&&S.view==='products');main.classList.toggle('anim',anim);
+  const anim=S.animate&&!reduced();main.classList.toggle('anim',anim);
   main.classList.remove('nav-push','nav-back','nav-fade');if(anim&&PHONE()){void main.offsetWidth;main.classList.add('nav-'+(S.navAnim||'fade'))}S.navAnim=null;
   if(anim){[...main.children].forEach((c,i)=>{c.classList.add('rise');c.style.setProperty('--i',i)});main.querySelectorAll('.fill').forEach((f,j)=>f.style.setProperty('--j',j%14));main.querySelectorAll('.gy,.bub').forEach((f,j)=>f.style.setProperty('--j',j%40));hxMotion(main)}
   else window.scrollTo({top:y});
@@ -4786,16 +4784,16 @@ function stockRows(M){
   const rows=M.items.filter(x=>x.inStock||by.has(String(x.b))).map(x=>{const o=by.get(String(x.b));return {...x,inc:o?o.q:0,incLand:o?o.land:0}});
   return {rows:rows.concat(fresh),inc};
 }
-const PGRP=()=>PHONE()?20:30;const picsOn=()=>!PHONE()||lsGet('af.ppics')==='1';
+const PGRP=()=>30;
 function imgGone(el){const p=document.createElement('span');p.className='ph';p.textContent=el.dataset.ph||'·';el.replaceWith(p)}
 function psMore(){const el=$('#psMore'),R=vStock.rest;if(!el||!R)return;const n=+el.dataset.n;const t=document.createElement('div');t.innerHTML=R.grp(n);const g=t.firstElementChild;el.before(g);wireActs(g);
   const m=Math.min(R.total,n+PGRP());S.prod.sn=m;if(m>=R.total)return el.remove();el.dataset.n=m;el.querySelector('button').textContent='კიდევ · '+(R.total-m)}
-let psIO=null;function psWatch(){if(psIO){psIO.disconnect();psIO=null}const el=$('#psMore');if(!el||PHONE()||!('IntersectionObserver' in window))return;
+let psIO=null;function psWatch(){if(psIO){psIO.disconnect();psIO=null}const el=$('#psMore');if(!el||!('IntersectionObserver' in window))return;
   const io=psIO=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;psMore();io.unobserve(el);if(el.isConnected)io.observe(el)},{rootMargin:'900px 0px'});io.observe(el)}
 function vStock(){
-  const M=opModel();const up=S.canWrite?`<button class="btn" data-act="opPick">${svg('M12 16V4M7 9l5-5 5 5M4 20h16')} Optimo ფაილები</button><input type="file" id="opFile" accept=".xlsx,.xls,.csv" multiple hidden>`:'';
-  const head=(sub)=>`<div class="pagehead"><div><div class="eyebrow">Products · პროდუქცია</div><h1>პროდუქცია</h1><p>${sub}</p></div><div class="actions"><button class="btn" data-act="newOrder">+ Import order</button>${up}</div></div>${prodTabs()}`;
-  if(!M||!M.D.stock)return loadingOr(head('Every product with its picture, stock, price and profit. The register sells exactly what is here.')+`<div class="drop" data-act="opPick" role="button" tabindex="0">${svg('M12 16V4M7 9l5-5 5 5M4 20h16',28)}<b>Upload the Optimo stock list and sale history</b><span>StockItems.xlsx and SaleHistory….xlsx</span></div>`);
+  const M=opModel();
+  const head=(sub)=>`<div class="pagehead"><div><div class="eyebrow">Products · პროდუქცია</div><h1>პროდუქცია</h1><p>${sub}</p></div><div class="actions"><button class="btn" data-act="newOrder">+ Import order</button></div></div>${prodTabs()}`;
+  if(!M||!M.D.stock)return loadingOr(head('Every product with its picture, stock, price and profit. The register sells exactly what is here.')+`<div class="panel empty"><b>პროდუქციის სია ჯერ ცარიელია</b></div>`);
   const {rows,inc}=stockRows(M);const P=S.prod;const sf=P.sf||'all';const st=M.D.stock;
   const incLand=inc.reduce((a,s)=>a+s.land,0),incQty=inc.reduce((a,s)=>a+(+s.qty||0),0);
   const per=M.sel?dLabel(M.sel.from)+' – '+dLabel(M.sel.to):'';
@@ -4830,10 +4828,10 @@ function vStock(){
   const fl=all.filter(x=>(!q||x.n.toLowerCase().includes(q)||String(x.b).includes(q))&&(!P.scat||(x.cat||'სხვადასხვა')===P.scat)&&test(x,sf));
   const sort=P.ssort||'sold';const val=x=>sort==='n'?x.n:sort==='sold'?(x.sold||0):sort==='sv'?x.sv:sort==='price'?(+x.price||0):sort==='mg'?(x.mg??-9):sort==='q'?x.lq+whQ(x):sort==='profit'?x.profit:0;
   fl.sort((a,b)=>{const x=val(a),y=val(b);return typeof x==='string'?x.localeCompare(y):y-x});
-  const PG=PGRP(),pics=picsOn();const n0=Math.min(fl.length,Math.max(PG,P.sn||0));const shown=fl.slice(0,PG);
+  const PG=PGRP();const n0=Math.min(fl.length,Math.max(PG,P.sn||0));const shown=fl.slice(0,PG);
   const noImg=cnt('noimg');
   const card=x=>{const onSale=x.sale>0&&x.sale<x.price;const wh=whQ(x);const noPrice=!(+x.price>0);
-    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img&&pics?`<img src="${esc(x.img)}" alt="" width="56" height="56" loading="lazy" decoding="async" data-ph="${esc(posInitials(x.n))}" onerror="imgGone(this)">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
+    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img?`<img src="${esc(x.img)}" alt="" width="56" height="56" loading="lazy" decoding="async" data-ph="${esc(posInitials(x.n))}" onerror="imgGone(this)">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
     return `<button class="pcard ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="pi">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}<span class="pq ${x.lq<0?'neg':x.lq===0?'zero':''}" title="In the store">${x.lq}</span>${x.inc?`<span class="pinc" title="On the way">+${fmt(x.inc)}</span>`:''}${!x.img?'<span class="pnoimg">no picture</span>':''}${x.fromOrder&&noPrice?'<span class="pnew">new</span>':''}</span>
     <span class="pt"><b class="pn">${esc(x.n)}</b><span class="prow"><span class="pp num">${noPrice?'<em class="np">no price</em>':onSale?`<s>${gel(x.price)}</s> <em>${gel(x.sale)}</em>`:gel(x.price)}</span>${x.mg!=null&&!noPrice?`<span class="pmg num ${x.mg<0.25?'low':''}" title="მიმდინარე ფასი და კატალოგის თვითღირებულება · საკომისიოს გარეშე">${Math.round(x.mg*100)}%</span>`:''}</span>
     <span class="pst"><span class="${x.lq<0?'neg':x.lq===0?'zero':''}"><i>store</i><b>${x.lq}</b></span><span class="${wh?'':'zero'}"><i>wh</i><b>${wh}</b></span>${x.inc?`<span class="inc"><i>way</i><b>+${fmt(x.inc)}</b></span>`:''}</span>
@@ -4847,23 +4845,23 @@ function vStock(){
     <select class="input" id="psCat" aria-label="კატეგორია"><option value="">ყველა კატეგორია</option>${cats.map(c=>`<option ${P.scat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
     <select class="input" id="psSort" aria-label="Sort"><option value="sold" ${sort==='sold'?'selected':''}>ყველაზე გაყიდვადი</option><option value="n" ${sort==='n'?'selected':''}>სახელი</option><option value="sv" ${sort==='sv'?'selected':''}>მარაგის ღირებულება</option><option value="q" ${sort==='q'?'selected':''}>რაოდენობა</option><option value="price" ${sort==='price'?'selected':''}>ფასი</option><option value="mg" ${sort==='mg'?'selected':''}>მარჟა</option><option value="profit" ${sort==='profit'?'selected':''}>მოგება</option></select></div>
    <div class="pfilters"><div class="pills" role="group" aria-label="Show">${[['all','ყველა',cnt('all')],['in','მარაგში',cnt('in')],['out','ამოწურული',cnt('out')],['neg','მინუსში',cnt('neg')],['way','გზაში',cnt('way')],['sale','ფასდაკლება',cnt('sale')],['nocost','უთვითღირ.',cnt('nocost')],['noprice','უფასო',cnt('noprice')],['new','ახალი',cnt('new')],['noimg','უსურათო',noImg],['hidden','დამალული',cnt('hidden')]].filter(([k,,n])=>k==='all'||n).map(([k,t,n])=>`<button data-act="psFilter" data-v="${k}" aria-pressed="${sf===k}" class="${(k==='neg'&&n)||(k==='nocost'||k==='noprice'&&n)?'warn':''}">${t}<b>${n}</b></button>`).join('')}</div>
-    <div class="ptoolsb">${noImg?`<button class="btn sm" data-act="st_pickNext">სურათები · ${noImg}</button>`:''}${PHONE()?`<button class="btn sm ghost" data-act="psPics" aria-pressed="${pics}">${pics?'სურათების გარეშე':'სურათებით ჩვენება'}</button>`:''}<button class="btn sm ghost" data-act="st_dups">დუბლიკატები</button><button class="btn sm ghost" data-act="st_sync" title="მარაგი, ფასები და თვითღირებულება Optimo-დან">↻ Optimo</button></div></div>
+    <div class="ptoolsb">${noImg?`<button class="btn sm" data-act="st_pickNext">სურათები · ${noImg}</button>`:''}<button class="btn sm ghost" data-act="st_dups">დუბლიკატები</button></div></div>
    ${all.length?(shown.length?`<div class="plist pgl">${shown.map(card).join('')}</div>`:'<div class="empty"><b>Nothing matches</b></div>')
-   :`<div class="empty"><b>No catalog yet</b><span>Press “Update from Optimo list” to build it from the stock list you uploaded.</span></div>`}</div>`;
-  return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}${rest}${more}</div>${PHONE()?`<div class="stack">${[['გზაში',inc.length+arr.length,incP],['უარყოფითი ნაშთი',all.filter(x=>x.lq<0&&!x.hidden).length,negPanel(all)],['გადახდილი იმპორტი, სია აკლია',un.length,unP]].map(([t,n,h],i)=>n&&h?`<div class="pstk"><button type="button" data-act="psStk" data-k="${i}" aria-expanded="${!!(P.stk||(P.stk={}))[i]}">${t} <span class="ooN">${n}</span></button></div>${P.stk[i]?(pics?h:h.replace(/<img [^>]*>/g,'')):''}`:'').join('')}</div>`:`<div class="stack">${incP}${negPanel(all)}${unP}</div>`}</div>`);
+   :`<div class="empty"><b>პროდუქციის სია ჯერ ცარიელია</b></div>`}</div>`;
+  return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}${rest}${more}</div><div class="stack">${incP}${negPanel(all)}${unP}</div></div>`);
 }
 function prodTabs(){const v=S.prod.view||'stock';return `<div class="tabs" role="tablist" style="margin-bottom:16px"><button role="tab" aria-selected="${v==='stock'}" data-act="prodView" data-v="stock">Stock, prices &amp; costs</button><button role="tab" aria-selected="${v==='sales'}" data-act="prodView" data-v="sales">Sales by month</button></div>`}
 function vProdSales(){
   const m=S.month,P=S.prod,ms=P.all?rangeMonths():[m],D=prodData(ms);const M=metrics(m);const OD=P.all?null:(S.items.get(m)?D:null);
-  const head=`<div class="pagehead"><div><div class="eyebrow">${P.all?esc(rangeLabel()):kaM(m)+' · '+m.slice(0,4)}</div><h1>პროდუქცია</h1><p>Which items sell, which make money and which don't. Uses your Optimo report by item; months without one use the product names in the order sheet${D&&D.srcs.includes('sheet')&&D.hasCost?' and the cost written next to each order':''}.</p></div>
-   <div class="actions"><div class="seg" role="group" aria-label="Period"><button data-act="prodAll" data-v="0" aria-pressed="${!P.all}">${mShort(m)} ${m.slice(0,4)}</button><button data-act="prodAll" data-v="1" aria-pressed="${P.all}">Period</button></div><button class="btn amber" data-act="optStart">Upload Optimo report</button></div></div>${prodTabs()}${P.all?periodBar({noMonth:true}):''}`;
-  if(!D)return loadingOr(head+`<div class="grid g2"><div class="panel stack"><div><h2>No Optimo report for ${mLabel(m)} yet</h2><p class="sub">In Optimo, open the sales report by item (პროდუქციის მიხედვით), pick ${mLabel(m)}, and export it to Excel. Include the cost price column (თვითღირებულება) so profit can be calculated.</p></div><div class="drop" data-act="optStart" role="button" tabindex="0">${svg('M12 16V4M7 9l5-5 5 5M4 20h16',28)}<b>Upload the Optimo report</b><span>.xlsx, .xls or .csv</span></div></div>${reconPanel(m,M,null)}</div>`);
+  const head=`<div class="pagehead"><div><div class="eyebrow">${P.all?esc(rangeLabel()):kaM(m)+' · '+m.slice(0,4)}</div><h1>პროდუქცია</h1><p>Which items sell, which make money and which don't.</p></div>
+   <div class="actions"><div class="seg" role="group" aria-label="Period"><button data-act="prodAll" data-v="0" aria-pressed="${!P.all}">${mShort(m)} ${m.slice(0,4)}</button><button data-act="prodAll" data-v="1" aria-pressed="${P.all}">Period</button></div></div></div>${prodTabs()}${P.all?periodBar({noMonth:true}):''}`;
+  if(!D)return loadingOr(head+`<div class="panel empty"><b>${kaM(m)}: გაყიდვები პროდუქტების მიხედვით ჯერ არ არის</b></div>`);
   const rows=D.rows.filter(r=>!P.q||r.n.toLowerCase().includes(P.q.toLowerCase())||(r.c||'').toLowerCase().includes(P.q.toLowerCase()));
   const gp=D.costRev-D.cost;const part=D.hasCost&&D.costRev<D.revenue*.98;
-  const kpis=`<div class="kpis"><div class="kpi"><div class="lbl">${D.onlyOptimo?'Revenue in Optimo':'Revenue'}</div><div class="val num">${cu(D.revenue)}<small>₾</small></div><div class="delta">${D.rows.length} different items</div></div>
+  const kpis=`<div class="kpis"><div class="kpi"><div class="lbl">Revenue</div><div class="val num">${cu(D.revenue)}<small>₾</small></div><div class="delta">${D.rows.length} different items</div></div>
    <div class="kpi"><div class="lbl">Items sold</div><div class="val num">${cu(D.qty)}</div><div class="delta">avg ${gel(D.qty?D.revenue/D.qty:0)} per item</div></div>
    <div class="kpi"><div class="lbl">Gross profit</div><div class="val num">${D.hasCost?cu(gp)+'<small>₾</small>':'—'}</div><div class="delta">${D.hasCost?'cost of items '+gel(D.cost)+(part?' · cost known for '+pct(D.costRev,D.revenue)+'% of sales':''):'no cost data for this period'}</div></div>
-   <div class="kpi"><div class="lbl">მარჟა</div><div class="val num">${D.hasCost?pct(gp,D.costRev)+'<small>%</small>':'—'}</div><div class="delta">${D.hasCost?(part?'on items with a known cost':'on everything sold'):'upload Optimo with თვითღირებულება'}</div></div></div>`;
+   <div class="kpi"><div class="lbl">მარჟა</div><div class="val num">${D.hasCost?pct(gp,D.costRev)+'<small>%</small>':'—'}</div><div class="delta">${D.hasCost?(part?'on items with a known cost':'on everything sold'):'თვითღირებულება არ არის'}</div></div></div>`;
   const tabs=[['popular','Most popular'],['profit','Most profit'],['least','ნაკლები მოგება'],['margin','დაბალი მარჟა'],['revenue','Top revenue']].filter(t=>D.hasCost||['popular','revenue'].includes(t[0]));
   if(!tabs.some(t=>t[0]===P.tab))P.tab='popular';
   const ranked=rankItems(D.rows,P.tab);
@@ -4876,9 +4874,9 @@ function vProdSales(){
    <div class="tablewrap"><table><thead><tr>${cols.map(([k,t])=>`<th class="sort ${k==='n'?'':'r'} ${P.sort===k?'sorted':''}" data-sort="${k}">${t}${P.sort===k?(P.dir>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>
    ${(P.full||P.q?sorted:sorted.slice(0,60)).map(r=>{const mg=r.r?Math.round(r.p/r.r*100):0;return `<tr><td style="min-width:220px">${esc(r.n)}${r.c?` <span class="muted small">${esc(r.c)}</span>`:''}</td><td class="r num">${fmt(r.q)}</td><td class="r num">${gel(r.r)}</td>${D.hasCost?(r.k==null?'<td class="r muted">—</td><td class="r muted">—</td><td class="r muted">—</td>':`<td class="r num">${gel(r.k)}</td><td class="r num ${r.p<0?'neg':''}">${gel(r.p)}</td><td class="r"><span class="chip ${mg<15?'bad':mg<35?'warn':'good'}">${mg}%</span></td>`):''}</tr>`}).join('')}
    </tbody></table></div>${!P.full&&!P.q&&sorted.length>60?`<div class="row mt"><button class="btn sm" data-act="prodFull">Show all ${sorted.length} items</button></div>`:''}`;
-  return loadingOr(head+kpis+`<div class="grid g3">${D.hasCost&&D.rows.filter(r=>r.p!=null).length>2?`<div class="panel chart"><h2>Margin map</h2><p class="sub">Each dot is an item. Right = sells more, up = higher margin, bigger = more profit. Hover for details.</p>${marginMap(D.rows)}</div>`:`<div class="panel"><h2>No cost data</h2><p class="sub">This report has quantities and revenue but no cost price, so profit per item can't be calculated. Export the Optimo report again with the თვითღირებულება column.</p></div>`}${P.all?rank:reconPanel(m,M,OD)}</div>
-   ${P.all?'':`<div class="mt">${rank}</div>`}${table}
-   <p class="hint" style="margin-top:10px">${D.source?'Source: '+esc(D.source)+' · ':'Sources: '+D.srcs.map(x=>({optimo:'Optimo monthly reports',year:'Optimo yearly export',sheet:'order sheet'}[x])).join(' + ')+' · '}${P.all?rangeSub(D.months):''}${!P.all&&OD&&S.canWrite?' <button class="btn sm ghost" data-act="optDelete">Remove this month’s report</button>':''}</p>`);
+  return loadingOr(head+kpis+`<div class="grid g3">${D.hasCost&&D.rows.filter(r=>r.p!=null).length>2?`<div class="panel chart"><h2>Margin map</h2><p class="sub">Each dot is an item. Right = sells more, up = higher margin, bigger = more profit. Hover for details.</p>${marginMap(D.rows)}</div>`:`<div class="panel"><h2>No cost data</h2><p class="sub">This report has quantities and revenue but no cost price, so profit per item can't be calculated.</p></div>`}${rank}</div>
+   ${table}
+   <p class="hint" style="margin-top:10px">${P.all?rangeSub(D.months):''}</p>`);
 }
 function rankItems(rows,tab){
   const r=['profit','least','margin'].includes(tab)?rows.filter(x=>x.p!=null):rows.slice();
@@ -5563,7 +5561,7 @@ function openRecap(mode,m){
   const X=recapModel(mode,m),y=X.R.ms[0].slice(0,4),ys=dataYears().filter(k=>k<=now.slice(0,4)),i=ys.indexOf(y),ms=yearMonths(y).filter(k=>k<=now&&(metrics(k).sales>0||realTxOf(k).length)).reverse();
   const was=REP&&$('#smTabs')?$('#smTabs').scrollLeft:0,step=(k,t,ic)=>`<button class="smBtn" data-act="recapMode" data-v="year" data-m="${k||''}" aria-label="${t}" ${k?'':'disabled'}>${ico(ic,20)}</button>`;
   const tab=(v,k,t,on)=>`<button type="button" data-act="recapMode" data-v="${v}" data-m="${k}" aria-pressed="${on}">${esc(t)}</button>`;
-  stStop();$('#modalRoot').innerHTML=`<div class="sm" id="rep" role="dialog" aria-modal="true" aria-label="შეჯამება: ${esc(X.R.label)}"><header><div class="smBar"><b>შეჯამება</b><div class="smYear">${step(ys[i+1],'წინა წელი','back')}<b class="num">${y}</b>${step(ys[i-1],'შემდეგი წელი','next')}</div>${storyList().some(s=>s.mode===mode&&s.m===(mode==='year'?y:m))?`<button class="smBtn" data-act="story" data-v="${mode}" data-m="${mode==='year'?y:m}" aria-label="ისტორიის გაშვება">${ico('play',20)}</button>`:''}<button class="smBtn" data-act="recapClose" aria-label="დახურვა">${ico('close',20)}</button></div>
+  stStop();$('#modalRoot').innerHTML=`<div class="smPage" id="rep" role="dialog" aria-modal="true" aria-label="შეჯამება: ${esc(X.R.label)}"><header><div class="smBar"><b>შეჯამება</b><div class="smYear">${step(ys[i+1],'წინა წელი','back')}<b class="num">${y}</b>${step(ys[i-1],'შემდეგი წელი','next')}</div>${storyList().some(s=>s.mode===mode&&s.m===(mode==='year'?y:m))?`<button class="smBtn" data-act="story" data-v="${mode}" data-m="${mode==='year'?y:m}" aria-label="ისტორიის გაშვება">${ico('play',20)}</button>`:''}<button class="smBtn" data-act="recapClose" aria-label="დახურვა">${ico('close',20)}</button></div>
    <div class="smTabs" id="smTabs" role="group" aria-label="პერიოდი">${tab('year',y,'მთელი წელი',mode==='year')}${ms.map(k=>tab('month',k,kaM(k),mode==='month'&&k===m)).join('')}</div></header>
    <div class="smBody" id="smBody" tabindex="-1">${recapPage(X).replace(/ ₾/g,'\u00a0₾')}</div></div>`;
   REP={mode,m,y};document.querySelectorAll('#rep [data-act]').forEach(b=>b.onclick=e=>act(b.dataset.act,b,e));
@@ -6978,7 +6976,7 @@ function opModel(){
 function vOptimo(){
   const M=opModel();const T=S.op.tab;
   const tabs=[['overview','მიმოხილვა'],['items','ყველა პროდუქტი'],['stock','მარაგი და შეკვეთა'],['cats','კატეგორიები']];
-  const upBtn=S.canWrite?`<button class="btn amber" data-act="opPick">${svg('M12 16V4M7 9l5-5 5 5M4 20h16')} Upload Optimo files</button><input type="file" id="opFile" accept=".xlsx,.xls,.csv" multiple hidden>`:'';
+  const upBtn=S.canWrite?`<button class="btn amber" data-act="opPick">${svg('M12 16V4M7 9l5-5 5 5M4 20h16')} ფაილების ატვირთვა</button><button class="btn" data-act="optStart">თვის ანგარიში</button><button class="btn" data-act="st_sync">↻ მარაგი და ფასები</button><input type="file" id="opFile" accept=".xlsx,.xls,.csv" multiple hidden>`:'';
   if(!M)return loadingOr(`<div class="pagehead"><div><div class="eyebrow">Optimo · ოპტიმო</div><h1>Optimo control center</h1><p>Your best sellers, profit per item, stock value and what to order next, from your Optimo exports. Separate from the books: nothing here changes the profit &amp; loss.</p></div><div class="actions">${upBtn}</div></div>
    <div class="grid g2"><div class="drop" data-act="opPick" role="button" tabindex="0">${svg('M12 16V4M7 9l5-5 5 5M4 20h16',28)}<b>Drop your Optimo exports here</b><span>Sale history (გაყიდვების ისტორია) and stock list (StockItems), .xlsx</span></div>
    <div class="panel"><h2>What to export from Optimo</h2><div class="flow"><div class="ln"><span class="k"><b>1.</b> Sale history for any period, for example since you started</span></div><div class="ln"><span class="k"><b>2.</b> Stock items list: what is on the shelf now</span></div><div class="ln"><span class="k"><b>3.</b> Optional: sale history for the last 90 days, for sharper reorder advice</span></div></div></div></div>`);
@@ -6987,7 +6985,8 @@ function vOptimo(){
   const head=`<div class="pagehead"><div><div class="eyebrow">Optimo · ${esc(per)}</div><h1>Optimo control center</h1><p>${M.D.stock?'Stock counted '+dLabel(M.D.stock.at.slice(0,10))+'. ':''}Separate from the books.</p></div><div class="actions">${periodSel}${upBtn}</div></div>
    <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${T===k}" data-act="opTab" data-v="${k}">${t}${k==='stock'&&M.reorder.length?` <span class="chip bad" style="padding:0 6px">${M.reorder.length}</span>`:''}</button>`).join('')}</div>`;
   const body=T==='items'?opItems(M):T==='stock'?opStock(M):T==='cats'?opCats(M):opOverview(M);
-  return loadingOr(head+body);
+  const om=S.items.get(S.month)?prodData([S.month]):null;
+  return loadingOr(head+body+(T==='overview'?`<div class="mt">${reconPanel(S.month,metrics(S.month),om)}${om&&S.canWrite?'<button class="btn sm ghost mt" data-act="optDelete">თვის ანგარიშის წაშლა</button>':''}</div>`:''));
 }
 function opOverview(M){
   const mg=M.rev?M.profit/M.rev:0;const months=M.sel?spanDays(M.sel)/30.44:1;
@@ -8959,7 +8958,7 @@ async function act(a,b){
   if(a==='expMode'){S.filters.all=b.dataset.v==='1';S.animate=true;return render()}
   if(a==='prodView'){S.prod.sn=0;S.prod.view=b.dataset.v;S.animate=true;return render()}
   if(a==='psFilter'){S.prod.sf=b.dataset.v;S.prod.sn=0;return render()}
-  if(a==='psMore')return psMore();if(a==='psStk'){const k=b.dataset.k;S.prod.stk[k]=!S.prod.stk[k];return render()}if(a==='psPics'){lsSet('af.ppics',picsOn()?'0':'1');return render()}
+  if(a==='psMore')return psMore();
   if(a==='shipFromTx'){const t=S.tx.get(b.dataset.id);if(!t)return;const u=usdOfTx(t);return orderModal(null,{date:t.date,supplier:t.vendor||'',cur:'USD',fx:u?Math.round(t.gel/u*10000)/10000:fx(),linkTx:t.id,note:'Paid '+t.date+' · '+gel(t.gel,2)})}
   if(a==='recapMode')return openRecap(b.dataset.v,b.dataset.m||undefined);
   if(a==='optFor'){closeRecap();S.opt={stage:'upload',month:b.dataset.m};return go('products')}
@@ -9192,7 +9191,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2027-01-01-light';
+const BUILD='2027-01-01-smallbtn';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
