@@ -612,7 +612,7 @@ tr.dayrow td{background:var(--surface-2);font-size:12px;color:var(--ink-2);paddi
 .rmonths i.neg{background:#FF9389}
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .anim .rise{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+  .anim .rise{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--i,0) * 55ms)}
   .anim .fill{animation:growx .8s var(--ease) both;animation-delay:calc(120ms + var(--j,0) * 35ms)}
   .anim .gy{transform-box:fill-box;transform-origin:50% 100%;animation:growy .7s var(--ease) both;animation-delay:calc(var(--j,0) * 45ms)}
   .anim .bub{transform-box:fill-box;transform-origin:center;animation:popin .5s var(--ease) both;animation-delay:calc(var(--j,0) * 12ms)}
@@ -1021,9 +1021,9 @@ body:has(.wcs) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));
   #topSync:disabled{opacity:1}#topSync:disabled::before{animation:ptrspin .8s linear infinite}
   /* page changes: forward slides in from the right, back from the left, tabs fade */
   main.anim>.rise{animation:none}
-  main.nav-push{animation:navpush .26s var(--ease) both}
-  main.nav-back{animation:navback .26s var(--ease) both}
-  main.nav-fade{animation:navfade .2s ease both}
+  main.nav-push{animation:navpush .26s var(--ease) backwards}
+  main.nav-back{animation:navback .26s var(--ease) backwards}
+  main.nav-fade{animation:navfade .2s ease backwards}
   @keyframes navpush{from{opacity:0;transform:translateX(36px)}}
   @keyframes navback{from{opacity:0;transform:translateX(-36px)}}
   @keyframes navfade{from{opacity:0;transform:translateY(5px)}}
@@ -2240,6 +2240,11 @@ html,body{overflow-x:clip;max-width:100%}
  .ptools{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.ptools #psQ{grid-column:1/-1}
  .pprod .ptop h2{font-size:15px}
 }
+/* Long lists on a phone: Safari on iPhone can leave one very tall card empty (120 products made a card of about 9,500 px).
+   So the list comes in cards of 30, each next one added while scrolling, with no fade-in and no clipped corners. */
+#main.anim .panel.pgrp{animation:none!important}
+.plist.pgl{overflow:visible}.plist.pgl>.pr2:first-child{border-radius:18px 18px 0 0}.plist.pgl>.pr2:last-child{border-radius:0 0 18px 18px}.plist.pgl>.pr2:only-child{border-radius:18px}
+.pgMore{display:flex;justify-content:center;padding:4px 0 14px}.pgMore .btn{min-height:44px}
 /* product sheet */
 .pvHd{display:flex;gap:12px;align-items:center}.pvHd>div{flex:1;min-width:0}.pvHd h3{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
 .pvImg{width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
@@ -2370,7 +2375,7 @@ html,body,.content,#main{background:var(--bg)!important}
  #tabbar [aria-current="page"]{color:var(--sec)!important}
  #tabbar [aria-current="page"] svg,#tabbar [aria-current="page"]>span:first-child{color:var(--sec)!important}
 }
-#main.anim .panel,#main.anim .marsCard{animation:v17in .5s cubic-bezier(.2,.8,.2,1) both}
+#main.anim .panel,#main.anim .marsCard{animation:v17in .5s cubic-bezier(.2,.8,.2,1) backwards}
 #main.anim .marsCard:nth-child(2),#main.anim .panel:nth-child(2){animation-delay:.05s}#main.anim .marsCard:nth-child(3),#main.anim .panel:nth-child(3){animation-delay:.1s}
 @keyframes v17in{from{opacity:0;transform:translateY(10px)}}
 
@@ -2956,7 +2961,7 @@ nav.menu button[aria-current="page"] .hxTile,#moreInner button[aria-current="pag
 #main .mgDash .mgDay .mgDayCompare b{font-size:16px!important}
 @media (min-width:1100px){#main .mgDash .mgDayChips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -3px 9px!important;padding:3px}#main .mgDash .mgDayChips button{flex:none;padding:0 6px 0 10px!important}#main .mgDash .mgLi .marsOrderTag{padding:4px 9px!important}}
 @media (max-width:699px){#main .mgDash .mgLiN b{flex-wrap:wrap}#main .mgDash .mgLiN small{white-space:normal}}
-#main.anim .marsCard{animation:v18cd .5s var(--soft) both!important}#main.anim .mgSales{animation-delay:.05s!important}#main.anim .mgImport,#main.anim .mgOrders{animation-delay:.09s!important}#main.anim .mgExpense,#main.anim .mgCorp{animation-delay:.13s!important}#main.anim .mgDayOrders,#main.anim .mgTrend{animation-delay:.17s!important}
+#main.anim .marsCard{animation:v18cd .5s var(--soft) backwards!important}#main.anim .mgSales{animation-delay:.05s!important}#main.anim .mgImport,#main.anim .mgOrders{animation-delay:.09s!important}#main.anim .mgExpense,#main.anim .mgCorp{animation-delay:.13s!important}#main.anim .mgDayOrders,#main.anim .mgTrend{animation-delay:.17s!important}
 @keyframes v18cd{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.mgDash *,.mgDash *::before,.mgDash *::after,#main.anim .marsCard,.hxIc,.hxAdd,nav.menu *{animation:none!important;transition:none!important}}
 /* phone home: a shorter day card, so the whole month card shows on the first screen. The day's number has a line of its own
@@ -3425,7 +3430,7 @@ input[type="date"].input{position:relative}
 <div id="netPill" role="status"></div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="push/rules.js?v=2026-12-31-stories"></script>
+<script src="push/rules.js?v=2027-01-01-products"></script>
 <script>
 /* ============================== constants ============================== */
 const CATS=[
@@ -3810,7 +3815,7 @@ async function connectBackend(c){
 }
 function backupDocs(){
   const out=[];const add=(c,m)=>m.forEach((v,id)=>{const d={...v};delete d.id;out.push({c,id,d})});
-  add('tx',S.tx);add('sales',new Map([...S.sales].filter(([k,v])=>!(v&&v.virtual))));add('ships',S.ships);add('rules',S.rules);add('items',S.items);add('itemsYear',S.itemsYear);add('optimo',S.optimo);add('loan',S.loan);add('catalog',S.catalog);add('pos',S.pos);add('shift',S.shift);add('site',S.site);add('bankin',S.bankin);add('nw',S.nw);add('corp',S.corp);out.push({c:'cfg',id:'main',d:S.cfg});return out;
+  add('tx',S.tx);add('sales',new Map([...S.sales].filter(([k,v])=>!(v&&v.virtual))));add('ships',S.ships);add('rules',S.rules);add('items',S.items);add('itemsYear',S.itemsYear);add('optimo',S.optimo);add('loan',S.loan);add('catalog',S.catalog);add('pos',S.pos);add('shift',S.shift);add('site',S.site);add('bankin',S.bankin);add('nw',S.nw);add('corp',S.corp);add('counts',S.counts);add('rem',S.rem);out.push({c:'cfg',id:'main',d:S.cfg});return out;
 }
 async function exportBackup(){
   const data=JSON.stringify({app:'astroman-finance',v:1,at:new Date().toISOString(),docs:backupDocs()});
@@ -4764,6 +4769,12 @@ function stockRows(M){
   const rows=M.items.filter(x=>x.inStock||by.has(String(x.b))).map(x=>{const o=by.get(String(x.b));return {...x,inc:o?o.q:0,incLand:o?o.land:0}});
   return {rows:rows.concat(fresh),inc};
 }
+const PGRP=30;
+function imgGone(el){const p=document.createElement('span');p.className='ph';p.textContent=el.dataset.ph||'·';el.replaceWith(p)}
+function psMore(){const el=$('#psMore'),R=vStock.rest;if(!el||!R)return;const n=+el.dataset.n;const t=document.createElement('div');t.innerHTML=R.grp(n);const g=t.firstElementChild;el.before(g);wireActs(g);
+  const m=Math.min(R.total,n+PGRP);S.prod.sn=m;if(m>=R.total)return el.remove();el.dataset.n=m;el.querySelector('button').textContent='კიდევ · '+(R.total-m)}
+let psIO=null;function psWatch(){if(psIO){psIO.disconnect();psIO=null}const el=$('#psMore');if(!el||!('IntersectionObserver' in window))return;
+  const io=psIO=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;psMore();io.unobserve(el);if(el.isConnected)io.observe(el)},{rootMargin:'900px 0px'});io.observe(el)}
 function vStock(){
   const M=opModel();const up=S.canWrite?`<button class="btn" data-act="opPick">${svg('M12 16V4M7 9l5-5 5 5M4 20h16')} Optimo ფაილები</button><input type="file" id="opFile" accept=".xlsx,.xls,.csv" multiple hidden>`:'';
   const head=(sub)=>`<div class="pagehead"><div><div class="eyebrow">Products · პროდუქცია</div><h1>პროდუქცია</h1><p>${sub}</p></div><div class="actions"><button class="btn" data-act="newOrder">+ Import order</button>${up}</div></div>${prodTabs()}`;
@@ -4802,23 +4813,27 @@ function vStock(){
   const fl=all.filter(x=>(!q||x.n.toLowerCase().includes(q)||String(x.b).includes(q))&&(!P.scat||(x.cat||'სხვადასხვა')===P.scat)&&test(x,sf));
   const sort=P.ssort||'sold';const val=x=>sort==='n'?x.n:sort==='sold'?(x.sold||0):sort==='sv'?x.sv:sort==='price'?(+x.price||0):sort==='mg'?(x.mg??-9):sort==='q'?x.lq+whQ(x):sort==='profit'?x.profit:0;
   fl.sort((a,b)=>{const x=val(a),y=val(b);return typeof x==='string'?x.localeCompare(y):y-x});
-  const shown=P.sfull||q?fl:fl.slice(0,120);
+  const n0=Math.min(fl.length,Math.max(PGRP,P.sn||0));const shown=fl.slice(0,PGRP);
   const noImg=cnt('noimg');
   const card=x=>{const onSale=x.sale>0&&x.sale<x.price;const wh=whQ(x);const noPrice=!(+x.price>0);
-    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\'ph\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
+    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" data-ph="${esc(posInitials(x.n))}" onerror="imgGone(this)">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
     return `<button class="pcard ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="pi">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}<span class="pq ${x.lq<0?'neg':x.lq===0?'zero':''}" title="In the store">${x.lq}</span>${x.inc?`<span class="pinc" title="On the way">+${fmt(x.inc)}</span>`:''}${!x.img?'<span class="pnoimg">no picture</span>':''}${x.fromOrder&&noPrice?'<span class="pnew">new</span>':''}</span>
     <span class="pt"><b class="pn">${esc(x.n)}</b><span class="prow"><span class="pp num">${noPrice?'<em class="np">no price</em>':onSale?`<s>${gel(x.price)}</s> <em>${gel(x.sale)}</em>`:gel(x.price)}</span>${x.mg!=null&&!noPrice?`<span class="pmg num ${x.mg<0.25?'low':''}" title="მიმდინარე ფასი და კატალოგის თვითღირებულება · საკომისიოს გარეშე">${Math.round(x.mg*100)}%</span>`:''}</span>
     <span class="pst"><span class="${x.lq<0?'neg':x.lq===0?'zero':''}"><i>store</i><b>${x.lq}</b></span><span class="${wh?'':'zero'}"><i>wh</i><b>${wh}</b></span>${x.inc?`<span class="inc"><i>way</i><b>+${fmt(x.inc)}</b></span>`:''}</span>
     <span class="pcode num">${esc(x.b)}${x.cost?` · cost ${gel(x.cost,x.cost<20?2:0)}`:''}</span></span></button>`};
-  const main=`<div class="panel pprod"><div class="ptop"><div><h2>პროდუქცია <span class="ooN">${fl.length}</span></h2></div><div class="actions"><button class="btn sm primary" data-act="st_add">+ დამატება</button></div></div>
+  // the rest of the list: cards of PGRP rows, the next one added when the end comes near (bindView → psWatch)
+  const grp=i=>`<div class="panel pprod pgrp"><div class="plist pgl">${fl.slice(i,i+PGRP).map(card).join('')}</div></div>`;
+  vStock.rest={total:fl.length,grp};let rest='';for(let i=PGRP;i<n0;i+=PGRP)rest+=grp(i);
+  const shownN=Math.min(fl.length,Math.ceil(n0/PGRP)*PGRP);const more=shownN<fl.length?`<div class="pgMore" id="psMore" data-n="${shownN}"><button class="btn" data-act="psMore">კიდევ · ${fl.length-shownN}</button></div>`:'';
+  const main=`<div class="panel pprod pgrp"><div class="ptop"><div><h2>პროდუქცია <span class="ooN">${fl.length}</span></h2></div><div class="actions"><button class="btn sm primary" data-act="st_add">+ დამატება</button></div></div>
    <div class="ptools"><input class="input grow" id="psQ" placeholder="ძებნა: სახელი ან კოდი…" value="${esc(P.sq||'')}">
     <select class="input" id="psCat" aria-label="კატეგორია"><option value="">ყველა კატეგორია</option>${cats.map(c=>`<option ${P.scat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
     <select class="input" id="psSort" aria-label="Sort"><option value="sold" ${sort==='sold'?'selected':''}>ყველაზე გაყიდვადი</option><option value="n" ${sort==='n'?'selected':''}>სახელი</option><option value="sv" ${sort==='sv'?'selected':''}>მარაგის ღირებულება</option><option value="q" ${sort==='q'?'selected':''}>რაოდენობა</option><option value="price" ${sort==='price'?'selected':''}>ფასი</option><option value="mg" ${sort==='mg'?'selected':''}>მარჟა</option><option value="profit" ${sort==='profit'?'selected':''}>მოგება</option></select></div>
    <div class="pfilters"><div class="pills" role="group" aria-label="Show">${[['all','ყველა',cnt('all')],['in','მარაგში',cnt('in')],['out','ამოწურული',cnt('out')],['neg','მინუსში',cnt('neg')],['way','გზაში',cnt('way')],['sale','ფასდაკლება',cnt('sale')],['nocost','უთვითღირ.',cnt('nocost')],['noprice','უფასო',cnt('noprice')],['new','ახალი',cnt('new')],['noimg','უსურათო',noImg],['hidden','დამალული',cnt('hidden')]].filter(([k,,n])=>k==='all'||n).map(([k,t,n])=>`<button data-act="psFilter" data-v="${k}" aria-pressed="${sf===k}" class="${(k==='neg'&&n)||(k==='nocost'||k==='noprice'&&n)?'warn':''}">${t}<b>${n}</b></button>`).join('')}</div>
     <div class="ptoolsb">${noImg?`<button class="btn sm" data-act="st_pickNext">სურათები · ${noImg}</button>`:''}<button class="btn sm ghost" data-act="st_dups">დუბლიკატები</button><button class="btn sm ghost" data-act="st_sync" title="მარაგი, ფასები და თვითღირებულება Optimo-დან">↻ Optimo</button></div></div>
-   ${all.length?(shown.length?`<div class="plist">${shown.map(card).join('')}</div>${fl.length>shown.length?`<div class="row mt"><button class="btn" data-act="psFull">ყველას ჩვენება · ${fl.length}</button></div>`:''}`:'<div class="empty"><b>Nothing matches</b></div>')
+   ${all.length?(shown.length?`<div class="plist pgl">${shown.map(card).join('')}</div>`:'<div class="empty"><b>Nothing matches</b></div>')
    :`<div class="empty"><b>No catalog yet</b><span>Press “Update from Optimo list” to build it from the stock list you uploaded.</span></div>`}</div>`;
-  return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}</div><div class="stack">${incP}${negPanel(all)}${unP}</div></div>`);
+  return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}${rest}${more}</div><div class="stack">${incP}${negPanel(all)}${unP}</div></div>`);
 }
 function prodTabs(){const v=S.prod.view||'stock';return `<div class="tabs" role="tablist" style="margin-bottom:16px"><button role="tab" aria-selected="${v==='stock'}" data-act="prodView" data-v="stock">Stock, prices &amp; costs</button><button role="tab" aria-selected="${v==='sales'}" data-act="prodView" data-v="sales">Sales by month</button></div>`}
 function vProdSales(){
@@ -7242,13 +7257,18 @@ const storeQ=x=>x.qs!=null?+x.qs||0:(+x.q||0);
 // number after qwT (typed or added here) / qwAt (counted). So every write of qw from a live number must also set qwT.
 const isRecv=s=>!!(s&&s.kind==='receive');
 const dayOfIso=iso=>{const d=new Date(iso);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function recvQ(x,wh){const b=String(x.b);const c=wh?[String(x.qwT||''),String(x.qwAt||'')].sort().pop():String(x.countedAt||'');let n=0;
-  S.shift.forEach(r=>{if(!isRecv(r)||r.status==='void'||!Array.isArray(r.lines)||(wh&&r.from!=='wh'))return;const at=String(r.at||'');if(c&&(c.length>10?at<c:dayOfIso(at)<c))return;r.lines.forEach(l=>{if(String(l.b)===b)n+=Math.max(0,+l.q||0)})});return n}
+// Lines by product, built once per set of records: S.pos and S.shift are replaced whole on every change, never edited in place.
+const LINES=new WeakMap();
+function linesBy(map,pick){let m=LINES.get(map);if(m)return m;m=new Map();map.forEach(o=>pick(o,(b,e)=>{const a=m.get(b);if(a)a.push(e);else m.set(b,[e])}));LINES.set(map,m);return m}
+const soldBy=()=>linesBy(S.pos,(o,add)=>{if(o.status==='void'||!o.lines)return;const at=String(o.at||''),day=o.day||'';o.lines.forEach(l=>add(l.b,{at,day,q:+l.q||0}))});
+const recvBy=()=>linesBy(S.shift,(r,add)=>{if(!isRecv(r)||r.status==='void'||!Array.isArray(r.lines))return;const at=String(r.at||''),day=dayOfIso(at),wh=r.from==='wh';r.lines.forEach(l=>add(String(l.b),{at,day,wh,q:Math.max(0,+l.q||0)}))});
+const sinceQ=(list,c,wh)=>{let n=0;if(list)for(const e of list){if(wh&&!e.wh)continue;if(c&&(c.length>10?e.at<c:e.day<c))continue;n+=e.q}return n};
+function recvQ(x,wh){const c=wh?[String(x.qwT||''),String(x.qwAt||'')].sort().pop():String(x.countedAt||'');return sinceQ(recvBy().get(String(x.b)),c,wh)}
 // the warehouse now: the warehouse number minus what the store received from the warehouse since it was set
 const whQ=x=>(+x.qw||0)-recvQ(x,true);
 // in totals a warehouse below zero (more received than it showed) counts as empty, like the store
 const whPos=x=>Math.max(0,whQ(x));
-function catLive(x){let q=storeQ(x);const c=String(x.countedAt||'');S.pos.forEach(o=>{if(o.status==='void'||!o.lines)return;if(c&&(c.length>10?String(o.at||'')<c:(o.day||'')<c))return;o.lines.forEach(l=>{if(l.b===x.b)q-=+l.q||0})});q+=recvQ(x,false);return x.mto?Math.max(0,q):q}
+function catLive(x){let q=storeQ(x)-sinceQ(soldBy().get(x.b),String(x.countedAt||''));q+=recvQ(x,false);return x.mto?Math.max(0,q):q}
 // What can be sold right now: the store and the warehouse together. Every order that isn't cancelled is already off the
 // store count (catLive), whatever its delivery status. When an order leaves from the warehouse without a receipt (მიღება),
 // the store goes below zero while the warehouse still shows the piece; adding the two nets that out instead of counting
@@ -8823,7 +8843,7 @@ function bindView(){
   hide();
   const on=(sel,ev,fn)=>{const el=$(sel);if(el)el.addEventListener(ev,fn)};
   const searchBox=(id,setter)=>{let t;on(id,'input',e=>{clearTimeout(t);t=setTimeout(()=>{setter(e.target.value);render();const x=$(id);x.focus();x.setSelectionRange(x.value.length,x.value.length)},250)})};
-  searchBox('#xQ',v=>S.filters.q=v);searchBox('#sQ',v=>S.salesQ=v);searchBox('#pQ',v=>S.prod.q=v);searchBox('#psQ',v=>{S.prod.sq=v;S.prod.sfull=false});on('#psCat','change',e=>{S.prod.scat=e.target.value;render()});on('#psSort','change',e=>{S.prod.ssort=e.target.value;render()});
+  searchBox('#xQ',v=>S.filters.q=v);searchBox('#sQ',v=>S.salesQ=v);searchBox('#pQ',v=>S.prod.q=v);searchBox('#psQ',v=>{S.prod.sq=v;S.prod.sn=0});on('#psCat','change',e=>{S.prod.scat=e.target.value;S.prod.sn=0;render()});on('#psSort','change',e=>{S.prod.ssort=e.target.value;S.prod.sn=0;render()});psWatch();
   document.querySelectorAll('th[data-psort]').forEach(th=>th.onclick=()=>{const k=th.dataset.psort;if(S.prod.ssort===k)S.prod.sdir*=-1;else{S.prod.ssort=k;S.prod.sdir=k==='n'?1:-1}render()});
   on('#xCat','change',e=>{S.filters.cat=e.target.value;render()});on('#xAcct','change',e=>{S.filters.acct=e.target.value;render()});on('#xAll','change',e=>{S.filters.all=e.target.checked;render()});
   document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>swapTheme(b.dataset.themeSet,b));
@@ -8920,9 +8940,9 @@ async function act(a,b){
   if(a==='plYtd'||a==='plRange'){S.plMode='range';return go('pl')}
   if(a==='range'){const p=b.dataset.p;const R={p};if(p==='custom'){const ms=rangeMonths();R.from=ms[0];R.to=ms[ms.length-1]}if(p==='month'&&S.view==='pl'){S.plMode='month'}return setRange(R)}
   if(a==='expMode'){S.filters.all=b.dataset.v==='1';S.animate=true;return render()}
-  if(a==='prodView'){S.prod.view=b.dataset.v;S.animate=true;return render()}
-  if(a==='psFilter'){S.prod.sf=b.dataset.v;S.prod.sfull=false;return render()}
-  if(a==='psFull'){S.prod.sfull=true;return render()}
+  if(a==='prodView'){S.prod.sn=0;S.prod.view=b.dataset.v;S.animate=true;return render()}
+  if(a==='psFilter'){S.prod.sf=b.dataset.v;S.prod.sn=0;return render()}
+  if(a==='psMore')return psMore();
   if(a==='shipFromTx'){const t=S.tx.get(b.dataset.id);if(!t)return;const u=usdOfTx(t);return orderModal(null,{date:t.date,supplier:t.vendor||'',cur:'USD',fx:u?Math.round(t.gel/u*10000)/10000:fx(),linkTx:t.id,note:'Paid '+t.date+' · '+gel(t.gel,2)})}
   if(a==='recapMode')return openRecap(b.dataset.v,b.dataset.m||undefined);
   if(a==='optFor'){closeRecap();S.opt={stage:'upload',month:b.dataset.m};return go('products')}
@@ -9155,7 +9175,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
 // A trackpad double-tap reaches the page as Ctrl+wheel with no movement: stop that zoom, leave pinch and Cmd +/- alone.
 addEventListener('wheel',e=>{if(e.ctrlKey&&!e.deltaY&&!e.deltaX)e.preventDefault()},{passive:false});
-const BUILD='2026-12-31-stories';
+const BUILD='2027-01-01-products';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
